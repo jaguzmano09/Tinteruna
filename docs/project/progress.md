@@ -23,6 +23,12 @@ The owner reported publication of the prior commits, including session hardening
 
 ## Change record
 
+### December 6, 2026 — Turnstile credentials received
+
+- Confirmed both Turnstile settings load from ignored `.env.local`, without printing values. The official Siteverify endpoint rejected a deliberately invalid token with `invalid-input-response`, without `invalid-input-secret`; this validates the secret probe, not the widget/domain pairing or a real challenge.
+- Provisioned the public site key in Vercel's production environment. The secret was not copied into the web deployment, and no CAPTCHA flag or Supabase Auth setting was enabled. Actual widget/domain validation, coordinated deployment/provider enablement and real-token/replay checks remain pending. No Supabase Management token is configured locally.
+- Documentation commit: `docs(auth): record private Turnstile credential verification`.
+
 ### December 6, 2026 — Turnstile activation access check
 
 - Resumed the owner's authorized Free-only activation after the Cloudflare MCP was loaded. Account discovery succeeded, but the widget-list operation returned `MCP tool call requires approval, but approval policy is never`. No widget inventory or creation could be completed through this connection; the result does not establish whether a widget already exists.
