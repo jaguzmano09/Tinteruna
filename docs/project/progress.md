@@ -1,6 +1,6 @@
 # Platform progress
 
-Last updated on November 15, 2026. This is the current working record for Tinteruna. Update it with each completed increment, including changes, evidence, open work and publication status.
+Last updated on December 6, 2026. This is the current working record for Tinteruna. Update it with each completed increment, including changes, evidence, open work and publication status.
 
 ## Current state
 
@@ -22,6 +22,13 @@ Tinteruna is a private reading journal with a Spanish interface, editorial typog
 The owner reported publication of the prior commits, including session hardening and backup tooling. The latest deployment metadata returned READY, and public login/privacy/help/confirmation routes returned 200; the configured operator name/email were present without exposing their values in review output. The exact active commit was not obtained in this check; `b0894f7` remains only the historical first-reader audit revision. Canonical-origin routing and email-hook version 13 remain independent of these source commits. The new signed-limit database migration is applied and its matching encrypted production configuration is prepared. New authentication guard/Turnstile web commits remain local, without push/deployment in this increment. Cloudflare MCP OAuth completed but requires a Codex reload to expose its newly registered tools; real widget creation, provider enforcement, mail-link and callback acceptance remain pending. No new paid product or plan was activated.
 
 ## Change record
+
+### December 6, 2026 — Turnstile activation access check
+
+- Resumed the owner's authorized Free-only activation after the Cloudflare MCP was loaded. Account discovery succeeded, but the widget-list operation returned `MCP tool call requires approval, but approval policy is never`. No widget inventory or creation could be completed through this connection; the result does not establish whether a widget already exists.
+- Vercel reported a READY production deployment and production variables for the shared limiter and its signing key. No Turnstile site-key or CAPTCHA-enable variables were listed. This confirms configuration presence, not the effective value or a live rate-limit test. Supabase project metadata remained reachable; Auth CAPTCHA settings and actual provider enforcement were not changed or independently verified.
+- The repository was clean on `main` and synchronized with its local `origin/main` tracking ref. No production configuration, paid services, application code or database records were modified in this increment. CAPTCHA remains unverified and must not be enabled in Supabase until the widget, production web configuration and coordinated release can be checked together.
+- Documentation commit: `docs(security): record Turnstile activation access block`.
 
 ### November 15, 2026 — Free-only release handoff
 

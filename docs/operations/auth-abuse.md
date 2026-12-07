@@ -2,6 +2,8 @@
 
 Implemented November 15, 2026. The owner explicitly requires no new paid services. The shared limiter uses the existing Supabase Free database; CAPTCHA targets Cloudflare Turnstile Free. No Redis subscription, paid WAF, Worker, DNS change, plan upgrade or billing add-on was activated.
 
+December 6 follow-up: the Cloudflare MCP is loaded and account discovery succeeded, but listing Turnstile widgets returned `MCP tool call requires approval, but approval policy is never`. This session cannot complete the provider inventory or creation under that approval policy. Vercel lists the two production limiter variables but no Turnstile site-key/CAPTCHA flag; values and effective deployment enforcement were not established. Auth CAPTCHA settings were not changed. Resolve the MCP approval/access condition before provisioning or validating the widget, and coordinate web and Supabase activation to avoid interrupting login.
+
 ## Current activation state
 
 | Boundary | State |
