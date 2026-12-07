@@ -23,6 +23,17 @@ Vercel reports production deployment `dpl_FjpbhaH25qsNumBXFeSpgpy1TdAb` READY at
 
 ## Change record
 
+### December 6, 2026 — Distinct reading-state emblems
+
+- Replaced the universal butterfly on saved-book status labels with state-specific symbols: magnifying glass for pending, butterfly for in progress, ice/snowflake for completed, and magnet for abandoned books that may be revisited. Status text remains beside each decorative icon. Ratings of 8/10 or higher receive a gold sparkle cue; numeric text and accessible rating labels remain.
+- Verification: `npm run build` (including TypeScript) and `git diff --check` passed. Authenticated book cards and physical-device rendering remain unreviewed. No private values were added. Commit `8209394` (`feat(ui): distinguish reading states on book cards`) was pushed to `origin/main`.
+
+### December 6, 2026 — Reading rhythm card refinement
+
+- Reshaped the dashboard reading card as a small journal spread: stronger heading hierarchy, contextual overline, visible goal percentage, start/goal track labels, more spacious goal panel and quieter illustrated details. Mobile metrics use two columns with the final metric spanning the width to keep numbers readable.
+- Preserved goal editing, loading, error, no-goal, completed-goal and next-book flows. The progress component retains its accessible value text; decorative images and icons remain outside the reading order.
+- Verification: `npm run build` (including TypeScript) and `git diff --check` passed. No authenticated visual review with real books or physical-device check was available. No private values were added. Commit `0118f4d` (`feat(ui): refine reading rhythm card`) was pushed to `origin/main`; no Vercel deployment was explicitly initiated or checked.
+
 ### December 6, 2026 — Book cards and journal emblem
 
 - Replaced the initial-and-book mark with a compact open-journal emblem carrying a gold river and small wing motif. Updated the shared wordmark and application icon together.
