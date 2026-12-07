@@ -2,7 +2,7 @@
 
 Implemented November 15, 2026. The owner explicitly requires no new paid services. The shared limiter uses the existing Supabase Free database; CAPTCHA targets Cloudflare Turnstile Free. No Redis subscription, paid WAF, Worker, DNS change, plan upgrade or billing add-on was activated.
 
-December 6 follow-up: the Cloudflare MCP is loaded and account discovery succeeded, but listing Turnstile widgets returned `MCP tool call requires approval, but approval policy is never`. This session cannot complete the provider inventory or creation under that approval policy. Vercel lists the two production limiter variables but no Turnstile site-key/CAPTCHA flag; values and effective deployment enforcement were not established. Auth CAPTCHA settings were not changed. Resolve the MCP approval/access condition before provisioning or validating the widget, and coordinate web and Supabase activation to avoid interrupting login.
+December 7 follow-up: the connected Cloudflare API now lists a `Tinteruna` managed widget. The local public site key resolves to that widget, whose domains include `tinteruna.vercel.app`, `localhost` and `127.0.0.1`. Vercel reports commit `741009c` READY in production with the site-key and shared limiter settings present; `TINTERUNA_CAPTCHA_ENABLED` is absent, so the app does not require a challenge yet. The Supabase Auth dashboard was reached but has no authenticated session in this environment. Auth provider enforcement remains unconfigured/unverified, and no real token or replay test has passed. Complete the provider and app enablement together to avoid interrupting login.
 
 ## Current activation state
 
@@ -10,9 +10,9 @@ December 6 follow-up: the Cloudflare MCP is loaded and account discovery succeed
 | --- | --- |
 | Database | Additive migration `20261116025030_auth_abuse_limits.sql` applied and tested against live anonymous RPC calls |
 | Signing configuration | Matching key stored in ignored local configuration and encrypted Vercel production settings; no privileged database key added to the app |
-| Web code | Committed locally; needs publication before production Server Actions use these controls |
-| Cloudflare account connection | Official MCP registered; OAuth completed. The current agent session cannot yet invoke the newly registered server; reload Codex to load its tools |
-| Turnstile widget/provider enforcement | Not created/enabled or verified yet. Do not enable the web CAPTCHA flag until the coordinated setup below |
+| Web code | Published in READY production deployment `741009c`; CAPTCHA challenge remains disabled because the required flag is absent |
+| Cloudflare account connection | Official MCP OAuth works; the `Tinteruna` widget metadata and local public site-key match were verified |
+| Turnstile widget/provider enforcement | Managed widget exists and includes the canonical host; Supabase Auth enforcement is not yet configured or verified. Do not enable the web CAPTCHA flag until Supabase accepts the same secret |
 | Backups | Remain on the Free-only external-copy path in [backup operations](backups.md); no automatic copy or restore is claimed |
 
 ## Shared attempts without storing raw identifiers

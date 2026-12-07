@@ -9,7 +9,7 @@ Tinteruna is a private reading journal with a Spanish interface, editorial typog
 | Area | Implemented | Verification and remaining work |
 | --- | --- | --- |
 | Public welcome and identity | Illustrated story, interactive temporary journal preview, shared literary typography and magical-realism artwork | Anonymous production pages and isolated components reviewed at four widths; zero axe findings in checked views. Physical-device review remains open. |
-| Access | Guided registration, confirmation renewal, recovery, password update, server-owned cookies, signed shared attempt limits and Turnstile-ready forms | Real-provider cookie/refresh checks and live limiter/login denials passed locally; the database guard is applied and web activation awaits publication. Actual Turnstile widget/provider enforcement, mail links and production callback allowlist still need release checks. |
+| Access | Guided registration, confirmation renewal, recovery, password update, server-owned cookies, signed shared attempt limits and Turnstile-ready forms | Access-guard code is published in the current READY Vercel production deployment. Local real-provider cookie/refresh and limiter/login denials passed. The Turnstile key/domain pair is confirmed, but Supabase Auth CAPTCHA enforcement and a real-token/replay check remain pending; mail links and production callback allowlist still need release checks. |
 | Library | Dashboard before the catalog, annual goals, current-reading continuation, filters, detail and inline notes; completion suggests the current year | Real Supabase persistence/reload, goal acknowledgement and completion-to-goal checks passed. Explicit historical/undated choices passed in actual-component fixtures. Physical-device review remains open. |
 | Discovery and addition | Google Books search/edition comparison and manual metadata entry, with the shared personal-note/save journey | Live Google Books search passed in the original audit; new manual creation, decimal score and export passed against real Supabase through the local production build. |
 | Privacy controls | Private JSON export, public Spanish privacy/terms/help pages and private server contact configuration | Public privacy/help/confirmation/login routes returned 200 after the owner's publication; configured operator name/email presence was verified without printing values. New conditional CAPTCHA processing copy still awaits this increment's web release. |
@@ -19,9 +19,16 @@ Tinteruna is a private reading journal with a Spanish interface, editorial typog
 
 ## Publication status
 
-The owner reported publication of the prior commits, including session hardening and backup tooling. The latest deployment metadata returned READY, and public login/privacy/help/confirmation routes returned 200; the configured operator name/email were present without exposing their values in review output. The exact active commit was not obtained in this check; `b0894f7` remains only the historical first-reader audit revision. Canonical-origin routing and email-hook version 13 remain independent of these source commits. The new signed-limit database migration is applied and its matching encrypted production configuration is prepared. New authentication guard/Turnstile web commits remain local, without push/deployment in this increment. Cloudflare MCP OAuth completed but requires a Codex reload to expose its newly registered tools; real widget creation, provider enforcement, mail-link and callback acceptance remain pending. No new paid product or plan was activated.
+Vercel reports the current production deployment READY at commit `741009c` (`docs(auth): recheck Turnstile activation readiness`). The production environment contains the public Turnstile site key and the existing signed-limit configuration; the CAPTCHA enable flag is absent and therefore remains off. Cloudflare's `Tinteruna` managed widget was matched against the ignored local site key and allows `tinteruna.vercel.app`. Supabase Auth CAPTCHA enforcement and real-token/replay acceptance remain unverified. The owner reported publication of earlier session-hardening and backup commits. No new paid product or plan was activated.
 
 ## Change record
+
+### December 7, 2026 — Production widget and deployment matched
+
+- Listed Cloudflare Turnstile widgets through the connected account and resolved the local public site key to the existing `Tinteruna` managed widget. Its configured domains include `tinteruna.vercel.app`, `localhost` and `127.0.0.1`; no widget or secret was changed.
+- Vercel reports production deployment commit `741009c` as READY. The production environment has `TURNSTILE_SITE_KEY` and the shared rate-limit settings; `TINTERUNA_CAPTCHA_ENABLED` is absent, so the challenge remains disabled. The Supabase dashboard opened without an authenticated session, and Supabase Auth CAPTCHA settings were not changed.
+- The ignored `.env.local` contains both Turnstile settings. A prior invalid-token Siteverify probe accepted the configured secret, but no genuine challenge, provider enforcement or replay behavior has been verified.
+- Pushed state is synchronized with `origin/main`. The application and documentation are published; activating the final provider setting and coordinating the CAPTCHA flag remain outstanding.
 
 ### December 7, 2026 — Turnstile activation readiness rechecked
 
