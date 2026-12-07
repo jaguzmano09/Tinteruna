@@ -1,6 +1,6 @@
 # Platform progress
 
-Last updated on December 6, 2026. This is the current working record for Tinteruna. Update it with each completed increment, including changes, evidence, open work and publication status.
+Last updated on December 7, 2026. This is the current working record for Tinteruna. Update it with each completed increment, including changes, evidence, open work and publication status.
 
 ## Current state
 
@@ -22,6 +22,13 @@ Tinteruna is a private reading journal with a Spanish interface, editorial typog
 The owner reported publication of the prior commits, including session hardening and backup tooling. The latest deployment metadata returned READY, and public login/privacy/help/confirmation routes returned 200; the configured operator name/email were present without exposing their values in review output. The exact active commit was not obtained in this check; `b0894f7` remains only the historical first-reader audit revision. Canonical-origin routing and email-hook version 13 remain independent of these source commits. The new signed-limit database migration is applied and its matching encrypted production configuration is prepared. New authentication guard/Turnstile web commits remain local, without push/deployment in this increment. Cloudflare MCP OAuth completed but requires a Codex reload to expose its newly registered tools; real widget creation, provider enforcement, mail-link and callback acceptance remain pending. No new paid product or plan was activated.
 
 ## Change record
+
+### December 7, 2026 — Turnstile activation readiness rechecked
+
+- Rechecked the ignored local environment without printing values: both Turnstile variables are present in `.env.local`; `.envlocal` is not the configured filename. The earlier Siteverify probe used a deliberately invalid token and confirmed Cloudflare accepted the configured secret, but did not validate a real challenge, site-key pairing or allowed hostname.
+- Revalidated the implementation with all 54 tests passing, `npm run typecheck` passing and `npm run build` passing. `git diff --check` is clean. No application or provider enforcement setting changed in this check.
+- Real activation remains gated on confirming the widget allows `tinteruna.vercel.app` and saving its secret in Supabase Auth's CAPTCHA setting. Supabase Management credentials are not configured locally, and Cloudflare's widget API remains unavailable through the current MCP approval policy. The public site key is already provisioned in Vercel production; no CAPTCHA flag was enabled, so access remains unchanged.
+- No real challenge or replay test has been claimed. This verification record is local on `main`; publication remains with the owner.
 
 ### December 6, 2026 — Turnstile credentials received
 
