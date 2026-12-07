@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useMemo, useRef, useState, useTransition } from 'react'
-import { Check, Leaf, Pencil, RotateCcw } from 'lucide-react'
+import { BookOpenText, Check, Leaf, Pencil, RotateCcw } from 'lucide-react'
 import { guardarMeta, obtenerMeta } from '@/lib/metas'
 import { readingStatistics } from '@/lib/statistics'
 import type { Libro } from '@/lib/types'
@@ -126,7 +126,11 @@ export default function EstadisticasDashboard({
       aria-labelledby="reading-notes-title"
     >
       <header className="dashboard-heading">
-        <h2 id="reading-notes-title">Tu ritmo de lectura</h2>
+        <div>
+          <p className="dashboard-eyebrow"><BookOpenText aria-hidden="true" /> Las páginas de tu año</p>
+          <h2 id="reading-notes-title">Tu ritmo de lectura</h2>
+          <p className="dashboard-intro">Un mapa de las historias que ya caminan contigo.</p>
+        </div>
         <Field orientation="horizontal" className="dashboard-year">
           <FieldLabel
             htmlFor="statistics-year"
@@ -205,11 +209,13 @@ export default function EstadisticasDashboard({
                     <strong>{numero.format(stats.total)}</strong> de{' '}
                     {numero.format(meta)} libros
                   </p>
+                  <p className="goal-overline">{cumplida ? 'El camino sigue abierto' : `${Math.round(progreso)} % del camino recorrido`}</p>
                   <Progress
                     value={progreso}
                     aria-label={`Progreso de la meta ${anioSeleccionado}`}
                     aria-valuetext={`${numero.format(stats.total)} de ${numero.format(meta)} libros leídos`}
                   />
+                  <div className="goal-track-labels" aria-hidden="true"><span>Primera página</span><span>Tu meta</span></div>
                   <p className="goal-message">
                     {cumplida && (
                       <span className="goal-achieved">

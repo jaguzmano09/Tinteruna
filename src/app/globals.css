@@ -1091,3 +1091,28 @@ summary {
 .discovery-result { overflow: hidden; border: 1px solid color-mix(in srgb, var(--brand-gilt) 42%, var(--brand-rule)); border-radius: .75rem .2rem .75rem .2rem; background: rgb(250 247 237 / .94); box-shadow: 0 8px 24px -24px rgb(25 45 35 / .7); transition: border-color 160ms ease, transform 160ms ease; }
 .discovery-result:hover, .discovery-result:focus-within { border-color: var(--brand-stamp); transform: translateY(-2px); }
 @media (max-width: 639px) { .scene-heading { align-items: flex-start; flex-direction: column; } .dashboard-metrics { gap: .4rem; } .dashboard-metrics div { padding: .5rem; } }
+
+/* Reading rhythm is a small illustrated spread with a clear reading path. */
+.reading-dashboard { position: relative; isolation: isolate; overflow: hidden; border: 1px solid color-mix(in srgb, var(--brand-gilt) 48%, var(--brand-rule)); box-shadow: 0 15px 35px -30px rgb(20 40 30 / .65); }
+.reading-dashboard::before { content: ''; position: absolute; z-index: -1; inset: 0 0 auto auto; width: min(45%, 24rem); height: 13rem; background: url('/brand/scene-journal.webp') center / cover no-repeat; opacity: .12; mask-image: linear-gradient(90deg, transparent, #000 48%); pointer-events: none; }
+.dashboard-heading { align-items: end; padding-bottom: 1.15rem; border-bottom: 1px solid color-mix(in srgb, var(--brand-gilt) 48%, var(--brand-rule)); }
+.dashboard-eyebrow { display: inline-flex; align-items: center; gap: .5rem; margin-bottom: .4rem; color: var(--brand-stamp-dark); font-family: var(--type-catalog), monospace; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; }
+.dashboard-eyebrow svg { width: 1.15rem; height: 1.15rem; stroke-width: 1.6; }
+.dashboard-intro { margin-top: .35rem; color: var(--muted-foreground); font-size: .875rem; line-height: 1.55; }
+.dashboard-spread { align-items: stretch; }
+.dashboard-goal { align-self: stretch; display: flex; flex-direction: column; min-height: 15rem; padding: clamp(1rem, 2.6vw, 1.6rem); background: linear-gradient(155deg, rgb(255 253 247 / .97), rgb(248 242 226 / .92)); box-shadow: inset 4px 0 color-mix(in srgb, var(--brand-gilt) 50%, transparent); }
+.dashboard-goal-heading { margin-bottom: .9rem; }
+.dashboard-goal-heading h3 { font-family: var(--type-editorial), Georgia, serif; font-size: 1.35rem; font-weight: 500; }
+.goal-progress { gap: .55rem; }
+.goal-fraction { font-size: 1.15rem; }
+.goal-fraction strong { font-size: clamp(2.7rem, 6vw, 4rem); line-height: 1; }
+.goal-overline { color: var(--brand-stamp-dark); font-size: .75rem; font-weight: 600; }
+.goal-track-labels { display: flex; justify-content: space-between; gap: .75rem; color: var(--muted-foreground); font-size: .68rem; }
+.goal-message { margin-top: .75rem; }
+.dashboard-next { min-height: 15rem; }
+.dashboard-metrics { max-width: none; }
+.dashboard-metrics div { position: relative; overflow: hidden; background: linear-gradient(135deg, rgb(255 253 247 / .98), rgb(248 242 226 / .9)); }
+.dashboard-metrics div::after { content: ''; position: absolute; top: -.6rem; right: -.4rem; width: 2.5rem; height: 2.5rem; background: url('/brand/butterfly-mark.webp') center / contain no-repeat; opacity: .25; transform: rotate(-18deg); pointer-events: none; }
+.dashboard-metrics div:nth-child(2)::after { background-image: url('/brand/scene-memory.webp'); border-radius: 50%; }
+.dashboard-metrics div:nth-child(3)::after { background-image: url('/brand/scene-wonder.webp'); border-radius: 50%; }
+@media (max-width: 639px) { .dashboard-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); } .dashboard-metrics div:last-child { grid-column: 1 / -1; } .dashboard-heading { align-items: flex-start; } }
