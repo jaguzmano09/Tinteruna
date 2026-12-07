@@ -23,6 +23,12 @@ Vercel reports the current production deployment READY at commit `741009c` (`doc
 
 ## Change record
 
+### December 7, 2026 — Supabase CLI installed for project use
+
+- Confirmed the Supabase CLI was absent globally and from project dependencies. Installed the officially supported npm development dependency `supabase` and locked it in `package-lock.json`; the global npm install route is not supported by Supabase.
+- Verified `npx supabase --version` returns `3.5.0`; npm reported zero known vulnerabilities. The CLI has no `auth` subcommand for changing CAPTCHA settings, so this installation does not configure or alter the remote project. The Supabase Dashboard remains the required path for Auth CAPTCHA configuration.
+- No login, project link, migration, provider setting or account data was changed. Commit and publication status are recorded with this increment.
+
 ### December 7, 2026 — Production widget and deployment matched
 
 - Listed Cloudflare Turnstile widgets through the connected account and resolved the local public site key to the existing `Tinteruna` managed widget. Its configured domains include `tinteruna.vercel.app`, `localhost` and `127.0.0.1`; no widget or secret was changed.
