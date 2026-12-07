@@ -15,11 +15,16 @@ export default function LecturaActual({ libros }: { libros: Libro[] }) {
   const [portadaFallida, setPortadaFallida] = useState<string | null>(null)
   const portada = safeCover(libro?.portada_url)
   const leyendo = libro?.estado === 'Leyendo'
+  const escena = leyendo
+    ? '/brand/scene-library.webp'
+    : libro
+      ? '/brand/scene-memory.webp'
+      : '/brand/scene-petals.webp'
   return (
     <section className="dashboard-next" aria-labelledby="next-reading-title">
       <Image
         className="dashboard-landscape"
-        src="/brand/reading-river.webp"
+        src={escena}
         width={768}
         height={512}
         sizes="(min-width: 800px) 45vw, 100vw"

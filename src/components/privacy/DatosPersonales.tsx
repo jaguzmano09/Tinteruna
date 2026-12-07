@@ -42,7 +42,7 @@ export default function DatosPersonales({
   }
 
   return (
-    <main className="mx-auto w-full max-w-2xl px-4 py-6 sm:px-6 sm:py-10">
+    <main className="account-data mx-auto w-full max-w-2xl px-4 py-6 sm:px-6 sm:py-10">
       <Link
         href="/biblioteca"
         className="editorial-link mb-5 inline-flex min-h-11 items-center gap-2 text-sm"

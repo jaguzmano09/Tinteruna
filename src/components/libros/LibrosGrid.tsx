@@ -115,7 +115,7 @@ export default function LibrosGrid({ libros }: { libros: Libro[] }) {
         libros.length === 0 ? (
           <div className="empty-library">
             <Image
-              src="/brand/reading-river.webp"
+              src="/brand/scene-wonder.webp"
               width={384}
               height={256}
               alt=""
@@ -128,6 +128,12 @@ export default function LibrosGrid({ libros }: { libros: Libro[] }) {
               Empieza por un libro que estés leyendo, uno que quieras abrir o
               ese que todavía recuerdas.
             </p>
+            <blockquote className="literary-epigraph">
+              «El mundo era tan reciente que muchas cosas carecían de nombre».
+              <cite>
+                <em>Cien años de soledad</em>, Gabriel García Márquez
+              </cite>
+            </blockquote>
             <Link href="/biblioteca/agregar" className="editorial-button mt-5">
               Guardar mi primer libro
             </Link>

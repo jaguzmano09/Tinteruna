@@ -39,16 +39,6 @@ export default function Portada() {
           <h1 id="home-title" className="hero-title">
             Lo que lees también te escribe.
           </h1>
-          <div className="story-art landing-art">
-            <Image
-              src="/brand/reading-river.webp"
-              width={1536}
-              height={1024}
-              preload
-              sizes="(min-width: 1000px) 50vw, 100vw"
-              alt="Un río nace entre las páginas de un libro y lleva un pequeño bote de papel con una flor."
-            />
-          </div>
           <div className="hero-body min-w-0">
             <p className="hero-copy">
               Los libros terminan. Lo que te hacen sentir merece un lugar donde
@@ -74,6 +64,16 @@ export default function Portada() {
               Una biblioteca personal. Un diario de lo que lees.
             </p>
           </div>
+          <div className="story-art landing-art">
+            <Image
+              src="/brand/reading-world.webp"
+              width={1536}
+              height={1024}
+              preload
+              sizes="(min-width: 1000px) 50vw, 100vw"
+              alt="Un río dorado recorre las páginas de un diario abierto y atraviesa un paisaje andino."
+            />
+          </div>
         </section>
 
         <section
@@ -96,6 +96,13 @@ export default function Portada() {
                 sensación que cuesta explicar. Aquí tienen su lugar, junto a
                 cada libro.
               </p>
+              <blockquote className="literary-epigraph">
+                «Las cosas tienen vida propia, todo es cuestión de despertarles
+                el ánima».
+                <cite>
+                  Melquíades, <em>Cien años de soledad</em>
+                </cite>
+              </blockquote>
               <p className="mt-7 font-display text-2xl italic leading-relaxed text-cloth">
                 Empieza por algo pequeño.
                 <br />
@@ -157,7 +164,7 @@ export default function Portada() {
             </div>
             <Link
               href="/registro"
-              className="inline-flex min-h-12 shrink-0 items-center justify-center rounded-md bg-paper px-6 py-3 text-sm font-semibold text-cloth hover:bg-surface"
+              className="brand-action inline-flex min-h-12 shrink-0 items-center justify-center rounded-md bg-paper px-6 py-3 text-sm font-semibold text-cloth hover:bg-surface"
             >
               Empezar mi biblioteca
             </Link>

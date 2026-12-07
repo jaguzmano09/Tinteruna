@@ -3,10 +3,12 @@ import Wordmark from '@/components/ui/Wordmark'
 import LegalLinks from './LegalLinks'
 export default function DocumentoPublico({
   title,
-  children
+  children,
+  scene
 }: {
   title: string
   children: React.ReactNode
+  scene: 'privacy' | 'terms' | 'help'
 }) {
   return (
     <div className="site-width py-6 sm:py-10">
@@ -19,7 +21,7 @@ export default function DocumentoPublico({
           Volver al inicio
         </Link>
       </header>
-      <main className="public-document">
+      <main className="public-document" data-scene={scene}>
         <h1>{title}</h1>
         {children}
       </main>

@@ -6,7 +6,7 @@ export const dynamic = 'force-dynamic'
 export default function Privacidad() {
   const operator = operatorConfig()
   return (
-    <DocumentoPublico title="Tus lecturas y tus datos.">
+    <DocumentoPublico title="Tus lecturas y tus datos." scene="privacy">
       <p>
         Política de tratamiento de datos personales y aviso de privacidad.
         Versión {NOTICE_VERSION}. Tinteruna inicia su servicio en Colombia.

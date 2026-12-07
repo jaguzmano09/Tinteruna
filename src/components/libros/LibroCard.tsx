@@ -20,7 +20,7 @@ export default function LibroCard({ libro }: { libro: Libro }) {
     <Link
       href={`/biblioteca/${libro.id}`}
       data-state={libro.estado}
-      className="book-tile group flex h-full min-w-0 flex-col rounded-sm"
+      className="book-tile group flex h-full min-w-0 flex-col"
     >
       <div className="relative aspect-[2/3] overflow-hidden rounded-l-sm rounded-r-md bg-cloth shadow-sm ring-1 ring-ink/15 motion-safe:transition-[transform,box-shadow] motion-safe:group-hover:-translate-y-1 motion-safe:group-focus-visible:-translate-y-1 group-hover:shadow-lg">
         {portada && portada !== portadaFallida ? (
@@ -55,7 +55,7 @@ export default function LibroCard({ libro }: { libro: Libro }) {
         />
       </div>
 
-      <div className="mt-3 flex flex-1 flex-col border-b border-rule pb-3">
+      <div className="book-tile-caption mt-3 flex flex-1 flex-col border-b border-rule pb-3">
         <p className="line-clamp-2 min-h-[2.75em] font-display text-lg leading-snug group-hover:text-cloth group-hover:underline">
           {libro.titulo}
         </p>
@@ -63,7 +63,7 @@ export default function LibroCard({ libro }: { libro: Libro }) {
           {libro.autores?.join(', ')}
         </p>
         <div className="mt-auto flex flex-wrap items-baseline justify-between gap-x-2 pt-3 text-xs text-ink/75">
-          <span className="font-medium text-cloth">
+          <span className="book-status font-medium text-cloth">
             {ESTADO_LABEL[libro.estado]}
           </span>
           {libro.puntuacion != null && (

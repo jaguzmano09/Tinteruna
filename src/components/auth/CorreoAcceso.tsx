@@ -35,7 +35,7 @@ export default function CorreoAcceso({
     return () => clearTimeout(timer)
   }, [seconds])
   return (
-    <AuthShell>
+    <AuthShell scene={kind === 'confirmation' ? 'petals' : 'mail'}>
       <h1 className="auth-heading">
         {kind === 'recovery'
           ? 'Vuelve a tu biblioteca.'

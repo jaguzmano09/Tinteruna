@@ -5,7 +5,7 @@ export const dynamic = 'force-dynamic'
 export default function Ayuda() {
   const operator = operatorConfig()
   return (
-    <DocumentoPublico title="Estamos al otro lado de tus páginas.">
+    <DocumentoPublico title="Estamos al otro lado de tus páginas." scene="help">
       <p>
         Este es el canal para pedir ayuda con Tinteruna, consultar tus datos,
         corregir tu cuenta, solicitar su cierre o retirar una autorización.

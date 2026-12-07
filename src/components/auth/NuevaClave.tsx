@@ -20,7 +20,7 @@ export default function NuevaClave({
   const [done, setDone] = useState(false)
   const [closed, setClosed] = useState(true)
   return (
-    <AuthShell>
+    <AuthShell scene="journal">
       <h1 className="auth-heading">
         {done
           ? 'Tu contraseña está actualizada.'

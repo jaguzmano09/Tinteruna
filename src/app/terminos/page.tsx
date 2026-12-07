@@ -3,7 +3,7 @@ import DocumentoPublico from '@/components/privacy/DocumentoPublico'
 import { NOTICE_VERSION } from '@/lib/registration'
 export default function Terminos() {
   return (
-    <DocumentoPublico title="Un lugar para tus lecturas.">
+    <DocumentoPublico title="Un lugar para tus lecturas." scene="terms">
       <p>Términos de uso. Versión {NOTICE_VERSION}.</p>
       <h2>Qué ofrece Tinteruna</h2>
       <p>

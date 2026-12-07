@@ -69,7 +69,7 @@ export default function RegistroForm({
   }
 
   return (
-    <AuthShell>
+    <AuthShell scene="register">
       {exito ? (
         <section aria-labelledby="confirmation-title">
           <MailCheck aria-hidden="true" className="mb-6 size-10 text-cloth" />

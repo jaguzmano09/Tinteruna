@@ -66,7 +66,25 @@ body {
   }
 
   .editorial-button {
-    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-cloth px-5 py-3 text-sm font-semibold text-surface hover:bg-cloth-dark disabled:cursor-not-allowed disabled:opacity-60;
+    @apply inline-flex min-h-12 items-center justify-center gap-2 border border-cloth-dark/45 bg-cloth px-5 py-3 text-sm font-semibold text-surface hover:bg-cloth-dark disabled:cursor-not-allowed disabled:opacity-60;
+    border-radius: 0.7rem 0.2rem 0.7rem 0.2rem;
+    box-shadow: 0 3px 9px -5px rgb(25 45 35 / 0.65);
+  }
+
+  .editorial-button::after,
+  .brand-action::after {
+    content: '';
+    display: inline-block;
+    flex: 0 0 auto;
+    width: 1.25rem;
+    height: 1rem;
+    background: url('/brand/butterfly-mark.webp') center / contain no-repeat;
+    transform: rotate(-8deg);
+  }
+
+  .brand-action {
+    border-radius: 0.7rem 0.2rem 0.7rem 0.2rem;
+    box-shadow: 0 3px 9px -5px rgb(25 45 35 / 0.65);
   }
 
   .editorial-link {
@@ -162,7 +180,9 @@ summary {
   object-fit: cover;
 }
 .landing-art {
-  aspect-ratio: 1.65;
+  aspect-ratio: 1.3;
+  border-radius: 0.3rem 2rem 0.3rem 2rem;
+  box-shadow: 0 16px 36px -24px rgb(25 45 35 / 0.7);
 }
 .landing-story {
   padding-block: clamp(3rem, 7vw, 6rem);
@@ -184,7 +204,7 @@ summary {
   background: var(--brand-surface);
   padding: clamp(1.4rem, 4vw, 3rem);
   border: 1px solid var(--brand-rule);
-  border-radius: 2px 12px 12px 2px;
+  border-radius: 2px 1rem 1rem 2px;
   box-shadow: 0 12px 35px -24px rgb(37 61 51 / 0.35);
 }
 .journal-sheet::before {
@@ -202,9 +222,10 @@ summary {
   flex-wrap: wrap;
 }
 .reading-tab {
+  position: relative;
   min-height: 2.75rem;
   border: 1px solid var(--brand-rule);
-  border-radius: 2rem;
+  border-radius: 0.65rem 0.2rem 0.65rem 0.2rem;
   padding: 0.55rem 1rem;
   font-size: 0.8rem;
   color: var(--brand-cloth);
@@ -214,6 +235,14 @@ summary {
   background: var(--brand-cloth);
   border-color: var(--brand-cloth);
   color: var(--brand-surface);
+}
+.reading-tab[aria-pressed='true']::after {
+  content: '';
+  display: inline-block;
+  width: 0.9rem;
+  height: 0.7rem;
+  margin-inline-start: 0.4rem;
+  background: url('/brand/butterfly-mark.webp') center / contain no-repeat;
 }
 .ink-imprint {
   display: inline-flex;
@@ -228,8 +257,33 @@ summary {
   margin-top: 3rem;
 }
 .path-list li {
+  position: relative;
+  isolation: isolate;
   padding-top: 1.25rem;
   border-top: 1px solid var(--brand-rule);
+}
+.path-list li::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto auto;
+  width: min(48%, 10rem);
+  height: 8rem;
+  opacity: 0.32;
+  background-position: center;
+  background-size: cover;
+  mask-image: radial-gradient(ellipse at 72% 45%, #000 4%, transparent 74%);
+  -webkit-mask-image: radial-gradient(ellipse at 72% 45%, #000 4%, transparent 74%);
+  pointer-events: none;
+}
+.path-list li:nth-child(1)::after {
+  background-image: url('/brand/scene-wonder.webp');
+}
+.path-list li:nth-child(2)::after {
+  background-image: url('/brand/scene-memory.webp');
+}
+.path-list li:nth-child(3)::after {
+  background-image: url('/brand/scene-petals.webp');
 }
 .night-section {
   background: #18372b;
@@ -263,7 +317,12 @@ summary {
 }
 .auth-art {
   position: relative;
-  display: none;
+  display: block;
+  min-width: 0;
+  width: 100%;
+  min-height: 9rem;
+  max-height: 13rem;
+  aspect-ratio: 2.35;
   background: #18372b;
   color: var(--brand-paper);
   overflow: hidden;
@@ -274,7 +333,7 @@ summary {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 60% center;
+  object-position: center 58%;
 }
 .auth-art::after {
   content: '';
@@ -290,7 +349,8 @@ summary {
 .auth-art-copy {
   position: absolute;
   z-index: 1;
-  inset: auto 3rem 3rem;
+  inset: auto 1.25rem 1rem;
+  max-width: 33rem;
 }
 .auth-form-side {
   display: flex;
@@ -380,6 +440,22 @@ summary {
 }
 .account-menu summary::-webkit-details-marker {
   display: none;
+}
+.account-data {
+  position: relative;
+  isolation: isolate;
+}
+.account-data::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto auto;
+  width: min(100%, 30rem);
+  height: 15rem;
+  opacity: 0.13;
+  background: url('/brand/scene-memory.webp') right center / cover no-repeat;
+  mask-image: linear-gradient(90deg, transparent, #000 55%, transparent);
+  pointer-events: none;
 }
 .account-popover {
   position: absolute;
@@ -525,6 +601,16 @@ summary {
   background: var(--brand-cloth-dark);
   color: var(--brand-paper);
   min-width: 0;
+  border-radius: 1rem 0.25rem 1rem 0.25rem;
+  box-shadow: 0 14px 32px -24px rgb(20 40 30 / 0.75);
+}
+.dashboard-next::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(90deg, rgb(16 39 29 / 0.82), rgb(16 39 29 / 0.2));
+  pointer-events: none;
 }
 .dashboard-landscape {
   position: absolute;
@@ -533,7 +619,7 @@ summary {
   height: 100%;
   object-fit: cover;
   object-position: 60% 65%;
-  opacity: 0.17;
+  opacity: 0.72;
   z-index: -1;
 }
 .dashboard-next-content {
@@ -664,6 +750,30 @@ summary {
 }
 .book-tile {
   position: relative;
+  min-height: 100%;
+  padding: 0.3rem;
+  border-radius: 0.65rem 0.15rem 0.65rem 0.15rem;
+  transition: background-color 160ms ease-out;
+}
+.book-tile:hover,
+.book-tile:focus-visible {
+  background: color-mix(in srgb, var(--brand-gilt) 10%, var(--brand-paper));
+}
+.book-tile-caption {
+  padding-inline: 0.3rem;
+  border-color: color-mix(in srgb, var(--brand-gilt) 55%, var(--brand-rule));
+}
+.book-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.book-status::after {
+  content: '';
+  width: 1.1rem;
+  height: 0.9rem;
+  background: url('/brand/butterfly-mark.webp') center / contain no-repeat;
+  opacity: 0.88;
 }
 .book-tile[data-state='Leyendo']::after {
   content: '';
@@ -679,6 +789,23 @@ summary {
 .book-detail .journal-sheet {
   min-height: 18rem;
 }
+.book-detail {
+  position: relative;
+  isolation: isolate;
+}
+.book-detail::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto auto;
+  width: min(100%, 60rem);
+  height: 22rem;
+  opacity: 0.28;
+  background: linear-gradient(180deg, transparent 35%, var(--brand-paper) 100%),
+    url('/brand/scene-journal.webp') right top / cover no-repeat;
+  mask-image: linear-gradient(90deg, transparent 2%, #000 50%);
+  pointer-events: none;
+}
 .book-detail blockquote {
   quotes: '«' '»';
 }
@@ -691,9 +818,22 @@ summary {
   padding-top: 0.75rem;
 }
 .discovery-opening {
+  position: relative;
+  isolation: isolate;
   border-bottom: 1px solid var(--brand-rule);
   margin-bottom: 2rem;
   padding-bottom: 0.5rem;
+}
+.discovery-opening::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 auto;
+  width: min(55%, 22rem);
+  background: url('/brand/scene-discovery.webp') center / cover no-repeat;
+  opacity: 0.26;
+  mask-image: linear-gradient(90deg, transparent, #000 38%);
+  pointer-events: none;
 }
 .empty-library {
   display: grid;
@@ -706,6 +846,24 @@ summary {
   aspect-ratio: 1.5;
   object-fit: cover;
   margin-bottom: 1.5rem;
+}
+.literary-epigraph {
+  max-width: 50ch;
+  margin-top: 1.5rem;
+  padding: 1rem 1.2rem;
+  border-block: 1px solid color-mix(in srgb, var(--brand-gilt) 70%, var(--brand-rule));
+  color: var(--brand-cloth);
+  font-family: var(--type-editorial), Georgia, serif;
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+.literary-epigraph cite {
+  display: block;
+  margin-top: 0.55rem;
+  color: var(--muted-foreground);
+  font-family: var(--type-body), sans-serif;
+  font-size: 0.75rem;
+  font-style: normal;
 }
 @media (min-width: 700px) {
   .site-width {
@@ -739,7 +897,7 @@ summary {
     align-self: start;
   }
   .landing-art {
-    aspect-ratio: 0.95;
+    aspect-ratio: 1.1;
     grid-column: 2;
     grid-row: 1 / span 2;
   }
@@ -747,7 +905,12 @@ summary {
     grid-template-columns: minmax(0, 0.95fr) minmax(0, 1fr);
   }
   .auth-art {
-    display: block;
+    min-height: 100svh;
+    max-height: none;
+    aspect-ratio: auto;
+  }
+  .auth-art-copy {
+    inset: auto 3rem 3rem;
   }
   .desktop-nav {
     display: flex;
@@ -771,6 +934,15 @@ summary {
     height: 1.8rem;
   }
 }
+@media (max-width: 999px) {
+  .auth-art-copy > p:first-child {
+    font-size: clamp(1.25rem, 5.2vw, 1.8rem);
+    line-height: 1.15;
+  }
+  .auth-art-copy > p:last-child {
+    margin-top: 0.35rem;
+  }
+}
 @media (max-height: 500px) and (max-width: 999px) {
   .mobile-nav {
     position: static;
@@ -791,6 +963,11 @@ summary {
   .editorial-button:active {
     transform: translateY(1px);
   }
+  .editorial-button:hover::after,
+  .brand-action:hover::after {
+    transform: translateY(-1px) rotate(0deg);
+    transition: transform 180ms ease-out;
+  }
   .ink-imprint {
     animation: ink-settles 450ms cubic-bezier(0.16, 1, 0.3, 1) both;
   }
@@ -810,10 +987,37 @@ summary {
 }
 
 .public-document {
+  position: relative;
+  isolation: isolate;
   max-width: 70ch;
   margin: 2.5rem auto 3rem;
   line-height: 1.8;
   overflow-wrap: anywhere;
+}
+.public-document::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -1rem 0 auto auto;
+  width: min(100%, 34rem);
+  height: 19rem;
+  opacity: 0.16;
+  background-position: center;
+  background-size: cover;
+  mask-image: linear-gradient(90deg, transparent, #000 52%, transparent);
+  pointer-events: none;
+}
+.public-document[data-scene='privacy']::before {
+  background-image: url('/brand/scene-memory.webp');
+}
+.public-document[data-scene='terms']::before {
+  background-image: url('/brand/scene-wonder.webp');
+}
+.public-document[data-scene='help']::before {
+  background-image: url('/brand/scene-mail.webp');
+}
+.public-document::before {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 52%, transparent);
 }
 .public-document h1 {
   font-family: var(--type-editorial), Georgia, serif;

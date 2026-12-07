@@ -47,7 +47,7 @@ export default function LoginForm({
   }
 
   return (
-    <AuthShell>
+    <AuthShell scene="login">
       <h1 className="auth-heading">Vuelve a tus páginas.</h1>
       <p className="mb-8 mt-5 text-base leading-relaxed text-ink/75">
         Entra a tu biblioteca y retoma el hilo de tus lecturas.
