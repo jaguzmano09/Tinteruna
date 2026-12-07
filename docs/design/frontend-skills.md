@@ -1,5 +1,31 @@
 # Frontend skills and design decisions
 
+## Tinteruna magical-realism scene system — December 6, 2026
+
+The owner approved a combination of the living notebook and reading river, then asked for several recognizable magical-realism references beyond yellow butterflies. The scenes below expand the existing Tinteruna world without replacing or editing `reading-river.webp`:
+
+| Asset | Scene and product surface |
+| --- | --- |
+| `reading-world.webp` | A golden river runs across an open journal in an Andean landscape; public welcome page. |
+| `scene-login.webp` | A reading-room window opens onto the river; login. |
+| `scene-register.webp` | An empty journal grows a flowering branch; registration. |
+| `scene-mail.webp` | A letter travels across a rainwater stream on a desk; recovery. |
+| `scene-petals.webp` | Yellow petals cover a courtyard after the rain; confirmation, reading milestones and supporting scene. |
+| `scene-library.webp` | A book waits in a rain-washed library corridor; reading dashboard. |
+| `scene-discovery.webp` | A book arrives by paper boat at the river shore; book discovery. |
+| `scene-journal.webp` | A golden thread and pressed flower mark an open journal; password and book detail. |
+| `scene-memory.webp` | An old magnet draws a key, bookmark and leaf from a shelf; personal data and privacy. |
+| `scene-wonder.webp` | An impossible block of ice rests in an ordinary town square; empty library and discovery of reading. |
+| `butterfly-mark.webp` | Original transparent yellow butterfly mark for primary actions and selected reading states. |
+
+Artwork was generated locally with Imagegen and saved as optimized WebP assets; the butterfly retains its alpha channel. The browser requests only same-origin artwork. Descriptions reference motifs discussed by [Centro Gabo on the yellow butterflies](https://centrogabo.org/gabo/contemos-gabo/la-verdadera-historia-de-las-mariposas-amarillas-de-garcia-marquez), [the discovery of ice](https://centrogabo.org/cronologia/conociendo-el-hielo), and [the extraordinary treated as everyday](https://centrogabo.org/gabo/contemos-gabo/5-pensamientos-de-gabriel-garcia-marquez-sobre-las-mil-y-una-noches). They do not depict named characters, actors, or existing book cover art.
+
+Two short, attributed excerpts from *Cien años de soledad* appear in the welcome story and empty-library invitation. The excerpts are cited to Gabriel García Márquez; the Melquíades line is also documented in the [ASALE/Royal Spanish Academy commemorative-edition speech](https://www.asale.org/sites/default/files/Ofrecimiento_de_la_edicion_de_Cien_anos_de_soledad_a_Gabriel_Garcia_Marquez_por_Victor_Garcia_de_la_Concha.pdf). No paragraph or full passage was reproduced. Publication rights for these excerpts remain a separate legal review.
+
+Primary actions now carry the butterfly mark, while the demo's active reading state uses it as a small selection cue. Saved-book tiles use paper-like captions and retain the provider covers. Distinct route scenes are visible on mobile and desktop; legal pages use low-opacity watermarks to keep long text readable. The public art remains decorative where it does not add product meaning; alt text describes the welcome illustration only.
+
+The image-generation prompt set used one literary gouache/oil-on-paper art direction in Tinteruna's forest, parchment, aged-gold and terracotta palette. The individual compositions cover an Andean river/journal landscape, window and book, flowering blank page, letter/stream, wet library, arriving book, pressed-flower journal, magnetically returning objects, overnight petals and an ice display. The butterfly is a transparent small-scale botanical mark. Text, recognizable characters, portraits, logos and UI were excluded from the art prompts.
+
 On 2026-11-10 the Skill Issue MCP at `https://skill-issue.in/api/mcp` responded to `initialize`, `tools/list`, `recommend_skills` and `get_skill`. It was registered in personal Codex configuration using `codex mcp add skill-issue --url https://skill-issue.in/api/mcp`.
 
 The upstream instruction files were reviewed before installation. The Codex skill installer downloaded the following pinned packages into the personal `~/.agents/skills` directory. Their installed `SKILL.md` files were read and applied during the frontend increment, and the skills are discoverable in this environment. The server registration and downloaded packages are machine-local.
