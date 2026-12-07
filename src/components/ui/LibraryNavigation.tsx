@@ -2,13 +2,13 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { BookOpen, Plus, Leaf, UserRound, LogOut } from 'lucide-react'
+import { BookOpen, Search, Leaf, UserRound, LogOut } from 'lucide-react'
 import Wordmark from './Wordmark'
 import { cerrarSesion } from '@/lib/auth'
 
 const LINKS = [
   { href: '/biblioteca', label: 'Biblioteca', icon: BookOpen },
-  { href: '/biblioteca/agregar', label: 'Agregar libro', icon: Plus },
+  { href: '/biblioteca/agregar', label: 'Buscar libro', icon: Search },
   { href: '/biblioteca/datos', label: 'Tus datos', icon: Leaf }
 ]
 

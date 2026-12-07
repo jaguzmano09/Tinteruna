@@ -139,9 +139,9 @@ export default function BuscadorGoogleBooks({ onSeleccionar }: Props) {
       )}
 
       {resultados.length > 0 && (
-        <ul className="mt-3 divide-y divide-rule border-y border-rule">
+        <ul className="discovery-results mt-3">
           {resultados.map(libro => (
-            <li key={libro.google_books_id} className="hover:bg-cloth/5">
+            <li key={libro.google_books_id} className="discovery-result">
               <button
                 type="button"
                 onClick={() => onSeleccionar(libro)}

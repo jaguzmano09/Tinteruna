@@ -2,7 +2,7 @@
 
 import { useRef, useState } from 'react'
 import Link from 'next/link'
-import { ArrowLeft } from 'lucide-react'
+import { ArrowLeft, Search } from 'lucide-react'
 import BuscadorGoogleBooks from '@/components/libros/BuscadorGoogleBooks'
 import LibroFormPersonal from '@/components/libros/LibroFormPersonal'
 import type { BookMetadata } from '@/lib/types'
@@ -29,7 +29,7 @@ export default function AgregarLibroPage() {
   }
 
   return (
-    <main className="mx-auto w-full max-w-2xl px-4 py-6 sm:px-6 sm:py-10">
+    <main className="discovery-page mx-auto w-full max-w-2xl px-4 py-6 sm:px-6 sm:py-10">
       <Link
         href="/biblioteca"
         className="editorial-link mb-5 inline-flex min-h-11 items-center gap-2 text-sm"
@@ -38,6 +38,7 @@ export default function AgregarLibroPage() {
       </Link>
 
       <div className="discovery-opening">
+        <span className="scene-kicker"><Search aria-hidden="true" /> Explora historias</span>
         <h1
           ref={titulo}
           tabIndex={-1}

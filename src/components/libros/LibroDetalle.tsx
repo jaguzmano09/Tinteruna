@@ -4,7 +4,7 @@ import { safeCover } from '@/lib/covers'
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
-import { ArrowLeft, Bookmark, Pencil, Save, Leaf, Check } from 'lucide-react'
+import { ArrowLeft, Bookmark, Pencil, Save, Leaf, Check, FlaskConical } from 'lucide-react'
 import { actualizarLibro, eliminarLibro, guardarNotaLibro } from '@/lib/libros'
 import type {
   Libro,
@@ -164,6 +164,7 @@ export default function LibroDetalle({ libro }: { libro: Libro }) {
 
   const contexto = READING_CONTEXT[libro.estado]
   const portada = safeCover(libro.portada_url)
+  const sceneIndex = Array.from(libro.id).reduce((sum, char) => sum + char.charCodeAt(0), 0) % 4
   const editandoNota = borradorNota !== null
   const fechaLectura = libro.anio_lectura
     ? libro.mes_lectura
@@ -172,7 +173,7 @@ export default function LibroDetalle({ libro }: { libro: Libro }) {
     : null
 
   return (
-    <main className="book-detail mx-auto max-w-6xl px-4 py-8 sm:px-8 sm:py-12">
+    <main className={`book-detail book-scene-${sceneIndex} mx-auto max-w-6xl px-4 py-8 sm:px-8 sm:py-12`}>
       <Link
         href="/biblioteca"
         className="editorial-link mb-6 inline-flex min-h-11 items-center gap-2 text-sm"
@@ -217,9 +218,7 @@ export default function LibroDetalle({ libro }: { libro: Libro }) {
             )}
           </div>
           <div className={editando ? 'min-w-0' : 'min-w-0 md:mt-5'}>
-            <p className="text-sm font-medium text-stamp-dark">
-              {contexto.label}
-            </p>
+            <p className="scene-kicker"><FlaskConical aria-hidden="true" /> {contexto.label}</p>
             <h1 className="mt-2 wrap-break-word font-display text-3xl leading-tight text-cloth">
               {libro.titulo}
             </h1>

@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { Plus } from 'lucide-react'
+import { Plus, Magnet } from 'lucide-react'
 import { obtenerLibros } from '@/lib/libros'
 import { obtenerMeta } from '@/lib/metas'
 import LibrosGrid from '@/components/libros/LibrosGrid'
@@ -14,8 +14,9 @@ export default async function BibliotecaPage() {
   ])
   return (
     <main className="site-width library-workspace">
-      <header className="library-heading">
+      <header className="library-heading scene-heading">
         <div>
+          <span className="scene-kicker"><Magnet aria-hidden="true" /> Tu cuaderno de lecturas</span>
           <h1>Mi biblioteca</h1>
           <p>
             {libros.length === 0
