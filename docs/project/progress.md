@@ -23,6 +23,12 @@ Vercel reports production deployment `dpl_FjpbhaH25qsNumBXFeSpgpy1TdAb` READY at
 
 ## Change record
 
+### December 6, 2026 — Book cards and journal emblem
+
+- Replaced the initial-and-book mark with a compact open-journal emblem carrying a gold river and small wing motif. Updated the shared wordmark and application icon together.
+- Refined saved-book tiles with a catalog imprint, framed cover, clearer paper caption, status label and separated score. The card remains a single link and preserves the original cover image and reading data.
+- Verification: `npm run build` (including TypeScript) and `git diff --check` passed. The shared wordmark compiles on public and protected routes; authenticated cards and physical mobile rendering still need visual review with real books. No private configuration was added. Commit `55805c0` (`feat(brand): renew book cards and journal emblem`) was pushed to `origin/main`; no Vercel deployment was explicitly initiated or checked.
+
 ### December 6, 2026 — Illustrated protected workspace
 
 - Extended existing local scenes into the library heading, dashboard surface, discovery page and individual book pages. Each book selects one of four scene variants from its stable identifier, so the artwork stays consistent across reloads. Layered paper gradients keep text, forms and controls legible over the illustrations.
