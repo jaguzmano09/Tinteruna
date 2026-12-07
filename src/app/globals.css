@@ -768,13 +768,14 @@ summary {
   align-items: center;
   gap: 0.35rem;
 }
-.book-status::after {
-  content: '';
-  width: 1.1rem;
-  height: 0.9rem;
-  background: url('/brand/butterfly-mark.webp') center / contain no-repeat;
-  opacity: 0.88;
-}
+.book-status svg { width: 1rem; height: 1rem; stroke-width: 1.8; flex: none; }
+.book-tile[data-state='Leyendo'] .book-status::before { content: ''; width: 1.1rem; height: .9rem; flex: none; background: url('/brand/butterfly-mark.webp') center / contain no-repeat; }
+.book-tile[data-state='Pendiente'] .book-status { background: color-mix(in srgb, var(--brand-cloth) 9%, var(--brand-paper)); }
+.book-tile[data-state='Leído'] .book-status { background: color-mix(in srgb, #95b7bd 22%, var(--brand-paper)); }
+.book-tile[data-state='Abandonado'] .book-status { background: color-mix(in srgb, var(--brand-stamp) 14%, var(--brand-paper)); }
+.book-rating { display: inline-flex; align-items: center; gap: .2rem; white-space: nowrap; }
+.book-rating svg { width: .9rem; height: .9rem; flex: none; }
+.book-rating-high { color: var(--brand-stamp-dark); font-weight: 700; }
 .book-tile[data-state='Leyendo']::after {
   content: '';
   position: absolute;

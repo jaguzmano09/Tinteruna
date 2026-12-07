@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { safeCover } from '@/lib/covers'
 import Link from 'next/link'
+import { Magnet, Search, Snowflake, Sparkles } from 'lucide-react'
 import type { Libro } from '@/lib/types'
 
 const ESTADO_LABEL: Record<Libro['estado'], string> = {
@@ -65,10 +66,14 @@ export default function LibroCard({ libro }: { libro: Libro }) {
         </p>
         <div className="book-tile-footer mt-auto flex flex-wrap items-center justify-between gap-x-2 pt-3 text-xs text-ink/75">
           <span className="book-status font-medium text-cloth">
+            {libro.estado === 'Pendiente' && <Search aria-hidden="true" />}
+            {libro.estado === 'Leído' && <Snowflake aria-hidden="true" />}
+            {libro.estado === 'Abandonado' && <Magnet aria-hidden="true" />}
             {ESTADO_LABEL[libro.estado]}
           </span>
           {libro.puntuacion != null && (
-            <span aria-label={`Puntuación: ${libro.puntuacion} de 10`}>
+            <span className={libro.puntuacion >= 8 ? 'book-rating book-rating-high' : 'book-rating'} aria-label={`Puntuación: ${libro.puntuacion} de 10`}>
+              {libro.puntuacion >= 8 && <Sparkles aria-hidden="true" />}
               {libro.puntuacion.toLocaleString('es-CO', {
                 minimumFractionDigits: 1,
                 maximumFractionDigits: 1
