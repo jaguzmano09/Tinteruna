@@ -23,6 +23,12 @@ Vercel reports production deployment `dpl_FjpbhaH25qsNumBXFeSpgpy1TdAb` READY at
 
 ## Change record
 
+### December 6, 2026 — Illustrated protected workspace
+
+- Extended existing local scenes into the library heading, dashboard surface, discovery page and individual book pages. Each book selects one of four scene variants from its stable identifier, so the artwork stays consistent across reloads. Layered paper gradients keep text, forms and controls legible over the illustrations.
+- Refined the main desktop and mobile navigation with a subtle illustrated header, clearer selected states and a search icon/label for book discovery. Added magnet, magnifying-glass and alchemy motifs to relevant headings. Gave dashboard goal/metric panels, saved-book tiles and discovery result cards more distinct paper treatments.
+- Verification: `npm run typecheck`, `npm run build` and `git diff --check` passed. The protected routes compiled, but no authenticated browser or physical-device visual review was available for this increment; contrast and interaction on real data remain to be checked. No private values were added to versionable files. Commit `7edf370` (`feat(ui): extend illustrated scenes across reading workspace`) was pushed to `origin/main`; no Vercel deployment was performed.
+
 ### December 6, 2026 — Magical-realism scenes and responsive identity
 
 - Added a locally served, optimized WebP scene collection for welcome, login, registration, recovery, confirmation, library, discovery, book detail, privacy/help and reading milestones. Kept the previous `reading-river.webp` source asset unchanged. Added an alpha-preserving yellow butterfly mark for primary actions and active reading states; book tiles have paper-like captions, and the welcome feature scenes use individual motifs.
