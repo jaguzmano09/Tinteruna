@@ -23,6 +23,12 @@ Vercel reports production deployment `dpl_FjpbhaH25qsNumBXFeSpgpy1TdAb` READY at
 
 ## Change record
 
+### December 6, 2026 — Guided reading memories
+
+- Made the personal impression the leading prompt in the saved-book memory and edit form. Added three optional, short questions about a memorable moment, where the reader was, and what they would tell their past self. Selecting a question appends it to the existing private note draft without replacing written text; the current note persistence and concurrency guard remain in use. Pending books receive copy about why they were saved rather than implying they were finished.
+- Clarified the edit form's purpose and marked character/quote fields as optional. The impression field now precedes those supporting memories. Added responsive prompt controls styled as part of the journal sheet.
+- Verification: `npm run build` (including TypeScript) passed; `npm run typecheck` and `git diff --check` passed after the final copy adjustment. No database migration or new data collection was needed. Authenticated interaction and physical-device visual review remain open. Commit `ee131f3` (`feat(reading): guide personal book memories`) was pushed to `origin/main`; no Vercel deployment was explicitly initiated or checked.
+
 ### December 6, 2026 — Distinct reading-state emblems
 
 - Replaced the universal butterfly on saved-book status labels with state-specific symbols: magnifying glass for pending, butterfly for in progress, ice/snowflake for completed, and magnet for abandoned books that may be revisited. Status text remains beside each decorative icon. Ratings of 8/10 or higher receive a gold sparkle cue; numeric text and accessible rating labels remain.
