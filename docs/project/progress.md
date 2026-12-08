@@ -23,6 +23,16 @@ Vercel reports production deployment `dpl_FjpbhaH25qsNumBXFeSpgpy1TdAb` READY at
 
 ## Change record
 
+### December 8, 2026 — Optional reading progress and dated moments
+
+- Began roadmap priority 2 with an optional page marker on each book, shown in its detail and the current-reading dashboard card. Values are limited to 0–1,000,000 and cannot exceed the book's known page count. Existing books keep a null marker.
+- Added private `momentos_lectura` records for dated impressions during or after reading. Moments are separate from the editable opinion, scene and quotations. Changing a book's status or editing its main memory does not rewrite earlier moments. Readers may remove their own moments; deleting a book cascades to its moments. The authenticated JSON export now includes all owner-scoped moments.
+- Applied `reading_record` and `reading_record_permissions` migrations to the connected Supabase project. Read-only SQL confirmed the page column and constraint, enabled RLS, three owner policies, authenticated select/insert/delete, no authenticated update and no anonymous select. No existing private content was queried or changed.
+- Verification: `npm run typecheck`, `npm run build`, all 54 tests and `git diff --check` passed. The export test covers owner scoping and pagination for moments. Authenticated save/reload/delete/export, cross-account probing, keyboard interaction and physical-mobile review remain pending for the later acceptance pass. No production deployment was explicitly initiated or checked.
+- Simplified the book editor after owner feedback: reading state/progress and the personal opinion are now the visible path; optional metadata and supporting memories sit under a named disclosure. A cancel action at the form end discards the draft and returns keyboard focus to the edit control. The back control attempts a safe same-origin library return, with `/biblioteca` as its fallback. The build passed after this refinement; the Impeccable detector found one existing 2 px side accent, which was reduced to 1 px. Real browser behavior remains part of the later acceptance review.
+- Commits on `main`: `a8ecc4e` (`feat(db): store private dated reading moments`), `db601c4` (`feat(reading): validate progress and export moments`) and `ff666ed` (`feat(reading): simplify book editor and capture moments`). These and this documentation increment were pushed to `origin/main`. A new Vercel deployment was not checked.
+
+
 ### December 8, 2026 — Voluntary reading ritual
 
 - Added a collapsed, user-opened reflection in the yearly review when that year has at least one completed book with a memory. It links to a saved reading; it sends no reminder, tracks no streak and stores no additional data.

@@ -11,7 +11,7 @@ The book record now has three separate private memories: `resumen_analisis` for 
 | Priority | Outcome | Acceptance evidence |
 | --- | --- | --- |
 | 1. Return feels personal | Private reading capsule, yearly review, optional gentle rituals and intentional shelves | A reader can revisit dated memories and export/delete them; reminders require opt-in; no streak penalties. |
-| 2. Reading record | Clear states, optional progress, memories during and after reading | Saving and revisiting a moment retains its date; status changes do not rewrite older memories; mobile and keyboard flows pass. |
+| 2. Reading record | Clear states, optional progress, memories during and after reading | Page marker and dated private moments are implemented; authenticated save/revisit/export, keyboard and mobile acceptance remain pending. Status changes must not rewrite older moments. |
 | 3. Discovery | Useful filters, explainable library-based suggestions, editorial paths and previewed import | Suggestions explain their source and use only private data; import shows a preview, deduplicates and requires confirmation. |
 | 4. Everyday accessibility | Keyboard, screen reader, contrast, reduced motion, text sizing, clear loading and error states | Core journeys pass manual and automated accessibility review at 320–1440 px, with slow-network and touch checks. |
 | 5. Colombia launch trust | Registration, recovery, export, closure, backup/restore and adolescent operating rules | End-to-end evidence for real users, verified recovery/restore and legal review; no claim of teen self-registration before authorization is operational. |
