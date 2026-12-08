@@ -23,6 +23,16 @@ Vercel reports production deployment `dpl_FjpbhaH25qsNumBXFeSpgpy1TdAb` READY at
 
 ## Change record
 
+### December 8, 2026 — Separate book facts from reading memories
+
+- Corrected the detail grid so dated moments and the main reading-memory section share one content column in that order. On a completed book, "Lo que dejó esta lectura" now appears below "Instantes entre páginas" instead of wrapping into another grid cell.
+- Limited "Editar ficha" to state, page progress, rating, reading date, format, provenance, shelf and cover. The main opinion, memorable scene, saved lines and character now have one inline editor in the reading-memory section. "Más detalles de esta historia" is a disclosure on the saved-book page. Existing memory values are displayed and are not migrated or rewritten.
+- Split the server update payloads: a book-facts save excludes all memory columns, while memory saves compare the previously viewed values before updating only the four memory columns. A conflict keeps the reader's draft in place. Added a regression check that the facts payload omits memories.
+- New-book creation now offers a touch-friendly 0–10 rating slider, exact tenth adjustment, live score feedback and a clear option to leave or return to an unrated book. The stored score and its existing server validation are unchanged.
+- Verification: `npm run typecheck`, `npm run build`, all 55 tests, `git diff --check` and the Impeccable mechanical detector (zero findings) passed. Authenticated save/reload, browser layout at mobile widths, screen-reader and physical-device checks remain for the later acceptance review. No database or provider change was required. The commits were pushed to `origin/main`; no Vercel deployment was explicitly checked.
+- Commits: `b936ab6` (`fix(reading): separate book facts from memories`) and `f3b9f51` (`feat(ui): focus the book page on reading memories`), plus this documentation update on `main`.
+
+
 ### December 8, 2026 — Optional reading progress and dated moments
 
 - Began roadmap priority 2 with an optional page marker on each book, shown in its detail and the current-reading dashboard card. Values are limited to 0–1,000,000 and cannot exceed the book's known page count. Existing books keep a null marker.
