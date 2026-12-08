@@ -23,6 +23,12 @@ Vercel reports production deployment `dpl_FjpbhaH25qsNumBXFeSpgpy1TdAb` READY at
 
 ## Change record
 
+### December 8, 2026 — Clear library loading and reduced motion
+
+- Began priority 4 with a route loading state for the protected library, book detail, addition and data pages. It announces progress through a status message and uses decorative responsive placeholders hidden from assistive technology. Book cards retain their hover/focus border and shadow feedback while movement is limited to users who have not requested reduced motion.
+- Verification: `npm run typecheck`, `npm run build` and `git diff --check` passed. No new behavior test was added for the route convention and CSS change. Authenticated navigation timing, screen-reader announcement, contrast, text zoom, keyboard and physical-device checks remain for acceptance. Pushed to `origin/main`.
+- Commit: `feat(a11y): clarify library loading and respect reduced motion`.
+
 ### December 8, 2026 — Editorial paths through the library
 
 - Finished the initial priority 3 discovery paths with three optional catalog routes: completed books with written memories, pending books on a named shelf, and abandoned books. Each path appears only when it has matching records, explains its selection, and resets other filters when chosen. A pressed state and result count identify the active path; the controls are native buttons in a horizontally scrollable mobile row.
