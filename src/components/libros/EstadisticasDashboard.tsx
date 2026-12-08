@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useMemo, useRef, useState, useTransition } from 'react'
+import Link from 'next/link'
 import { BookOpenText, Check, Leaf, Pencil, RotateCcw } from 'lucide-react'
 import { guardarMeta, obtenerMeta } from '@/lib/metas'
 import { readingStatistics } from '@/lib/statistics'
@@ -75,6 +76,14 @@ export default function EstadisticasDashboard({
 
   const stats = useMemo(
     () => readingStatistics(libros, anioSeleccionado),
+    [libros, anioSeleccionado]
+  )
+  const recuerdosDelAnio = useMemo(
+    () => libros
+      .filter(libro => libro.estado === 'Leído' && libro.anio_lectura === anioSeleccionado &&
+        (libro.resumen_analisis || libro.escena_memorable || libro.citas_destacadas))
+      .sort((a, b) => (b.mes_lectura ?? 0) - (a.mes_lectura ?? 0) || b.updated_at.localeCompare(a.updated_at))
+      .slice(0, 3),
     [libros, anioSeleccionado]
   )
   const cargando = cargandoMeta || anioMeta !== anioSeleccionado
@@ -329,6 +338,29 @@ export default function EstadisticasDashboard({
       <p className="dashboard-scope">
         Las cifras cuentan solo los libros terminados en {anioSeleccionado}.
       </p>
+      {stats.total > 0 && (
+        <section className="yearly-memory" aria-labelledby="yearly-memory-title">
+          <div>
+            <p className="scene-kicker"><BookOpenText aria-hidden="true" /> Tu año entre páginas</p>
+            <h3 id="yearly-memory-title">Las historias de {anioSeleccionado}</h3>
+            <p>{recuerdosDelAnio.length
+              ? 'Abre las huellas que guardaste. A veces una frase devuelve un año entero.'
+              : 'Terminaste lecturas este año. Puedes volver a sus fichas cuando quieras dejar una huella.'}</p>
+          </div>
+          {recuerdosDelAnio.length > 0 && (
+            <ul>
+              {recuerdosDelAnio.map(libro => (
+                <li key={libro.id}>
+                  <Link href={`/biblioteca/${libro.id}`}>
+                    <span>{libro.titulo}</span>
+                    <span aria-hidden="true">↗</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      )}
     </section>
   )
 }

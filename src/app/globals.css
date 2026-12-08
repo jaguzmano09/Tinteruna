@@ -1137,3 +1137,10 @@ summary {
 .memory-return-book { margin-top: .7rem; font-size: .85rem; font-weight: 700; color: var(--brand-stamp-dark); overflow-wrap: anywhere; }
 .memory-return-quote { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; margin-top: .4rem; color: var(--brand-ink); font-family: var(--type-editorial), Georgia, serif; font-size: 1.05rem; line-height: 1.5; overflow-wrap: anywhere; }
 .memory-return-link { display: inline-flex; align-items: center; gap: .35rem; min-height: 2.75rem; font-size: .85rem; }
+.yearly-memory { display: grid; gap: 1rem; margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--brand-rule); }
+.yearly-memory h3 { font-family: var(--type-editorial), Georgia, serif; font-size: clamp(1.3rem, 2.5vw, 1.65rem); color: var(--brand-cloth); }
+.yearly-memory p:last-child { max-width: 55ch; margin-top: .4rem; font-size: .85rem; line-height: 1.6; color: var(--muted-foreground); }
+.yearly-memory ul { display: grid; gap: .5rem; }
+.yearly-memory li a { display: flex; min-height: 2.75rem; align-items: center; justify-content: space-between; gap: 1rem; padding: .5rem .75rem; border: 1px solid var(--brand-rule); border-radius: .55rem .15rem .55rem .15rem; background: rgb(250 247 237 / .9); color: var(--brand-cloth); font-size: .85rem; text-decoration: underline; text-decoration-color: var(--brand-gilt); text-underline-offset: .2rem; overflow-wrap: anywhere; }
+.yearly-memory li a:hover { border-color: var(--brand-stamp); }
+@media (min-width: 800px) { .yearly-memory { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; } }
