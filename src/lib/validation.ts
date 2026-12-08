@@ -142,7 +142,6 @@ export function bookDetailsChanges(value: unknown) {
     mes_lectura: personal.mes_lectura,
     formato: personal.formato,
     procedencia: personal.procedencia,
-    paginas_leidas: personal.paginas_leidas,
     portada_url: coverUrl(v.portada_url)
   }
 }

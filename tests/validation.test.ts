@@ -19,6 +19,7 @@ test('editing book details leaves saved memories outside the update payload', ()
   assert.equal(details.puntuacion, 8.5)
   for (const key of ['resumen_analisis', 'escena_memorable', 'citas_destacadas', 'personaje_favorito'])
     assert.equal(Object.hasOwn(details, key), false)
+  assert.equal(Object.hasOwn(details, 'paginas_leidas'), false)
 })
 test('invalid ranges and field types are rejected at runtime', () => {
   for (const change of [{ puntuacion: 11 }, { puntuacion: NaN }, { puntuacion: '8' }, { puntuacion: 1.23 },

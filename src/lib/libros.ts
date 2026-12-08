@@ -4,6 +4,7 @@ import type { GoogleBookResult, Libro, MomentoLectura } from './types'
 import {
   bookDetailsChanges,
   googleBook,
+  integer,
   manualBook,
   personalData,
   uuid,
@@ -65,12 +66,6 @@ async function guardarRegistro(
 export async function actualizarLibro(id: string, cambios: unknown) {
   const { supabase, user } = await requireUser()
   const parsed = bookDetailsChanges(cambios)
-  if (parsed.paginas_leidas !== null) {
-    const { data: actual, error: lecturaError } = await supabase
-      .from('libros').select('paginas').eq('id', uuid(id)).eq('user_id', user.id).single()
-    if (lecturaError || (actual.paginas !== null && parsed.paginas_leidas > actual.paginas))
-      throw new Error('El avance supera las páginas de este libro.')
-  }
   const { data, error } = await supabase
     .from('libros')
     .update(parsed)
@@ -84,38 +79,26 @@ export async function actualizarLibro(id: string, cambios: unknown) {
   return data as Libro
 }
 
-export async function guardarNotaLibro(
-  id: string,
-  nota: unknown,
-  notaAnterior: string | null
-) {
+export async function guardarAvanceLibro(id: string, avance: unknown) {
   const { supabase, user } = await requireUser()
   const libroId = uuid(id)
-
-  if (
-    typeof nota !== 'string' ||
-    nota.length > 20000 ||
-    (notaAnterior !== null &&
-      (typeof notaAnterior !== 'string' || notaAnterior.length > 20000))
-  ) {
-    throw new Error('Nota inválida.')
-  }
-
-  const update = supabase
-    .from('libros')
-    .update({ resumen_analisis: nota.trim() || null })
-    .eq('id', libroId)
-    .eq('user_id', user.id)
-  const matchingNote =
-    notaAnterior === null
-      ? update.is('resumen_analisis', null)
-      : update.eq('resumen_analisis', notaAnterior)
-  const { data, error } = await matchingNote.select('id').maybeSingle()
-
-  if (error || !data) throw new Error('No se pudo guardar la nota.')
+  const paginasLeidas = avance === null ? null : integer(avance, 0, 1000000)
+  const { data: libro, error: lecturaError } = await supabase.from('libros')
+    .select('estado,paginas').eq('id', libroId).eq('user_id', user.id).maybeSingle()
+  if (lecturaError || !libro || !['Leyendo', 'Abandonado'].includes(libro.estado))
+    throw new Error('No se puede actualizar el avance de este libro.')
+  if (paginasLeidas !== null && libro.paginas !== null && paginasLeidas > libro.paginas)
+    throw new Error('El avance supera las páginas del libro.')
+  const { data, error } = await supabase.from('libros')
+    .update({ paginas_leidas: paginasLeidas })
+    .eq('id', libroId).eq('user_id', user.id).eq('estado', libro.estado)
+    .select('paginas_leidas').maybeSingle()
+  if (error || !data) throw new Error('No se pudo guardar el avance.')
   revalidatePath('/biblioteca')
   revalidatePath(`/biblioteca/${libroId}`)
+  return paginasLeidas
 }
+
 
 export async function guardarRecuerdosLibro(
   id: string,
