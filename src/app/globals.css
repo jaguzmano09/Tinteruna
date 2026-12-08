@@ -1127,3 +1127,7 @@ summary {
 .memory-prompts button { min-height: 2.75rem; padding: .55rem .8rem; border: 1px solid color-mix(in srgb, var(--brand-gilt) 60%, var(--brand-rule)); border-radius: .65rem .2rem .65rem .2rem; background: rgb(250 247 237 / .92); color: var(--brand-cloth); font-size: .78rem; text-align: left; transition: background-color 160ms ease; }
 .memory-prompts button:hover { background: color-mix(in srgb, var(--brand-gilt) 18%, var(--brand-paper)); }
 .memory-prompts button:disabled { opacity: .55; cursor: not-allowed; }
+.reading-memory-panel { padding: 1.25rem; border: 1px solid var(--brand-rule); border-radius: .75rem .2rem .75rem .2rem; background: rgb(250 247 237 / .92); }
+.reading-quote-list { display: grid; gap: 1rem; }
+.reading-quote-list li { padding-left: 1rem; border-left: 2px solid var(--brand-gilt); }
+.reading-quote-list blockquote { white-space: pre-wrap; overflow-wrap: anywhere; color: var(--brand-cloth); font-family: var(--type-editorial), Georgia, serif; font-size: 1.1rem; font-style: italic; line-height: 1.6; }

@@ -74,6 +74,9 @@ export default function LibroDetalle({ libro }: { libro: Libro }) {
   const [resumenAnalisis, setResumenAnalisis] = useState(
     libro.resumen_analisis ?? ''
   )
+  const [escenaMemorable, setEscenaMemorable] = useState(
+    libro.escena_memorable ?? ''
+  )
   const [personajeFavorito, setPersonajeFavorito] = useState(
     libro.personaje_favorito ?? ''
   )
@@ -103,6 +106,7 @@ export default function LibroDetalle({ libro }: { libro: Libro }) {
         estado,
         puntuacion: puntuacion ? Number(puntuacion) : null,
         resumen_analisis: resumenAnalisis || null,
+        escena_memorable: escenaMemorable || null,
         personaje_favorito: personajeFavorito || null,
         citas_destacadas: citasDestacadas || null,
         anio_lectura: anioLectura ? Number(anioLectura) : null,
@@ -140,6 +144,7 @@ export default function LibroDetalle({ libro }: { libro: Libro }) {
     setEstado(destino === 'estado' ? 'Leyendo' : libro.estado)
     setPuntuacion(libro.puntuacion?.toString() ?? '')
     setResumenAnalisis(libro.resumen_analisis ?? '')
+    setEscenaMemorable(libro.escena_memorable ?? '')
     setPersonajeFavorito(libro.personaje_favorito ?? '')
     setCitasDestacadas(libro.citas_destacadas ?? '')
     setAnioLectura(libro.anio_lectura?.toString() ?? '')
@@ -526,6 +531,21 @@ export default function LibroDetalle({ libro }: { libro: Libro }) {
               </div>
 
               <div>
+                <label htmlFor="escena-memorable" className="block text-sm font-medium mb-1">
+                  La escena que más te marcó (opcional)
+                </label>
+                <p className="reading-field-hint">Una imagen, un diálogo o un instante que todavía recuerdas.</p>
+                <textarea
+                  id="escena-memorable"
+                  value={escenaMemorable}
+                  onChange={e => setEscenaMemorable(e.target.value)}
+                  maxLength={4000}
+                  rows={3}
+                  className="editorial-input"
+                />
+              </div>
+
+              <div>
                 <label htmlFor="librodetallemodal-8" className="block text-sm font-medium mb-1">
                   Un personaje que recuerdas (opcional)
                 </label>
@@ -543,15 +563,17 @@ export default function LibroDetalle({ libro }: { libro: Libro }) {
                   htmlFor="librodetallemodal-10"
                   className="block text-sm font-medium mb-1"
                 >
-                  Una frase que quieres recordar (opcional)
+                  Frases memorables que quieres guardar (opcional)
                 </label>
                 <textarea
                   id="librodetallemodal-10"
                   value={citasDestacadas}
                   onChange={e => setCitasDestacadas(e.target.value)}
                   rows={3}
+                  maxLength={20000}
                   className="editorial-input"
                 />
+                <p className="reading-field-hint">Escribe cada frase en una línea distinta. Se guardarán solo en tu biblioteca privada.</p>
               </div>
 
               <button
@@ -691,6 +713,19 @@ export default function LibroDetalle({ libro }: { libro: Libro }) {
                 )}
               </section>
 
+              {!libro.resumen_analisis && !libro.escena_memorable && !libro.citas_destacadas && (
+                <div className="reading-memory-panel mt-7 max-w-[66ch]">
+                  <p className="font-display text-xl text-cloth">Nunca es tarde para volver a esta historia.</p>
+                  <p className="mt-2 text-sm leading-relaxed text-ink/75">Aunque la guardaras hace tiempo, una impresión, una escena o una frase bastan para empezar a reconstruir el recuerdo.</p>
+                  <button type="button" className="editorial-link mt-3 min-h-11 text-sm" onClick={() => abrirEdicion('notas')}>Añadir mis recuerdos</button>
+                </div>
+              )}
+              {libro.escena_memorable && (
+                <section className="reading-memory-panel mt-7 max-w-[66ch]" aria-labelledby="saved-scene-title">
+                  <h3 id="saved-scene-title" className="font-display text-xl text-cloth">La escena que te marcó</h3>
+                  <p className="mt-3 whitespace-pre-wrap wrap-break-word leading-relaxed">{libro.escena_memorable}</p>
+                </section>
+              )}
               {libro.citas_destacadas && (
                 <section
                   className="mt-7 max-w-[66ch] border-y border-rule py-6"
@@ -700,11 +735,11 @@ export default function LibroDetalle({ libro }: { libro: Libro }) {
                     id="saved-quotes-title"
                     className="flex items-center gap-2 font-display text-xl text-cloth"
                   >
-                    Citas que guardaste
+                    Frases que guardaste
                   </h3>
-                  <blockquote className="mt-3 whitespace-pre-wrap wrap-break-word font-display text-lg italic leading-relaxed text-cloth">
-                    {libro.citas_destacadas}
-                  </blockquote>
+                  <ul className="reading-quote-list mt-3">
+                    {libro.citas_destacadas.split('\n').filter(Boolean).map((frase, index) => <li key={index}><blockquote>{frase}</blockquote></li>)}
+                  </ul>
                 </section>
               )}
               {libro.personaje_favorito && (
