@@ -3,9 +3,10 @@
 import { safeCover } from '@/lib/covers'
 import { useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { ArrowLeft, Bookmark, Pencil, Save, Leaf, Check, FlaskConical } from 'lucide-react'
-import { actualizarLibro, eliminarLibro, guardarNotaLibro } from '@/lib/libros'
+import { ArrowLeft, Bookmark, Save, FlaskConical } from 'lucide-react'
+import { actualizarLibro, eliminarLibro } from '@/lib/libros'
 import MomentosLectura from './MomentosLectura'
+import RecuerdosLibro from './RecuerdosLibro'
 import type {
   Libro,
   MomentoLectura,
@@ -21,52 +22,31 @@ const PROCEDENCIAS: ProcedenciaLibro[] = [
   'Regalado',
   'Comprado'
 ]
-const MEMORY_PROMPTS = [
-  '¿Qué momento te hizo detenerte?',
-  '¿Dónde estabas cuando lo leíste?',
-  '¿Qué le dirías a tu yo de entonces?'
-]
-
 const READING_CONTEXT = {
   Leído: {
-    label: 'Leído',
-    heading: 'Lo que dejó esta lectura',
-    prompt: '¿Qué escena o sensación se quedó contigo?'
+    label: 'Leído'
   },
   Leyendo: {
-    label: 'En lectura',
-    heading: 'Entre páginas',
-    prompt: '¿Qué impresión quieres recordar cuando vuelvas?'
+    label: 'En lectura'
   },
   Pendiente: {
-    label: 'Pendiente',
-    heading: 'Una historia por abrir',
-    prompt: '¿Qué te hizo guardar este libro?'
+    label: 'Pendiente'
   },
   Abandonado: {
-    label: 'Abandonado',
-    heading: 'Un libro al que puedes volver',
-    prompt: '¿Qué te atrajo la primera vez?'
+    label: 'Abandonado'
   }
 } satisfies Record<
   EstadoLectura,
-  { label: string; heading: string; prompt: string }
+  { label: string }
 >
 
 export default function LibroDetalle({ libro, momentos }: { libro: Libro; momentos: MomentoLectura[] }) {
   const router = useRouter()
   const [error, setError] = useState<string | null>(null)
   const [editando, setEditando] = useState(false)
-  const [focoEdicion, setFocoEdicion] = useState<'estado' | 'notas'>('notas')
   const [guardando, setGuardando] = useState(false)
   const [eliminando, setEliminando] = useState(false)
-  const [notaAnterior, setNotaAnterior] = useState<string | null>(null)
-  const [borradorNota, setBorradorNota] = useState<string | null>(null)
-  const [guardandoNota, setGuardandoNota] = useState(false)
-  const [errorNota, setErrorNota] = useState(false)
-  const [notaGuardada, setNotaGuardada] = useState(false)
   const [portadaFallida, setPortadaFallida] = useState<string | null>(null)
-  const notaInput = useRef<HTMLTextAreaElement>(null)
   const editToggle = useRef<HTMLButtonElement>(null)
 
   const [estado, setEstado] = useState(libro.estado)
@@ -74,20 +54,8 @@ export default function LibroDetalle({ libro, momentos }: { libro: Libro; moment
   const [puntuacion, setPuntuacion] = useState(
     libro.puntuacion?.toString() ?? ''
   )
-  const [resumenAnalisis, setResumenAnalisis] = useState(
-    libro.resumen_analisis ?? ''
-  )
-  const [escenaMemorable, setEscenaMemorable] = useState(
-    libro.escena_memorable ?? ''
-  )
   const [estanteriaPersonal, setEstanteriaPersonal] = useState(
     libro.estanteria_personal ?? ''
-  )
-  const [personajeFavorito, setPersonajeFavorito] = useState(
-    libro.personaje_favorito ?? ''
-  )
-  const [citasDestacadas, setCitasDestacadas] = useState(
-    libro.citas_destacadas ?? ''
   )
   const [anioLectura, setAnioLectura] = useState(
     libro.anio_lectura?.toString() ?? ''
@@ -112,11 +80,7 @@ export default function LibroDetalle({ libro, momentos }: { libro: Libro; moment
         estado,
         paginas_leidas: paginasLeidas === '' ? null : Number(paginasLeidas),
         puntuacion: puntuacion ? Number(puntuacion) : null,
-        resumen_analisis: resumenAnalisis || null,
-        escena_memorable: escenaMemorable || null,
         estanteria_personal: estanteriaPersonal || null,
-        personaje_favorito: personajeFavorito || null,
-        citas_destacadas: citasDestacadas || null,
         anio_lectura: anioLectura ? Number(anioLectura) : null,
         mes_lectura: anioLectura && mesLectura ? Number(mesLectura) : null,
         formato: formato || null,
@@ -148,22 +112,17 @@ export default function LibroDetalle({ libro, momentos }: { libro: Libro; moment
     }
   }
 
-  function abrirEdicion(destino: 'estado' | 'notas') {
+  function abrirEdicion(destino: 'estado' | 'ficha') {
     setEstado(destino === 'estado' ? 'Leyendo' : libro.estado)
     setPaginasLeidas(libro.paginas_leidas?.toString() ?? '')
     setPuntuacion(libro.puntuacion?.toString() ?? '')
-    setResumenAnalisis(libro.resumen_analisis ?? '')
-    setEscenaMemorable(libro.escena_memorable ?? '')
     setEstanteriaPersonal(libro.estanteria_personal ?? '')
-    setPersonajeFavorito(libro.personaje_favorito ?? '')
-    setCitasDestacadas(libro.citas_destacadas ?? '')
     setAnioLectura(libro.anio_lectura?.toString() ?? '')
     setMesLectura(libro.mes_lectura?.toString() ?? '')
     setFormato(libro.formato ?? '')
     setProcedencia(libro.procedencia ?? '')
     setPortadaUrl(libro.portada_url ?? '')
     setError(null)
-    setFocoEdicion(destino)
     setEditando(true)
   }
 
@@ -187,35 +146,9 @@ export default function LibroDetalle({ libro, momentos }: { libro: Libro; moment
     router.push('/biblioteca')
   }
 
-  async function guardarHuella() {
-    if (borradorNota === null || guardandoNota) return
-    setGuardandoNota(true)
-    setErrorNota(false)
-    try {
-      await guardarNotaLibro(libro.id, borradorNota, notaAnterior)
-      setBorradorNota(null)
-      setNotaGuardada(true)
-      router.refresh()
-    } catch {
-      setErrorNota(true)
-    } finally {
-      setGuardandoNota(false)
-    }
-  }
-
-  function agregarPregunta(pregunta: string) {
-    setBorradorNota(anterior => {
-      const texto = anterior ?? ''
-      if (texto.includes(pregunta)) return texto
-      return `${texto.trimEnd()}${texto.trim() ? '\n\n' : ''}${pregunta}\n`.slice(0, 20000)
-    })
-    requestAnimationFrame(() => notaInput.current?.focus())
-  }
-
   const contexto = READING_CONTEXT[libro.estado]
   const portada = safeCover(libro.portada_url)
   const sceneIndex = Array.from(libro.id).reduce((sum, char) => sum + char.charCodeAt(0), 0) % 4
-  const editandoNota = borradorNota !== null
   const fechaLectura = libro.anio_lectura
     ? libro.mes_lectura
       ? `${new Date(2000, libro.mes_lectura - 1).toLocaleDateString('es-CO', { month: 'long' })} de ${libro.anio_lectura}`
@@ -340,7 +273,7 @@ export default function LibroDetalle({ libro, momentos }: { libro: Libro; moment
                   <button
                     type="button"
                     className="editorial-button"
-                    disabled={eliminando || editandoNota}
+                    disabled={eliminando}
                     onClick={() => abrirEdicion('estado')}
                   >
                     {libro.estado === 'Pendiente'
@@ -351,11 +284,11 @@ export default function LibroDetalle({ libro, momentos }: { libro: Libro; moment
               <button
                 type="button"
                 ref={editToggle}
-                disabled={guardando || eliminando || editandoNota}
+                disabled={guardando || eliminando}
                 className="editorial-link min-h-11 text-sm"
                 onClick={() => {
                   if (editando) cancelarEdicion()
-                  else abrirEdicion('notas')
+                  else abrirEdicion('ficha')
                 }}
               >
                 {editando ? 'Cancelar edición' : 'Editar ficha'}
@@ -376,9 +309,9 @@ export default function LibroDetalle({ libro, momentos }: { libro: Libro; moment
               id="edit-reading-title"
               className="mb-5 font-display text-2xl text-cloth"
             >
-              Editar ficha y recuerdos
+              Editar ficha
             </h2>
-            <p className="reading-edit-intro">Actualiza los datos del libro y deja una opinión para volver a este momento. Empieza por lo que sentiste; los demás recuerdos son opcionales.</p>
+            <p className="reading-edit-intro">Actualiza el estado, avance y datos de este libro. Tus impresiones y escenas se escriben desde la sección de recuerdos.</p>
             <form
               className="space-y-4"
               aria-busy={guardando}
@@ -399,7 +332,7 @@ export default function LibroDetalle({ libro, momentos }: { libro: Libro; moment
                   </label>
                   <select
                     id="librodetallemodal-2"
-                    autoFocus={focoEdicion === 'estado'}
+                    autoFocus
                     value={estado}
                     onChange={e => {
                       const siguiente = e.target.value as EstadoLectura
@@ -487,109 +420,30 @@ export default function LibroDetalle({ libro, momentos }: { libro: Libro; moment
               </fieldset>
 
               <fieldset className="flex flex-col gap-4 border-b border-rule pb-6">
-                <legend className="mb-2 font-display text-xl text-cloth">Lo que te dejó</legend>
-              <div>
-                <label
-                  htmlFor="librodetallemodal-9"
-                  className="block text-sm font-medium mb-1"
-                >
-                  ¿Qué te hizo sentir este libro? Tu opinión principal
-                </label>
-                <p className="reading-field-hint">No necesitas una reseña formal. Cuenta qué cambió, qué te acompañó o qué imagen vuelve al pensar en esta historia.</p>
-                <textarea
-                  id="librodetallemodal-9"
-                  autoFocus={focoEdicion === 'notas'}
-                  value={resumenAnalisis}
-                  onChange={e => setResumenAnalisis(e.target.value)}
-                  rows={6}
-                  maxLength={20000}
-                  className="editorial-input"
-                />
-                <div className="memory-prompts" aria-label="Preguntas opcionales para recordar esta lectura">
-                  <p>Si quieres, añade una pregunta a tu opinión:</p>
-                  <div>{MEMORY_PROMPTS.map(pregunta => (
-                    <button key={pregunta} type="button" disabled={guardando} onClick={() => setResumenAnalisis(texto => texto.includes(pregunta) ? texto : `${texto.trimEnd()}${texto.trim() ? '\n\n' : ''}${pregunta}\n`.slice(0, 20000))}>{pregunta}</button>
-                  ))}</div>
-                </div>
-              </div>
-              </fieldset>
-
-              <details className="reading-edit-more">
-                <summary>Más detalles de esta historia</summary>
-                <div className="mt-4 flex flex-col gap-4">
-                  <div className="grid gap-4 sm:grid-cols-2">
-                    <div>
-                      <label htmlFor="librodetallemodal-4" className="block text-sm font-medium mb-1">Formato</label>
-                      <select id="librodetallemodal-4" value={formato} onChange={e => setFormato(e.target.value as FormatoLectura)} className="editorial-input">
-                        <option value="">Sin especificar</option>{FORMATOS.map(f => <option key={f} value={f}>{f}</option>)}
-                      </select>
-                    </div>
-                    <div>
-                      <label htmlFor="librodetallemodal-5" className="block text-sm font-medium mb-1">Procedencia</label>
-                      <select id="librodetallemodal-5" value={procedencia} onChange={e => setProcedencia(e.target.value as ProcedenciaLibro)} className="editorial-input">
-                        <option value="">Sin especificar</option>{PROCEDENCIAS.map(p => <option key={p} value={p}>{p}</option>)}
-                      </select>
-                    </div>
+                <legend className="mb-2 font-display text-xl text-cloth">Datos del libro</legend>
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <div>
+                    <label htmlFor="librodetallemodal-4" className="block text-sm font-medium mb-1">Formato</label>
+                    <select id="librodetallemodal-4" value={formato} onChange={e => setFormato(e.target.value as FormatoLectura)} className="editorial-input">
+                      <option value="">Sin especificar</option>{FORMATOS.map(f => <option key={f} value={f}>{f}</option>)}
+                    </select>
                   </div>
                   <div>
-                    <label htmlFor="librodetallemodal-1" className="block text-sm font-medium mb-1">URL de portada (enlace directo a una imagen)</label>
-                    <input id="librodetallemodal-1" type="url" value={portadaUrl} onChange={e => setPortadaUrl(e.target.value)} className="editorial-input" />
+                    <label htmlFor="librodetallemodal-5" className="block text-sm font-medium mb-1">Procedencia</label>
+                    <select id="librodetallemodal-5" value={procedencia} onChange={e => setProcedencia(e.target.value as ProcedenciaLibro)} className="editorial-input">
+                      <option value="">Sin especificar</option>{PROCEDENCIAS.map(p => <option key={p} value={p}>{p}</option>)}
+                    </select>
                   </div>
-
-              <div>
-                <label htmlFor="estanteria-personal" className="block text-sm font-medium mb-1">Una estantería para esta historia (opcional)</label>
-                <p className="reading-field-hint">Ponle una intención propia: «Para días de lluvia», «Quiero releer» o la que tú imagines.</p>
-                <input id="estanteria-personal" type="text" maxLength={80} value={estanteriaPersonal} onChange={e => setEstanteriaPersonal(e.target.value)} className="editorial-input" />
-              </div>
-
-              <div>
-                <label htmlFor="escena-memorable" className="block text-sm font-medium mb-1">
-                  La escena que más te marcó (opcional)
-                </label>
-                <p className="reading-field-hint">Una imagen, un diálogo o un instante que todavía recuerdas.</p>
-                <textarea
-                  id="escena-memorable"
-                  value={escenaMemorable}
-                  onChange={e => setEscenaMemorable(e.target.value)}
-                  maxLength={4000}
-                  rows={3}
-                  className="editorial-input"
-                />
-              </div>
-
-              <div>
-                <label htmlFor="librodetallemodal-8" className="block text-sm font-medium mb-1">
-                  Un personaje que recuerdas (opcional)
-                </label>
-                <input
-                  id="librodetallemodal-8"
-                  type="text"
-                  value={personajeFavorito}
-                  onChange={e => setPersonajeFavorito(e.target.value)}
-                  className="editorial-input"
-                />
-              </div>
-
-              <div>
-                <label
-                  htmlFor="librodetallemodal-10"
-                  className="block text-sm font-medium mb-1"
-                >
-                  Frases memorables que quieres guardar (opcional)
-                </label>
-                <textarea
-                  id="librodetallemodal-10"
-                  value={citasDestacadas}
-                  onChange={e => setCitasDestacadas(e.target.value)}
-                  rows={3}
-                  maxLength={20000}
-                  className="editorial-input"
-                />
-                <p className="reading-field-hint">Escribe cada frase en una línea distinta. Se guardarán solo en tu biblioteca privada.</p>
-              </div>
-
                 </div>
-              </details>
+                <div>
+                  <label htmlFor="estanteria-personal" className="block text-sm font-medium mb-1">Tu estantería (opcional)</label>
+                  <input id="estanteria-personal" type="text" maxLength={80} value={estanteriaPersonal} onChange={e => setEstanteriaPersonal(e.target.value)} className="editorial-input" />
+                </div>
+                <div>
+                  <label htmlFor="librodetallemodal-1" className="block text-sm font-medium mb-1">URL de portada (opcional)</label>
+                  <input id="librodetallemodal-1" type="url" value={portadaUrl} onChange={e => setPortadaUrl(e.target.value)} className="editorial-input" />
+                </div>
+              </fieldset>
 
               <div className="flex flex-wrap items-center gap-4 pt-3">
               <button
@@ -606,179 +460,27 @@ export default function LibroDetalle({ libro, momentos }: { libro: Libro; moment
           </section>
         ) : (
           <>
-            <MomentosLectura libroId={libro.id} estado={libro.estado} momentos={momentos} />
-            <section
-              className="min-w-0 pb-8"
-              aria-labelledby="reading-memory-title"
-            >
-              <h2
-                id="reading-memory-title"
-                className="mt-2 max-w-xl font-display text-4xl leading-tight text-cloth sm:text-5xl"
-              >
-                {contexto.heading}
-              </h2>
-              <p className="reading-memory-intro">{libro.estado === 'Pendiente' ? 'Guarda lo que te acercó a esta historia. Cuando vuelvas, recordarás por qué querías abrirla.' : 'Con el tiempo, estas palabras pueden devolverte a quien eras cuando abriste este libro. Empieza por tu impresión; una sola frase también vale.'}</p>
-
-              <section
-                className="journal-sheet mt-7 max-w-[66ch]"
-                aria-labelledby="reading-note-title"
-              >
-                <div className="flex items-center justify-between gap-3 border-b border-rule pb-4">
-                  <h3
-                    id="reading-note-title"
-                    className="font-display text-2xl text-cloth"
-                  >
-                    {libro.estado === 'Pendiente' ? 'Por qué lo guardaste' : 'Lo que sentiste'}
-                  </h3>
-                  <Leaf aria-hidden="true" className="size-5 text-stamp-dark" />
-                </div>
-                <div role="status" className="mt-3">
-                  {notaGuardada && (
-                    <span className="ink-imprint">
-                      <Check aria-hidden="true" className="size-4" /> Huella
-                      guardada
-                    </span>
-                  )}
-                </div>
-                {editandoNota ? (
-                  <form
-                    className="mt-3 space-y-3"
-                    aria-busy={guardandoNota}
-                    onSubmit={e => {
-                      e.preventDefault()
-                      void guardarHuella()
-                    }}
-                  >
-                    <label
-                      htmlFor="reading-note"
-                      className="block text-sm text-ink/80"
-                    >
-                      Tu impresión: {contexto.prompt}
-                    </label>
-                    <textarea
-                      id="reading-note"
-                      ref={notaInput}
-                      autoFocus
-                      maxLength={20000}
-                      rows={6}
-                      className="editorial-input font-display text-lg leading-relaxed"
-                      value={borradorNota}
-                      onChange={e => setBorradorNota(e.target.value)}
-                      disabled={guardandoNota}
-                    />
-                    <div className="memory-prompts" aria-label="Preguntas opcionales para recordar esta lectura">
-                      <p>Si quieres volver a este instante, añade una pregunta:</p>
-                      <div>{MEMORY_PROMPTS.map(pregunta => (
-                        <button key={pregunta} type="button" disabled={guardandoNota} onClick={() => agregarPregunta(pregunta)}>{pregunta}</button>
-                      ))}</div>
-                    </div>
-                    {errorNota && (
-                      <p role="alert" className="editorial-alert">
-                        No se pudo guardar. Si editaste esta nota en otra
-                        ventana, copia tu borrador antes de recargar.
-                      </p>
-                    )}
-                    <div className="flex flex-wrap gap-3">
-                      <button
-                        type="submit"
-                        className="editorial-button"
-                        disabled={guardandoNota}
-                      >
-                        {guardandoNota ? 'Guardando…' : 'Guardar nota'}
-                      </button>
-                      <button
-                        type="button"
-                        className="editorial-link min-h-11 text-sm"
-                        disabled={guardandoNota}
-                        onClick={() => setBorradorNota(null)}
-                      >
-                        Cancelar
-                      </button>
-                    </div>
-                  </form>
-                ) : (
-                  <>
-                    {libro.resumen_analisis ? (
-                      <p className="mt-3 whitespace-pre-wrap wrap-break-word font-display text-xl leading-relaxed text-ink">
-                        {libro.resumen_analisis}
-                      </p>
-                    ) : (
-                      <div className="mt-3 border-y border-rule py-4">
-                        <p className="font-display text-xl italic text-ink/85">
-                          {contexto.prompt}
-                        </p>
-                        <p className="mt-2 text-sm text-ink/75">
-                          {libro.estado === 'Pendiente'
-                            ? 'Una frase sobre por qué lo elegiste será suficiente para recordar este comienzo.'
-                            : '¿Qué sentiste al leerlo? Si quieres, recuerda también una escena, el lugar donde estabas o lo que le dirías a tu yo de entonces.'}
-                        </p>
-                      </div>
-                    )}
-                    <button
-                      type="button"
-                      disabled={eliminando}
-                      className="editorial-link mt-2 inline-flex min-h-11 items-center gap-2 text-sm"
-                      onClick={() => {
-                        setNotaAnterior(libro.resumen_analisis)
-                        setBorradorNota(libro.resumen_analisis ?? '')
-                        setErrorNota(false)
-                        setNotaGuardada(false)
-                      }}
-                    >
-                      <Pencil aria-hidden="true" className="size-4" />
-                      {libro.resumen_analisis
-                        ? 'Editar mi recuerdo'
-                        : libro.estado === 'Pendiente' ? 'Escribir por qué lo guardé' : 'Escribir lo que sentí'}
-                    </button>
-                  </>
-                )}
-              </section>
-
-              {!libro.resumen_analisis && !libro.escena_memorable && !libro.citas_destacadas && (
-                <div className="reading-memory-panel mt-7 max-w-[66ch]">
-                  <p className="font-display text-xl text-cloth">Nunca es tarde para volver a esta historia.</p>
-                  <p className="mt-2 text-sm leading-relaxed text-ink/75">Aunque la guardaras hace tiempo, una impresión, una escena o una frase bastan para empezar a reconstruir el recuerdo.</p>
-                  <button type="button" className="editorial-link mt-3 min-h-11 text-sm" onClick={() => abrirEdicion('notas')}>Añadir mis recuerdos</button>
-                </div>
-              )}
-              {libro.escena_memorable && (
-                <section className="reading-memory-panel mt-7 max-w-[66ch]" aria-labelledby="saved-scene-title">
-                  <h3 id="saved-scene-title" className="font-display text-xl text-cloth">La escena que te marcó</h3>
-                  <p className="mt-3 whitespace-pre-wrap wrap-break-word leading-relaxed">{libro.escena_memorable}</p>
-                </section>
-              )}
-              {libro.citas_destacadas && (
-                <section
-                  className="mt-7 max-w-[66ch] border-y border-rule py-6"
-                  aria-labelledby="saved-quotes-title"
-                >
-                  <h3
-                    id="saved-quotes-title"
-                    className="flex items-center gap-2 font-display text-xl text-cloth"
-                  >
-                    Frases que guardaste
-                  </h3>
-                  <ul className="reading-quote-list mt-3">
-                    {libro.citas_destacadas.split(/\r?\n/).map(frase => frase.trim()).filter(Boolean).map((frase, index) => <li key={index}><blockquote>{frase}</blockquote></li>)}
-                  </ul>
-                </section>
-              )}
-              {libro.personaje_favorito && (
-                <p className="mt-5 wrap-break-word text-sm text-ink/85">
-                  <strong>Personaje favorito:</strong>{' '}
-                  {libro.personaje_favorito}
-                </p>
-              )}
-              {libro.estanteria_personal && (
-                <p className="mt-5 text-sm text-ink/85"><strong>Tu estantería:</strong> {libro.estanteria_personal}</p>
-              )}
-            </section>
+            <div className="reading-detail-content min-w-0 md:col-start-2">
+              <MomentosLectura libroId={libro.id} estado={libro.estado} momentos={momentos} />
+              <RecuerdosLibro libro={libro} />
+              <details className="reading-edit-more mt-8">
+                <summary>Más detalles de esta historia</summary>
+                <dl className="mt-4 grid gap-3 text-sm text-ink/85 sm:grid-cols-2">
+                  {libro.editorial && <div><dt className="font-medium">Editorial</dt><dd>{libro.editorial}</dd></div>}
+                  {libro.fecha_publicacion && <div><dt className="font-medium">Publicación</dt><dd>{libro.fecha_publicacion}</dd></div>}
+                  {libro.formato && <div><dt className="font-medium">Formato</dt><dd>{libro.formato}</dd></div>}
+                  {libro.procedencia && <div><dt className="font-medium">Procedencia</dt><dd>{libro.procedencia}</dd></div>}
+                  {libro.estanteria_personal && <div><dt className="font-medium">Tu estantería</dt><dd>{libro.estanteria_personal}</dd></div>}
+                  {libro.isbn && <div><dt className="font-medium">ISBN</dt><dd>{libro.isbn}</dd></div>}
+                </dl>
+              </details>
+            </div>
 
             <footer className="border-t border-rule pt-4 md:col-span-full">
               <button
                 type="button"
                 onClick={handleEliminar}
-                disabled={eliminando || guardando || editandoNota}
+                disabled={eliminando || guardando}
                 className="min-h-11 rounded-sm text-sm text-stamp-dark underline underline-offset-4 disabled:opacity-60"
               >
                 {eliminando ? 'Eliminando…' : 'Eliminar de mi biblioteca'}

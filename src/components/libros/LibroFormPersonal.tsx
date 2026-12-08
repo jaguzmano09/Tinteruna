@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { BookmarkCheck, Loader2 } from 'lucide-react'
 import PortadaLibro from './PortadaLibro'
+import CalificacionInteractiva from './CalificacionInteractiva'
 import { guardarLibro, guardarLibroManual } from '@/lib/libros'
 import type {
   BookMetadata,
@@ -213,6 +214,8 @@ export default function LibroFormPersonal({
           />
         </div>
 
+        <CalificacionInteractiva value={puntuacion} onChange={setPuntuacion} />
+
         {estado === 'Leído' && (
           <p className="text-sm leading-relaxed text-ink/75">
             {anioLectura
@@ -248,26 +251,6 @@ export default function LibroFormPersonal({
             </div>
 
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-              <div>
-                <label
-                  htmlFor="libroformpersonal-3"
-                  className="block text-sm font-medium mb-1"
-                >
-                  Puntuación (0-10)
-                </label>
-                <input
-                  id="libroformpersonal-3"
-                  type="number"
-                  min="0"
-                  max="10"
-                  step="0.1"
-                  inputMode="decimal"
-                  value={puntuacion}
-                  onChange={e => setPuntuacion(e.target.value)}
-                  className="editorial-input text-base"
-                />
-              </div>
-
               <div>
                 <label
                   htmlFor="libroformpersonal-4"
