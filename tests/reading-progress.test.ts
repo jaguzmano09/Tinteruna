@@ -4,7 +4,7 @@ import { registerHooks } from 'node:module'
 
 const bookId = '00000000-0000-4000-8000-000000000001'
 const ownerId = '00000000-0000-4000-8000-000000000002'
-let book = { estado: 'Leyendo', paginas: 250 }
+let book: { estado: string; paginas: number; paginas_leidas: number | null } = { estado: 'Leyendo', paginas: 250, paginas_leidas: null }
 const updates: Record<string, unknown>[] = []
 const filters: Array<[string, unknown]> = []
 const client = {
@@ -48,7 +48,7 @@ const hooks = registerHooks({
     return nextResolve(specifier, context)
   }
 })
-const { guardarAvanceLibro } = (await import(librosUrl)) as typeof import('../src/lib/libros.ts')
+const { guardarAvanceLibro, guardarTotalPaginasLibro } = (await import(librosUrl)) as typeof import('../src/lib/libros.ts')
 hooks.deregister()
 after(() => Reflect.deleteProperty(globalThis, '__readingProgressTest'))
 
@@ -67,18 +67,29 @@ test('page marker rejects completed books and out-of-range input before update',
   await assert.rejects(guardarAvanceLibro(bookId, 251))
   await assert.rejects(guardarAvanceLibro(bookId, -1))
   await assert.rejects(guardarAvanceLibro(bookId, '100'))
-  book = { estado: 'Leído', paginas: 250 }
+  book = { estado: 'Leído', paginas: 250, paginas_leidas: null }
   await assert.rejects(guardarAvanceLibro(bookId, 100))
   assert.equal(updates.length, 0)
 })
 
 test('zero page count is unknown and can be corrected with an inline marker', async () => {
   updates.length = 0
-  book = { estado: 'Leyendo', paginas: 0 }
+  book = { estado: 'Leyendo', paginas: 0, paginas_leidas: null }
   assert.equal(await guardarAvanceLibro(bookId, 35), 35)
   assert.deepEqual(updates.pop(), { paginas_leidas: 35, paginas: null })
   assert.equal(await guardarAvanceLibro(bookId, 35, 120), 35)
   assert.deepEqual(updates.pop(), { paginas_leidas: 35, paginas: 120 })
   await assert.rejects(guardarAvanceLibro(bookId, 121, 120))
-  book = { estado: 'Leyendo', paginas: 250 }
+  book = { estado: 'Leyendo', paginas: 250, paginas_leidas: null }
+})
+
+test('total pages remain editable for completed books without changing the page marker', async () => {
+  updates.length = 0
+  book = { estado: 'Leído', paginas: 250, paginas_leidas: 150 }
+  assert.equal(await guardarTotalPaginasLibro(bookId, 300), 300)
+  assert.deepEqual(updates.pop(), { paginas: 300 })
+  await assert.rejects(guardarTotalPaginasLibro(bookId, 100))
+  assert.equal(await guardarTotalPaginasLibro(bookId, null), null)
+  assert.deepEqual(updates.pop(), { paginas: null })
+  book = { estado: 'Leyendo', paginas: 250, paginas_leidas: null }
 })

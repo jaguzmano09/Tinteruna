@@ -79,23 +79,21 @@ export async function actualizarLibro(id: string, cambios: unknown) {
   return data as Libro
 }
 
-export async function guardarAvanceLibro(id: string, avance: unknown, total: unknown = null) {
+export async function guardarAvanceLibro(id: string, avance: unknown, total?: unknown) {
   const { supabase, user } = await requireUser()
   const libroId = uuid(id)
   const paginasLeidas = avance === null ? null : integer(avance, 0, 1000000)
-  const totalPaginas = total === null ? null : integer(total, 1, 1000000)
+  const totalPaginas = total == null ? null : integer(total, 1, 1000000)
   const { data: libro, error: lecturaError } = await supabase.from('libros')
     .select('estado,paginas').eq('id', libroId).eq('user_id', user.id).maybeSingle()
   if (lecturaError || !libro || !['Leyendo', 'Abandonado'].includes(libro.estado))
     throw new Error('No se puede actualizar el avance de este libro.')
-  const limite = totalPaginas ?? (libro.paginas > 0 ? libro.paginas : null)
+  const limite = total === undefined ? (libro.paginas > 0 ? libro.paginas : null) : totalPaginas
   if (paginasLeidas !== null && limite !== null && paginasLeidas > limite)
     throw new Error('El avance supera las páginas del libro.')
-  const cambios = totalPaginas !== null
+  const cambios = total !== undefined || libro.paginas === 0
     ? { paginas_leidas: paginasLeidas, paginas: totalPaginas }
-    : libro.paginas === 0
-      ? { paginas_leidas: paginasLeidas, paginas: null }
-      : { paginas_leidas: paginasLeidas }
+    : { paginas_leidas: paginasLeidas }
   const { data, error } = await supabase.from('libros')
     .update(cambios)
     .eq('id', libroId).eq('user_id', user.id).eq('estado', libro.estado)
@@ -104,6 +102,24 @@ export async function guardarAvanceLibro(id: string, avance: unknown, total: unk
   revalidatePath('/biblioteca')
   revalidatePath(`/biblioteca/${libroId}`)
   return paginasLeidas
+}
+
+export async function guardarTotalPaginasLibro(id: string, total: unknown) {
+  const { supabase, user } = await requireUser()
+  const libroId = uuid(id)
+  const paginas = total === null ? null : integer(total, 1, 1000000)
+  const { data: libro, error: lecturaError } = await supabase.from('libros')
+    .select('paginas_leidas').eq('id', libroId).eq('user_id', user.id).maybeSingle()
+  if (lecturaError || !libro) throw new Error('No se encontró el libro.')
+  if (paginas !== null && libro.paginas_leidas !== null && libro.paginas_leidas > paginas)
+    throw new Error('El total es menor que la última página marcada.')
+  const { data, error } = await supabase.from('libros')
+    .update({ paginas }).eq('id', libroId).eq('user_id', user.id)
+    .select('paginas').maybeSingle()
+  if (error || !data) throw new Error('No se pudo guardar el total de páginas.')
+  revalidatePath('/biblioteca')
+  revalidatePath(`/biblioteca/${libroId}`)
+  return paginas
 }
 
 

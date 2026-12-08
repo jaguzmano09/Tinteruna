@@ -23,6 +23,13 @@ Vercel reports production deployment `dpl_FjpbhaH25qsNumBXFeSpgpy1TdAb` READY at
 
 ## Change record
 
+### December 8, 2026 — Always-editable page totals
+
+- The saved-book detail now keeps its total-page field available for pending and completed books as well as reading and abandoned books. The current-page field remains limited to reading and abandoned states.
+- A separate owner-scoped action changes only the total for non-reading books. It rejects a total below an already stored page marker and permits clearing an unknown or obsolete total. Reading-state saves can also clear the total without erasing the current-page marker.
+- Verification: `npm run typecheck`, `npm run build`, all 59 tests and `git diff --check` passed. The regression test covers a completed book's total update, invalid lower total and clearing. Authenticated browser, mobile and production checks remain pending; no migration was needed. Pushed to `origin/main`.
+- Commit: `fix(reading): keep page totals editable`.
+
 ### December 8, 2026 — Repair zero-page reading records
 
 - Google Books page counts of zero now enter the library as unknown; positive counts still populate the book automatically.
