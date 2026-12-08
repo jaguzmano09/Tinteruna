@@ -3,11 +3,12 @@
 import { safeCover } from '@/lib/covers'
 import { useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
-import Link from 'next/link'
 import { ArrowLeft, Bookmark, Pencil, Save, Leaf, Check, FlaskConical } from 'lucide-react'
 import { actualizarLibro, eliminarLibro, guardarNotaLibro } from '@/lib/libros'
+import MomentosLectura from './MomentosLectura'
 import type {
   Libro,
+  MomentoLectura,
   EstadoLectura,
   FormatoLectura,
   ProcedenciaLibro
@@ -52,7 +53,7 @@ const READING_CONTEXT = {
   { label: string; heading: string; prompt: string }
 >
 
-export default function LibroDetalle({ libro }: { libro: Libro }) {
+export default function LibroDetalle({ libro, momentos }: { libro: Libro; momentos: MomentoLectura[] }) {
   const router = useRouter()
   const [error, setError] = useState<string | null>(null)
   const [editando, setEditando] = useState(false)
@@ -66,8 +67,10 @@ export default function LibroDetalle({ libro }: { libro: Libro }) {
   const [notaGuardada, setNotaGuardada] = useState(false)
   const [portadaFallida, setPortadaFallida] = useState<string | null>(null)
   const notaInput = useRef<HTMLTextAreaElement>(null)
+  const editToggle = useRef<HTMLButtonElement>(null)
 
   const [estado, setEstado] = useState(libro.estado)
+  const [paginasLeidas, setPaginasLeidas] = useState(libro.paginas_leidas?.toString() ?? '')
   const [puntuacion, setPuntuacion] = useState(
     libro.puntuacion?.toString() ?? ''
   )
@@ -107,6 +110,7 @@ export default function LibroDetalle({ libro }: { libro: Libro }) {
     try {
       await actualizarLibro(libro.id, {
         estado,
+        paginas_leidas: paginasLeidas === '' ? null : Number(paginasLeidas),
         puntuacion: puntuacion ? Number(puntuacion) : null,
         resumen_analisis: resumenAnalisis || null,
         escena_memorable: escenaMemorable || null,
@@ -146,6 +150,7 @@ export default function LibroDetalle({ libro }: { libro: Libro }) {
 
   function abrirEdicion(destino: 'estado' | 'notas') {
     setEstado(destino === 'estado' ? 'Leyendo' : libro.estado)
+    setPaginasLeidas(libro.paginas_leidas?.toString() ?? '')
     setPuntuacion(libro.puntuacion?.toString() ?? '')
     setResumenAnalisis(libro.resumen_analisis ?? '')
     setEscenaMemorable(libro.escena_memorable ?? '')
@@ -160,6 +165,26 @@ export default function LibroDetalle({ libro }: { libro: Libro }) {
     setError(null)
     setFocoEdicion(destino)
     setEditando(true)
+  }
+
+  function cancelarEdicion() {
+    setEditando(false)
+    setError(null)
+    requestAnimationFrame(() => {
+      editToggle.current?.focus()
+      editToggle.current?.scrollIntoView({ block: 'nearest' })
+    })
+  }
+
+  function volver() {
+    if (document.referrer) {
+      const previous = new URL(document.referrer)
+      if (previous.origin === window.location.origin && previous.pathname.startsWith('/biblioteca') && previous.pathname !== window.location.pathname) {
+        router.back()
+        return
+      }
+    }
+    router.push('/biblioteca')
   }
 
   async function guardarHuella() {
@@ -199,13 +224,9 @@ export default function LibroDetalle({ libro }: { libro: Libro }) {
 
   return (
     <main className={`book-detail book-scene-${sceneIndex} mx-auto max-w-6xl px-4 py-8 sm:px-8 sm:py-12`}>
-      <Link
-        href="/biblioteca"
-        className="editorial-link mb-6 inline-flex min-h-11 items-center gap-2 text-sm"
-      >
-        <ArrowLeft aria-hidden="true" className="size-4" /> Volver a la
-        biblioteca
-      </Link>
+      <button type="button" onClick={volver} className="editorial-link mb-6 inline-flex min-h-11 items-center gap-2 text-sm">
+        <ArrowLeft aria-hidden="true" className="size-4" /> Volver a la biblioteca
+      </button>
 
       <div
         className={
@@ -292,6 +313,12 @@ export default function LibroDetalle({ libro }: { libro: Libro }) {
                     </dd>
                   </div>
                 )}
+                {libro.paginas_leidas != null && (
+                  <div>
+                    <dt className="inline">Avance anotado: </dt>
+                    <dd className="inline">{libro.paginas_leidas}{libro.paginas != null ? ` de ${libro.paginas}` : ''} páginas</dd>
+                  </div>
+                )}
                 {libro.formato && (
                   <div>
                     <dt className="inline">Formato: </dt>
@@ -323,13 +350,12 @@ export default function LibroDetalle({ libro }: { libro: Libro }) {
                 )}
               <button
                 type="button"
+                ref={editToggle}
                 disabled={guardando || eliminando || editandoNota}
                 className="editorial-link min-h-11 text-sm"
                 onClick={() => {
-                  if (editando) {
-                    setEditando(false)
-                    setError(null)
-                  } else abrirEdicion('notas')
+                  if (editando) cancelarEdicion()
+                  else abrirEdicion('notas')
                 }}
               >
                 {editando ? 'Cancelar edición' : 'Editar ficha'}
@@ -361,22 +387,8 @@ export default function LibroDetalle({ libro }: { libro: Libro }) {
                 void handleGuardar()
               }}
             >
-              <div>
-                <label
-                  htmlFor="librodetallemodal-1"
-                  className="block text-sm font-medium mb-1"
-                >
-                  URL de portada (enlace directo a una imagen)
-                </label>
-                <input
-                  id="librodetallemodal-1"
-                  type="url"
-                  value={portadaUrl}
-                  onChange={e => setPortadaUrl(e.target.value)}
-                  className="editorial-input"
-                />
-              </div>
-
+              <fieldset className="flex flex-col gap-4 border-b border-rule pb-6">
+                <legend className="mb-2 font-display text-xl text-cloth">Tu lectura</legend>
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
                   <label
@@ -421,50 +433,6 @@ export default function LibroDetalle({ libro }: { libro: Libro }) {
                     onChange={e => setPuntuacion(e.target.value)}
                     className="editorial-input"
                   />
-                </div>
-                <div>
-                  <label
-                    htmlFor="librodetallemodal-4"
-                    className="block text-sm font-medium mb-1"
-                  >
-                    Formato
-                  </label>
-                  <select
-                    id="librodetallemodal-4"
-                    value={formato}
-                    onChange={e => setFormato(e.target.value as FormatoLectura)}
-                    className="editorial-input"
-                  >
-                    <option value="">Sin especificar</option>
-                    {FORMATOS.map(f => (
-                      <option key={f} value={f}>
-                        {f}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-                <div>
-                  <label
-                    htmlFor="librodetallemodal-5"
-                    className="block text-sm font-medium mb-1"
-                  >
-                    Procedencia
-                  </label>
-                  <select
-                    id="librodetallemodal-5"
-                    value={procedencia}
-                    onChange={e =>
-                      setProcedencia(e.target.value as ProcedenciaLibro)
-                    }
-                    className="editorial-input"
-                  >
-                    <option value="">Sin especificar</option>
-                    {PROCEDENCIAS.map(p => (
-                      <option key={p} value={p}>
-                        {p}
-                      </option>
-                    ))}
-                  </select>
                 </div>
               </div>
 
@@ -511,6 +479,16 @@ export default function LibroDetalle({ libro }: { libro: Libro }) {
               </div>
 
               <div>
+                <label htmlFor="paginas-leidas" className="block text-sm font-medium mb-1">Páginas leídas (opcional)</label>
+                <input id="paginas-leidas" type="number" inputMode="numeric" min="0" max={libro.paginas ?? 1000000} step="1"
+                  value={paginasLeidas} onChange={e => setPaginasLeidas(e.target.value)} className="editorial-input" />
+                <p className="reading-field-hint">Una marca para volver a tu lectura. Puedes dejarla vacía y cambiarla cuando quieras.</p>
+              </div>
+              </fieldset>
+
+              <fieldset className="flex flex-col gap-4 border-b border-rule pb-6">
+                <legend className="mb-2 font-display text-xl text-cloth">Lo que te dejó</legend>
+              <div>
                 <label
                   htmlFor="librodetallemodal-9"
                   className="block text-sm font-medium mb-1"
@@ -534,6 +512,29 @@ export default function LibroDetalle({ libro }: { libro: Libro }) {
                   ))}</div>
                 </div>
               </div>
+              </fieldset>
+
+              <details className="reading-edit-more">
+                <summary>Más detalles de esta historia</summary>
+                <div className="mt-4 flex flex-col gap-4">
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    <div>
+                      <label htmlFor="librodetallemodal-4" className="block text-sm font-medium mb-1">Formato</label>
+                      <select id="librodetallemodal-4" value={formato} onChange={e => setFormato(e.target.value as FormatoLectura)} className="editorial-input">
+                        <option value="">Sin especificar</option>{FORMATOS.map(f => <option key={f} value={f}>{f}</option>)}
+                      </select>
+                    </div>
+                    <div>
+                      <label htmlFor="librodetallemodal-5" className="block text-sm font-medium mb-1">Procedencia</label>
+                      <select id="librodetallemodal-5" value={procedencia} onChange={e => setProcedencia(e.target.value as ProcedenciaLibro)} className="editorial-input">
+                        <option value="">Sin especificar</option>{PROCEDENCIAS.map(p => <option key={p} value={p}>{p}</option>)}
+                      </select>
+                    </div>
+                  </div>
+                  <div>
+                    <label htmlFor="librodetallemodal-1" className="block text-sm font-medium mb-1">URL de portada (enlace directo a una imagen)</label>
+                    <input id="librodetallemodal-1" type="url" value={portadaUrl} onChange={e => setPortadaUrl(e.target.value)} className="editorial-input" />
+                  </div>
 
               <div>
                 <label htmlFor="estanteria-personal" className="block text-sm font-medium mb-1">Una estantería para esta historia (opcional)</label>
@@ -587,6 +588,10 @@ export default function LibroDetalle({ libro }: { libro: Libro }) {
                 <p className="reading-field-hint">Escribe cada frase en una línea distinta. Se guardarán solo en tu biblioteca privada.</p>
               </div>
 
+                </div>
+              </details>
+
+              <div className="flex flex-wrap items-center gap-4 pt-3">
               <button
                 type="submit"
                 disabled={guardando || eliminando}
@@ -595,10 +600,13 @@ export default function LibroDetalle({ libro }: { libro: Libro }) {
                 <Save aria-hidden="true" className="size-4" />{' '}
                 {guardando ? 'Guardando...' : 'Guardar cambios'}
               </button>
+              <button type="button" className="editorial-link min-h-12 text-sm" disabled={guardando} onClick={cancelarEdicion}>Cancelar y descartar cambios</button>
+              </div>
             </form>
           </section>
         ) : (
           <>
+            <MomentosLectura libroId={libro.id} estado={libro.estado} momentos={momentos} />
             <section
               className="min-w-0 pb-8"
               aria-labelledby="reading-memory-title"

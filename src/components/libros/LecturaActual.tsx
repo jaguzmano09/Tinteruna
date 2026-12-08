@@ -58,6 +58,9 @@ export default function LecturaActual({ libros }: { libros: Libro[] }) {
                   {libro.autores.join(', ')}
                 </p>
               ) : null}
+              {leyendo && libro.paginas_leidas != null && (
+                <p className="dashboard-book-author">Vas por la página {libro.paginas_leidas}{libro.paginas != null ? ` de ${libro.paginas}` : ''}.</p>
+              )}
             </div>
           </div>
         ) : (

@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation'
 import { uuid } from '@/lib/validation'
-import { obtenerLibroPorId } from '@/lib/libros'
+import { obtenerLibroPorId, obtenerMomentosLibro } from '@/lib/libros'
 import LibroDetalle from '@/components/libros/LibroDetalle'
 
 export default async function LibroDetallePage({ params }: { params: Promise<{ id: string }> }) {
@@ -9,5 +9,6 @@ export default async function LibroDetallePage({ params }: { params: Promise<{ i
   const libro = await obtenerLibroPorId(id)
 
   if (!libro) notFound()
-  return <LibroDetalle libro={libro} />
+  const momentos = await obtenerMomentosLibro(id)
+  return <LibroDetalle libro={libro} momentos={momentos} />
 }
