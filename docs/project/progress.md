@@ -23,6 +23,13 @@ Vercel reports production deployment `dpl_FjpbhaH25qsNumBXFeSpgpy1TdAb` READY at
 
 ## Change record
 
+### December 8, 2026 — Memory verification and first return surface
+
+- Read-only Supabase inspection confirmed the scene-length constraint and RLS on `public.libros`. The provider table summary had an outdated row estimate; the actual table count is nonzero. No private book content or account identifiers were printed or changed.
+- Reviewed the authenticated export implementation: it calls the owner-scoped `obtenerLibros()`, which selects every book field, including `escena_memorable`. A browser download still needs a signed-in check. Corrected pending-book empty copy and filtered blank saved-quote lines.
+- Began roadmap priority 1 with a private "memory to revisit" panel in the library. It selects a completed book with an existing memory, shows a short excerpt and links back to its detail; it stays absent when there is no eligible book. It uses only the already loaded, owner-scoped book list and creates no notification or new tracking.
+- Verification: `npm run build` (including TypeScript) passed for the initial component; `npm run typecheck` and `git diff --check` passed after the final copy correction. Authenticated save/reload/export, real-device visual review and the remaining priority-1 features are still open. Commit `eacbd07` (`feat(reading): surface a private memory to revisit`) was pushed to `origin/main`; no Vercel deployment was explicitly initiated or checked.
+
 ### December 8, 2026 — Separate book memories and launch handoff
 
 - Added an optional `escena_memorable` field to private book records through migration `202612080001_reading_scene.sql`. Applied equivalent DDL to the connected Biblioteca_personal Supabase project and confirmed the column exists. Existing opinion and quotation fields stay intact; no old notes were rewritten.
