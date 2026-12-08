@@ -1144,4 +1144,8 @@ summary {
 .yearly-memory li a { display: flex; min-height: 2.75rem; align-items: center; justify-content: space-between; gap: 1rem; padding: .5rem .75rem; border: 1px solid var(--brand-rule); border-radius: .55rem .15rem .55rem .15rem; background: rgb(250 247 237 / .9); color: var(--brand-cloth); font-size: .85rem; text-decoration: underline; text-decoration-color: var(--brand-gilt); text-underline-offset: .2rem; overflow-wrap: anywhere; }
 .yearly-memory li a:hover { border-color: var(--brand-stamp); }
 .book-shelf-label { color: var(--brand-stamp-dark); font-family: var(--type-catalog), monospace; font-size: .68rem; letter-spacing: .02em; }
+.reading-ritual { margin-top: 1rem; padding: .85rem 1rem; border: 1px solid var(--brand-rule); border-radius: .6rem .15rem .6rem .15rem; background: rgb(250 247 237 / .82); }
+.reading-ritual summary { min-height: 2.75rem; display: list-item; cursor: pointer; color: var(--brand-cloth); font-family: var(--type-editorial), Georgia, serif; font-size: 1.05rem; }
+.reading-ritual p { max-width: 55ch; margin: .5rem 0 1rem; color: var(--muted-foreground); font-size: .85rem; line-height: 1.65; }
+.reading-ritual a { display: inline-flex; min-height: 2.75rem; align-items: center; font-size: .85rem; }
 @media (min-width: 800px) { .yearly-memory { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; } }

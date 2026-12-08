@@ -361,6 +361,13 @@ export default function EstadisticasDashboard({
           )}
         </section>
       )}
+      {stats.total > 0 && recuerdosDelAnio.length > 0 && (
+        <details className="reading-ritual">
+          <summary>Un momento para volver a {anioSeleccionado}</summary>
+          <p>Elige una historia de ese año y lee las palabras que guardaste. Tal vez recuerdes algo que entonces parecía pequeño.</p>
+          <Link href={`/biblioteca/${recuerdosDelAnio[0].id}`} className="editorial-link">Abrir un recuerdo</Link>
+        </details>
+      )}
     </section>
   )
 }
