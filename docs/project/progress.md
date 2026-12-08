@@ -23,6 +23,13 @@ Vercel reports production deployment `dpl_FjpbhaH25qsNumBXFeSpgpy1TdAb` READY at
 
 ## Change record
 
+### December 8, 2026 — Repair zero-page reading records
+
+- Google Books page counts of zero now enter the library as unknown; positive counts still populate the book automatically.
+- The inline reading marker lets the reader enter or correct a total page count without opening the book editor. Existing zero totals are normalized to unknown when the marker is saved, so the database constraint no longer blocks progress. The server validates both values and saves them together.
+- Verification: `npm run typecheck`, `npm run build`, all 58 tests and the zero-total regression test passed. Authenticated browser and production checks remain pending. No database migration was needed; production deployment was not checked. The commit was pushed to `origin/main`.
+- Commit: `fix(reading): repair zero-page progress`.
+
 ### December 8, 2026 — Lighter reading detail and annual return
 
 - Replaced the saved-book metadata disclosure with the three optional reflection questions. Choosing one opens the private memory editor with that question in the draft; the reader may ignore or remove it. Core metadata remains in the book header, and editable metadata remains in the facts editor.

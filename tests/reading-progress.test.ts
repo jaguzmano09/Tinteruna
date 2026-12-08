@@ -71,3 +71,14 @@ test('page marker rejects completed books and out-of-range input before update',
   await assert.rejects(guardarAvanceLibro(bookId, 100))
   assert.equal(updates.length, 0)
 })
+
+test('zero page count is unknown and can be corrected with an inline marker', async () => {
+  updates.length = 0
+  book = { estado: 'Leyendo', paginas: 0 }
+  assert.equal(await guardarAvanceLibro(bookId, 35), 35)
+  assert.deepEqual(updates.pop(), { paginas_leidas: 35, paginas: null })
+  assert.equal(await guardarAvanceLibro(bookId, 35, 120), 35)
+  assert.deepEqual(updates.pop(), { paginas_leidas: 35, paginas: 120 })
+  await assert.rejects(guardarAvanceLibro(bookId, 121, 120))
+  book = { estado: 'Leyendo', paginas: 250 }
+})

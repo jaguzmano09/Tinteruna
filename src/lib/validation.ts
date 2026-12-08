@@ -154,7 +154,7 @@ export function googleBook(value: unknown): GoogleBookResult {
     autores: v.autores.map(a => text(a, 500, true)!),
     editorial: text(v.editorial, 1000),
     fecha_publicacion: text(v.fecha_publicacion, 100),
-    paginas: optionalInteger(v.paginas, 0, 1000000),
+    paginas: v.paginas === 0 ? null : optionalInteger(v.paginas, 1, 1000000),
     portada_url: coverUrl(v.portada_url),
     isbn: text(v.isbn, 32)
   }

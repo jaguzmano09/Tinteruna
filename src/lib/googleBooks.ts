@@ -29,7 +29,7 @@ function normalizarVolumen(item: GoogleVolumeItem): GoogleBookResult {
     autores: info.authors?.filter(a => typeof a === 'string') ?? [],
     editorial: info.publisher ?? null,
     fecha_publicacion: info.publishedDate ?? null,
-    paginas: info.pageCount ?? null,
+    paginas: typeof info.pageCount === 'number' && info.pageCount > 0 ? info.pageCount : null,
     portada_url: portada,
     isbn: isbn13 ?? isbn10 ?? null,
   }
