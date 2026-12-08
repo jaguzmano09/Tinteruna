@@ -131,6 +131,21 @@ export function bookChanges(value: unknown): BookChanges {
   const v = record(value)
   return { ...personalData(v), portada_url: coverUrl(v.portada_url) }
 }
+export function bookDetailsChanges(value: unknown) {
+  const v = record(value)
+  const personal = personalData(v)
+  return {
+    estado: personal.estado,
+    puntuacion: personal.puntuacion,
+    estanteria_personal: personal.estanteria_personal,
+    anio_lectura: personal.anio_lectura,
+    mes_lectura: personal.mes_lectura,
+    formato: personal.formato,
+    procedencia: personal.procedencia,
+    paginas_leidas: personal.paginas_leidas,
+    portada_url: coverUrl(v.portada_url)
+  }
+}
 export function googleBook(value: unknown): GoogleBookResult {
   const v = record(value)
   if (!Array.isArray(v.autores) || v.autores.length > 50) throw invalid()

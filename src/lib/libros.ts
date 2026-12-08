@@ -2,7 +2,7 @@
 
 import type { GoogleBookResult, Libro, MomentoLectura } from './types'
 import {
-  bookChanges,
+  bookDetailsChanges,
   googleBook,
   manualBook,
   personalData,
@@ -64,7 +64,7 @@ async function guardarRegistro(
 
 export async function actualizarLibro(id: string, cambios: unknown) {
   const { supabase, user } = await requireUser()
-  const parsed = bookChanges(cambios)
+  const parsed = bookDetailsChanges(cambios)
   if (parsed.paginas_leidas !== null) {
     const { data: actual, error: lecturaError } = await supabase
       .from('libros').select('paginas').eq('id', uuid(id)).eq('user_id', user.id).single()
@@ -113,6 +113,48 @@ export async function guardarNotaLibro(
   const { data, error } = await matchingNote.select('id').maybeSingle()
 
   if (error || !data) throw new Error('No se pudo guardar la nota.')
+  revalidatePath('/biblioteca')
+  revalidatePath(`/biblioteca/${libroId}`)
+}
+
+export async function guardarRecuerdosLibro(
+  id: string,
+  cambios: unknown,
+  anteriores: unknown
+) {
+  const { supabase, user } = await requireUser()
+  const libroId = uuid(id)
+  const parse = (value: unknown) => {
+    if (!value || typeof value !== 'object' || Array.isArray(value))
+      throw new Error('Revisa los recuerdos e inténtalo de nuevo.')
+    const record = value as Record<string, unknown>
+    const fields = {
+      resumen_analisis: 20000,
+      escena_memorable: 4000,
+      personaje_favorito: 500,
+      citas_destacadas: 20000
+    } as const
+    const parsed: Record<keyof typeof fields, string | null> = {
+      resumen_analisis: null,
+      escena_memorable: null,
+      personaje_favorito: null,
+      citas_destacadas: null
+    }
+    for (const key of Object.keys(fields) as (keyof typeof fields)[]) {
+      const field = record[key]
+      if (field !== null && (typeof field !== 'string' || field.length > fields[key]))
+        throw new Error('Revisa los recuerdos e inténtalo de nuevo.')
+      parsed[key] = typeof field === 'string' ? field.trim() || null : null
+    }
+    return parsed
+  }
+  const next = parse(cambios)
+  const previous = parse(anteriores)
+  let query = supabase.from('libros').update(next).eq('id', libroId).eq('user_id', user.id)
+  for (const key of Object.keys(previous) as (keyof typeof previous)[])
+    query = previous[key] === null ? query.is(key, null) : query.eq(key, previous[key])
+  const { data, error } = await query.select('id').maybeSingle()
+  if (error || !data) throw new Error('No se pudieron guardar los recuerdos. Si los cambiaste en otra ventana, copia tu texto antes de recargar.')
   revalidatePath('/biblioteca')
   revalidatePath(`/biblioteca/${libroId}`)
 }

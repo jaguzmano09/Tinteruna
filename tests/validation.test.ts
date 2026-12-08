@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { personalData, bookChanges, googleBook, credentials, coverUrl, integer, uuid } from '../src/lib/validation.ts'
+import { personalData, bookChanges, bookDetailsChanges, googleBook, credentials, coverUrl, integer, uuid } from '../src/lib/validation.ts'
 import { readingStatistics } from '../src/lib/statistics.ts'
 import type { Libro } from '../src/lib/types.ts'
 
@@ -10,6 +10,15 @@ test('untrusted fields cannot overwrite ownership, IDs or timestamps', () => {
   for (const key of ['user_id', 'id', 'created_at', 'updated_at', 'titulo']) assert.equal(Object.hasOwn(result, key), false)
   assert.equal(result.estado, 'Pendiente')
   assert.equal(personalData({ estado: 'Leído', puntuacion: 10 }).puntuacion, 10)
+})
+test('editing book details leaves saved memories outside the update payload', () => {
+  const details = bookDetailsChanges({ estado: 'Leyendo', puntuacion: 8.5,
+    resumen_analisis: 'changed elsewhere', escena_memorable: 'private scene',
+    citas_destacadas: 'private lines', personaje_favorito: 'private character' })
+  assert.equal(details.estado, 'Leyendo')
+  assert.equal(details.puntuacion, 8.5)
+  for (const key of ['resumen_analisis', 'escena_memorable', 'citas_destacadas', 'personaje_favorito'])
+    assert.equal(Object.hasOwn(details, key), false)
 })
 test('invalid ranges and field types are rejected at runtime', () => {
   for (const change of [{ puntuacion: 11 }, { puntuacion: NaN }, { puntuacion: '8' }, { puntuacion: 1.23 },
