@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { BookmarkCheck, Loader2 } from 'lucide-react'
 import PortadaLibro from './PortadaLibro'
 import CalificacionInteractiva from './CalificacionInteractiva'
-import { guardarLibro, guardarLibroManual } from '@/lib/libros'
+import { buscarEdicionGuardada, guardarLibro, guardarLibroManual } from '@/lib/libros'
 import type {
   BookMetadata,
   EstadoLectura,
@@ -35,6 +35,8 @@ export default function LibroFormPersonal({
   const enviando = useRef(false)
   const [guardando, setGuardando] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const [duplicado, setDuplicado] = useState<string | null>(null)
+  const [comprobando, setComprobando] = useState(false)
 
   const [estado, setEstado] = useState<EstadoLectura>('Pendiente')
   const [puntuacion, setPuntuacion] = useState<string>('')
@@ -53,9 +55,20 @@ export default function LibroFormPersonal({
     if (libroGuardado) confirmacion.current?.focus()
   }, [libroGuardado])
 
+  useEffect(() => {
+    if (libroSeleccionado.google_books_id === null) return
+    let vigente = true
+    setComprobando(true)
+    buscarEdicionGuardada(libroSeleccionado)
+      .then(id => { if (vigente) setDuplicado(id) })
+      .catch(() => { if (vigente) setError('No se pudo comprobar si ya guardaste esta edición. Puedes reintentar el guardado; no se creará una copia duplicada.') })
+      .finally(() => { if (vigente) setComprobando(false) })
+    return () => { vigente = false }
+  }, [libroSeleccionado])
+
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
-    if (enviando.current) return
+    if (enviando.current || comprobando || duplicado) return
     enviando.current = true
     setGuardando(true)
     setError(null)
@@ -127,6 +140,7 @@ export default function LibroFormPersonal({
             Volver a la biblioteca
           </Link>
         </div>
+
       </section>
     )
 
@@ -137,7 +151,15 @@ export default function LibroFormPersonal({
       aria-describedby={error ? 'guardar-error' : undefined}
       className="space-y-6"
     >
-      <fieldset disabled={guardando} className="min-w-0 space-y-6">
+      {comprobando && <p role="status" className="text-sm text-ink/75">Comprobando si esta edición ya está en tu biblioteca…</p>}
+      {duplicado && (
+        <div role="status" className="border-y border-rule py-4">
+          <p className="font-medium text-cloth">Esta edición ya está guardada.</p>
+          <p className="mt-1 text-sm text-ink/75">Abre su ficha para continuar donde la dejaste.</p>
+          <Link href={`/biblioteca/${duplicado}`} className="editorial-link mt-2 inline-flex min-h-11 items-center text-sm">Abrir mi libro</Link>
+        </div>
+      )}
+      <fieldset disabled={guardando || comprobando} className="min-w-0 space-y-6">
         {/* Vista previa del libro elegido */}
         <div className="flex min-w-0 gap-4 border-y border-rule py-5">
           <PortadaLibro url={libroSeleccionado.portada_url} />
@@ -398,7 +420,7 @@ export default function LibroFormPersonal({
       )}
 
       <div className="flex flex-col gap-3 sm:flex-row">
-        <button type="submit" disabled={guardando} className="editorial-button">
+        <button type="submit" disabled={guardando || comprobando || !!duplicado} className="editorial-button">
           {guardando && (
             <Loader2
               aria-hidden="true"

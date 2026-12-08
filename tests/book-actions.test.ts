@@ -28,7 +28,7 @@ const hooks = registerHooks({
     return nextResolve(specifier, context)
   }
 })
-const { guardarLibro, guardarLibroManual } = (await import(
+const { guardarLibro, guardarLibroManual, buscarEdicionGuardada } = (await import(
   actionUrl
 )) as typeof import('../src/lib/libros.ts')
 hooks.deregister()
@@ -79,6 +79,22 @@ const edition = {
   paginas: null,
   isbn: null
 }
+
+test('edition preview checks only the signed-in owner and selected Google edition', async () => {
+  const filters: Array<[string, unknown]> = []
+  const query = {
+    select: () => query,
+    eq: (field: string, value: unknown) => { filters.push([field, value]); return query },
+    maybeSingle: async () => ({ data: { id: 'saved-book' }, error: null })
+  }
+  dependencies = {
+    requireUser: async () => ({ user: { id: 'owner-a' }, supabase: { from: () => query } }),
+    revalidatePath: () => undefined
+  }
+  assert.equal(await buscarEdicionGuardada(edition), 'saved-book')
+  assert.deepEqual(filters, [['user_id', 'owner-a'], ['google_books_id', 'edition-a']])
+  await assert.rejects(buscarEdicionGuardada({ ...edition, google_books_id: '' }))
+})
 
 test('book creation authenticates before validation or database access', async () => {
   const action = setup(null, false)

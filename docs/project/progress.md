@@ -23,6 +23,13 @@ Vercel reports production deployment `dpl_FjpbhaH25qsNumBXFeSpgpy1TdAb` READY at
 
 ## Change record
 
+### December 8, 2026 — Check selected editions before saving
+
+- The existing selected-edition preview now checks whether the authenticated owner has already saved the same Google Books edition. If so, it presents a direct link to the existing record and blocks a redundant save. Readers can still change their selection. The database unique index continues to handle concurrent writes, and the existing recoverable duplicate error remains as a fallback.
+- The preflight queries only the signed-in owner's matching provider ID and returns only the saved record ID. Manual records are not equated by title because different editions can share a title.
+- Verification: `npm run typecheck`, `npm run build`, all 61 tests and `git diff --check` passed. The new action test covers owner and edition filters and invalid IDs. Authenticated browser, mobile and concurrent-save acceptance remain pending; no migration or provider change was needed. Pushed to `origin/main`.
+- Commit: `feat(discovery): identify saved editions in preview`.
+
 ### December 8, 2026 — Private discovery from pending books
 
 - Began roadmap priority 3 with a compact library section that suggests up to three pending books. It explains each suggestion from a highly rated completed book's author or personal shelf; otherwise it offers an older pending book. The calculation uses the signed-in reader's existing library in memory and makes no third-party recommendation request.

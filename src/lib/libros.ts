@@ -20,6 +20,16 @@ export async function guardarLibro(
   return guardarRegistro(libroGoogle, datosPersonales, false)
 }
 
+export async function buscarEdicionGuardada(metadata: unknown) {
+  const { supabase, user } = await requireUser()
+  const libro = googleBook(metadata)
+  const { data, error } = await supabase.from('libros')
+    .select('id').eq('user_id', user.id)
+    .eq('google_books_id', libro.google_books_id).maybeSingle()
+  if (error) throw new Error('No se pudo comprobar esta edición.')
+  return data?.id as string | undefined ?? null
+}
+
 export async function guardarLibroManual(
   metadata: unknown,
   datosPersonales: unknown
