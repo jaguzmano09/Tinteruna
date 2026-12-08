@@ -23,6 +23,12 @@ Vercel reports production deployment `dpl_FjpbhaH25qsNumBXFeSpgpy1TdAb` READY at
 
 ## Change record
 
+### December 8, 2026 — Intentional personal shelves
+
+- Added optional `estanteria_personal` to owner-scoped book records, with an 80-character database and server-validation limit. Existing books remain unassigned. Applied the equivalent migration to the connected Supabase project and confirmed the column, length constraint and RLS are active.
+- Book editing now accepts a reader-chosen shelf name. The saved-book card and detail display it, and the library filters by the exact saved name. The empty filter value prevents a shelf literally named "Todas" from colliding with the all-shelves option. Owner-scoped export selects the new field with the rest of each book.
+- Verification: `npm run typecheck`, `npm run build` and `git diff --check` passed; read-only SQL confirmed the live schema. Authenticated save/reload, export download and mobile visual checks remain with the owner. Priority 1 still has optional gentle rituals to define and implement; no reminders were enabled. Commits `3eff92c` and `226f6e0` were pushed to `origin/main`; no Vercel deployment was explicitly initiated or checked.
+
 ### December 8, 2026 — Yearly memory review
 
 - Extended the selected-year dashboard with a private list of up to three completed books that have an opinion, scene or saved line. The list changes with the year selector and links to each book; years with completed books but no memories receive a gentle invitation. The existing owner-scoped library query supplies the data, with no new collection or notifications.
