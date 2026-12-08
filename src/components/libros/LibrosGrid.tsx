@@ -6,6 +6,13 @@ import FiltrosOrdenamiento, { Ordenamiento } from './FiltrosOrdenamiento'
 import type { Libro, EstadoLectura, ProcedenciaLibro } from '@/lib/types'
 import Link from 'next/link'
 import Image from 'next/image'
+import { perteneceARecorrido, type RecorridoBiblioteca } from '@/lib/discovery'
+
+const RECORRIDOS: { id: RecorridoBiblioteca; titulo: string; descripcion: string }[] = [
+  { id: 'recuerdos', titulo: 'Volver a lo que quedó', descripcion: 'Libros terminados con recuerdos escritos.' },
+  { id: 'por_empezar', titulo: 'Abrir una estantería', descripcion: 'Pendientes que elegiste guardar juntos.' },
+  { id: 'segunda_oportunidad', titulo: 'Retomar algún día', descripcion: 'Historias que dejaste en pausa.' }
+]
 
 export default function LibrosGrid({ libros }: { libros: Libro[] }) {
   const [pagina, setPagina] = useState(1)
@@ -19,6 +26,11 @@ export default function LibrosGrid({ libros }: { libros: Libro[] }) {
     ProcedenciaLibro | 'Todos'
   >('Todos')
   const [orden, setOrden] = useState<Ordenamiento>('actualizado')
+  const [recorrido, setRecorrido] = useState<RecorridoBiblioteca | null>(null)
+  const recorridosDisponibles = useMemo(
+    () => RECORRIDOS.filter(opcion => libros.some(libro => perteneceARecorrido(libro, opcion.id))),
+    [libros]
+  )
 
   const aniosDisponibles = useMemo(() => {
     const anios = new Set<number>()
@@ -34,6 +46,8 @@ export default function LibrosGrid({ libros }: { libros: Libro[] }) {
 
   const librosFiltrados = useMemo(() => {
     let resultado = libros
+
+    if (recorrido) resultado = resultado.filter(libro => perteneceARecorrido(libro, recorrido))
 
     if (estadoFiltro !== 'Todos') {
       resultado = resultado.filter(l => l.estado === estadoFiltro)
@@ -67,7 +81,7 @@ export default function LibrosGrid({ libros }: { libros: Libro[] }) {
     })
 
     return resultado
-  }, [libros, busqueda, estadoFiltro, anioFiltro, estanteriaFiltro, procedenciaFiltro, orden])
+  }, [libros, busqueda, recorrido, estadoFiltro, anioFiltro, estanteriaFiltro, procedenciaFiltro, orden])
 
   const visibles = librosFiltrados.slice(0, pagina * 50)
   const filtrosActivos =
@@ -77,6 +91,7 @@ export default function LibrosGrid({ libros }: { libros: Libro[] }) {
     !!estanteriaFiltro ||
     procedenciaFiltro !== 'Todos' ||
     orden !== 'actualizado'
+    || recorrido !== null
 
   function limpiarFiltros() {
     setBusqueda('')
@@ -85,11 +100,32 @@ export default function LibrosGrid({ libros }: { libros: Libro[] }) {
     setEstanteriaFiltro('')
     setProcedenciaFiltro('Todos')
     setOrden('actualizado')
+    setRecorrido(null)
     setPagina(1)
+  }
+
+  function elegirRecorrido(id: RecorridoBiblioteca) {
+    const siguiente = recorrido === id ? null : id
+    limpiarFiltros()
+    setRecorrido(siguiente)
   }
 
   return (
     <div>
+      {recorridosDisponibles.length > 0 && (
+        <section aria-label="Recorridos por tu biblioteca" className="library-paths">
+          <h2 className="font-display text-xl text-cloth">Recorre tu biblioteca</h2>
+          <div className="library-paths-list">
+            {recorridosDisponibles.map(opcion => (
+              <button key={opcion.id} type="button" aria-pressed={recorrido === opcion.id}
+                onClick={() => elegirRecorrido(opcion.id)} className="library-path">
+                <span className="font-medium text-cloth">{opcion.titulo}</span>
+                <span className="text-sm text-ink/75">{opcion.descripcion}</span>
+              </button>
+            ))}
+          </div>
+        </section>
+      )}
       <FiltrosOrdenamiento
         busqueda={busqueda}
         onBusquedaChange={setBusqueda}
@@ -111,6 +147,7 @@ export default function LibrosGrid({ libros }: { libros: Libro[] }) {
         <p role="status" className="text-sm text-ink/75">
           {librosFiltrados.length}{' '}
           {librosFiltrados.length === 1 ? 'libro' : 'libros'}
+          {recorrido ? ` en «${RECORRIDOS.find(opcion => opcion.id === recorrido)?.titulo}»` : ''}
           {anioFiltro !== 'Todos' ? ` en ${anioFiltro}` : ''}
         </p>
         {filtrosActivos && (

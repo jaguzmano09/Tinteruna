@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { sugerirPendientes } from '../src/lib/discovery.ts'
+import { sugerirPendientes, perteneceARecorrido } from '../src/lib/discovery.ts'
 import type { Libro } from '../src/lib/types.ts'
 
 function libro(id: string, cambios: Partial<Libro>): Libro {
@@ -29,4 +29,12 @@ test('pending suggestions explain private author and shelf matches without recom
   assert.match(sugerencias[0].motivo, /Ana Ríos/i)
   assert.match(sugerencias[1].motivo, /Voces/i)
   assert.match(sugerencias[2].motivo, /guardaste/i)
+})
+
+test('editorial paths use actual book state and private memories', () => {
+  assert.equal(perteneceARecorrido(libro('a', { estado: 'Leído', resumen_analisis: '  Una impresión  ' }), 'recuerdos'), true)
+  assert.equal(perteneceARecorrido(libro('b', { estado: 'Leído', resumen_analisis: '  ' }), 'recuerdos'), false)
+  assert.equal(perteneceARecorrido(libro('c', { estanteria_personal: 'Viajes' }), 'por_empezar'), true)
+  assert.equal(perteneceARecorrido(libro('d', { estado: 'Abandonado' }), 'segunda_oportunidad'), true)
+  assert.equal(perteneceARecorrido(libro('e', { estado: 'Leyendo' }), 'segunda_oportunidad'), false)
 })

@@ -23,6 +23,12 @@ Vercel reports production deployment `dpl_FjpbhaH25qsNumBXFeSpgpy1TdAb` READY at
 
 ## Change record
 
+### December 8, 2026 — Editorial paths through the library
+
+- Finished the initial priority 3 discovery paths with three optional catalog routes: completed books with written memories, pending books on a named shelf, and abandoned books. Each path appears only when it has matching records, explains its selection, and resets other filters when chosen. A pressed state and result count identify the active path; the controls are native buttons in a horizontally scrollable mobile row.
+- Verification: `npm run typecheck`, `npm run build`, all 62 tests and `git diff --check` passed. The new test covers path membership and exclusions. Authenticated keyboard, screen-reader, mobile visual and real saved-record checks remain for acceptance. No migration or external service was needed. Pushed to `origin/main`.
+- Commit: `feat(discovery): add library reading paths`.
+
 ### December 8, 2026 — Check selected editions before saving
 
 - The existing selected-edition preview now checks whether the authenticated owner has already saved the same Google Books edition. If so, it presents a direct link to the existing record and blocks a redundant save. Readers can still change their selection. The database unique index continues to handle concurrent writes, and the existing recoverable duplicate error remains as a fallback.
