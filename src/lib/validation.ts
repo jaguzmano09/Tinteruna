@@ -86,6 +86,7 @@ export type PersonalData = Pick<
   | 'mes_lectura'
   | 'formato'
   | 'procedencia'
+  | 'paginas_leidas'
 >
 export type BookChanges = PersonalData & Pick<Libro, 'portada_url'>
 export function personalData(value: unknown): PersonalData {
@@ -122,7 +123,8 @@ export function personalData(value: unknown): PersonalData {
       'Casa de mis papás',
       'Regalado',
       'Comprado'
-    ])
+    ]),
+    paginas_leidas: optionalInteger(v.paginas_leidas, 0, 1000000)
   }
 }
 export function bookChanges(value: unknown): BookChanges {

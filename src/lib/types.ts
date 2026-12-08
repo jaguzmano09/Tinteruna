@@ -11,6 +11,7 @@ export interface Libro {
   editorial: string | null
   fecha_publicacion: string | null
   paginas: number | null
+  paginas_leidas: number | null
   portada_url: string | null
   isbn: string | null
   estado: EstadoLectura
@@ -26,6 +27,16 @@ export interface Libro {
   procedencia: ProcedenciaLibro | null
   created_at: string
   updated_at: string
+}
+
+export interface MomentoLectura {
+  id: string
+  user_id: string
+  libro_id: string
+  etapa: 'durante' | 'despues'
+  ocurrido_el: string
+  texto: string
+  created_at: string
 }
 
 // Resultado crudo de la API de Google Books, ya normalizado

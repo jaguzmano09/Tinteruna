@@ -1,6 +1,6 @@
 'use server'
 
-import type { GoogleBookResult, Libro } from './types'
+import type { GoogleBookResult, Libro, MomentoLectura } from './types'
 import {
   bookChanges,
   googleBook,
@@ -64,9 +64,16 @@ async function guardarRegistro(
 
 export async function actualizarLibro(id: string, cambios: unknown) {
   const { supabase, user } = await requireUser()
+  const parsed = bookChanges(cambios)
+  if (parsed.paginas_leidas !== null) {
+    const { data: actual, error: lecturaError } = await supabase
+      .from('libros').select('paginas').eq('id', uuid(id)).eq('user_id', user.id).single()
+    if (lecturaError || (actual.paginas !== null && parsed.paginas_leidas > actual.paginas))
+      throw new Error('El avance supera las páginas de este libro.')
+  }
   const { data, error } = await supabase
     .from('libros')
-    .update(bookChanges(cambios))
+    .update(parsed)
     .eq('id', uuid(id))
     .eq('user_id', user.id)
     .select()
@@ -153,4 +160,64 @@ export async function obtenerLibroPorId(id: string) {
     .maybeSingle()
   if (error) throw new Error('No se pudo cargar el libro.')
   return data as Libro | null
+}
+
+export async function obtenerMomentosLibro(id: string): Promise<MomentoLectura[]> {
+  const { supabase, user } = await requireUser()
+  const { data, error } = await supabase.from('momentos_lectura').select('*')
+    .eq('libro_id', uuid(id)).eq('user_id', user.id)
+    .order('ocurrido_el', { ascending: false })
+    .order('created_at', { ascending: false })
+  if (error) throw new Error('No se pudieron cargar los momentos.')
+  return data as MomentoLectura[]
+}
+
+export async function obtenerTodosLosMomentos(): Promise<MomentoLectura[]> {
+  const { supabase, user } = await requireUser()
+  const momentos: MomentoLectura[] = []
+  const batch = 500
+  for (let offset = 0; ; offset += batch) {
+    const { data, error } = await supabase.from('momentos_lectura').select('*')
+      .eq('user_id', user.id).order('created_at').order('id')
+      .range(offset, offset + batch - 1)
+    if (error) throw new Error('No se pudieron exportar los momentos.')
+    momentos.push(...(data as MomentoLectura[]))
+    if (data.length < batch) return momentos
+  }
+}
+
+export async function guardarMomentoLibro(id: string, input: unknown) {
+  const { supabase, user } = await requireUser()
+  const libroId = uuid(id)
+  if (!input || typeof input !== 'object' || Array.isArray(input))
+    throw new Error('Revisa el momento e inténtalo de nuevo.')
+  const value = input as Record<string, unknown>
+  const texto = typeof value.texto === 'string' ? value.texto.trim() : ''
+  const etapa = value.etapa
+  const fecha = value.ocurrido_el
+  const fechaValida = typeof fecha === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(fecha) &&
+    !Number.isNaN(Date.parse(`${fecha}T00:00:00Z`)) &&
+    new Date(`${fecha}T00:00:00Z`).toISOString().slice(0, 10) === fecha &&
+    fecha >= '1000-01-01' && fecha <= new Date().toISOString().slice(0, 10)
+  if (!texto || texto.length > 4000 || !['durante', 'despues'].includes(String(etapa)) || !fechaValida)
+    throw new Error('Revisa el momento e inténtalo de nuevo.')
+  const { data: libro, error: libroError } = await supabase.from('libros').select('id')
+    .eq('id', libroId).eq('user_id', user.id).maybeSingle()
+  if (libroError || !libro) throw new Error('No se encontró este libro.')
+  const { data, error } = await supabase.from('momentos_lectura')
+    .insert({ user_id: user.id, libro_id: libroId, etapa, ocurrido_el: fecha, texto })
+    .select('*').single()
+  if (error) throw new Error('No se pudo guardar el momento.')
+  revalidatePath(`/biblioteca/${libroId}`)
+  return data as MomentoLectura
+}
+
+export async function eliminarMomentoLibro(id: string, momentoId: string) {
+  const { supabase, user } = await requireUser()
+  const libroId = uuid(id)
+  const { data, error } = await supabase.from('momentos_lectura').delete()
+    .eq('id', uuid(momentoId)).eq('libro_id', libroId).eq('user_id', user.id)
+    .select('id').maybeSingle()
+  if (error || !data) throw new Error('No se pudo eliminar el momento.')
+  revalidatePath(`/biblioteca/${libroId}`)
 }

@@ -40,7 +40,9 @@ const client = {
                   resumen_analisis: 'Private note',
                   puntuacion: 7.6
                 }
-              : { anio: 1000 + start + index, meta_libros: 12 }
+              : table === 'momentos_lectura'
+                ? { id: `moment-${start + index}`, texto: 'Private moment', ocurrido_el: '2026-12-08' }
+                : { anio: 1000 + start + index, meta_libros: 12 }
         )
       })
     }
@@ -118,16 +120,18 @@ test('export includes all paginated books and goals under the session owner', as
   assert.deepEqual(body.cuenta, { id: account.id, correo: account.email })
   assert.equal(body.libros.length, 501)
   assert.equal(body.metas.length, 501)
+  assert.equal(body.momentos.length, 501)
+  assert.equal(body.momentos[500].texto, 'Private moment')
   assert.equal(body.libros[500].resumen_analisis, 'Private note')
   assert.equal(body.libros[500].puntuacion, 7.6)
-  assert.equal(filters.length, 4)
+  assert.equal(filters.length, 6)
   for (const filter of filters) {
     assert.equal(filter.column, 'user_id')
     assert.equal(filter.owner, account.id)
   }
   assert.deepEqual(
     new Set(filters.map(filter => filter.table)),
-    new Set(['libros', 'metas_lectura'])
+    new Set(['libros', 'metas_lectura', 'momentos_lectura'])
   )
 })
 

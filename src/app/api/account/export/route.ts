@@ -1,5 +1,5 @@
 import { createClient } from '@/lib/supabase/server'
-import { obtenerLibros } from '@/lib/libros'
+import { obtenerLibros, obtenerTodosLosMomentos } from '@/lib/libros'
 import { obtenerMetas } from '@/lib/metas'
 
 export const dynamic = 'force-dynamic'
@@ -22,7 +22,7 @@ export async function GET() {
         { status: 401, headers }
       )
 
-    const [libros, metas] = await Promise.all([obtenerLibros(), obtenerMetas()])
+    const [libros, metas, momentos] = await Promise.all([obtenerLibros(), obtenerMetas(), obtenerTodosLosMomentos()])
     const fecha = new Date().toISOString()
     return Response.json(
       {
@@ -30,7 +30,8 @@ export async function GET() {
         exportado_el: fecha,
         cuenta: { id: user.id, correo: user.email },
         libros,
-        metas
+        metas,
+        momentos
       },
       {
         headers: {
