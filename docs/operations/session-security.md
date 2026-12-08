@@ -24,6 +24,6 @@ The existing SDK cookie names are preserved. No tokens are added to client props
 
 ## Release and rollback
 
-These changes are local until the application commits are published. Existing cookies acquire the new attributes when rewritten by login or refresh; deployment alone does not immediately rewrite cookies already in a browser. After release, test a fresh login and a returning session, inspect Set-Cookie without logging values, and verify refresh/logout/PKCE redirects on the canonical origin. Keep the legacy host redirect and avoid parent-domain cookies.
+The cookie policy is implemented in the repository. The earlier local-HTTPS/real-provider browser check verified the code path, but it did not inspect the current production response headers. Existing cookies acquire the new attributes when rewritten by login or refresh; deployment alone does not immediately rewrite cookies already in a browser. After release, test a fresh login and a returning session, inspect Set-Cookie without logging values, and verify refresh/logout/PKCE redirects on the canonical origin. Keep the legacy host redirect and avoid parent-domain cookies.
 
 Roll back the application commit if an authentication regression is confirmed. Keep database RLS and owner policies enabled; no database migration or Auth provider configuration is part of this cookie increment. The local test certificate is not a production TLS setting.

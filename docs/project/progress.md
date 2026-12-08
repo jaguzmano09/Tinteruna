@@ -9,17 +9,17 @@ Tinteruna is a private reading journal with a Spanish interface, editorial typog
 | Area | Implemented | Verification and remaining work |
 | --- | --- | --- |
 | Public welcome and identity | Illustrated story, interactive temporary journal preview, shared literary typography and route-specific magical-realism scenes | New original scenes now distinguish welcome, access, library, discovery, reading, mail and help/privacy surfaces. Anonymous local routes checked at 320, 390, 768 and 1440 px; no horizontal overflow or failed images. Axe reported zero violations on five checked pages; physical-device and authenticated review remain open. |
-| Access | Guided registration, confirmation renewal, recovery, password update, server-owned cookies, signed shared attempt limits and Turnstile protection | CAPTCHA is enabled in Vercel production and Supabase rejects synthetic Auth requests with missing or invalid tokens. The real widget renders on login, recovery, confirmation and adult registration. Automated browser verification could not complete the human challenge; valid-token success/replay and a real-user sign-in remain unverified. Mail links and production callback allowlist still need release checks. |
+| Access | Guided registration, confirmation renewal, recovery, password update, server-owned cookies, signed shared attempt limits and Turnstile protection | CAPTCHA is enabled in production and Supabase rejects synthetic Auth requests with missing or invalid tokens. The widget renders on login, recovery, confirmation and adult registration; the owner confirmed the login challenge works. Automated valid-token/replay checks and an independently verified real-user sign-in remain unverified. Mail links and production callback allowlist still need release checks. |
 | Library | Dashboard before the catalog, annual goals, current-reading continuation, filters, detail and inline notes; completion suggests the current year | Real Supabase persistence/reload, goal acknowledgement and completion-to-goal checks passed. Explicit historical/undated choices passed in actual-component fixtures. Physical-device review remains open. |
 | Discovery and addition | Google Books search/edition comparison and manual metadata entry, with the shared personal-note/save journey | Live Google Books search passed in the original audit; new manual creation, decimal score and export passed against real Supabase through the local production build. |
 | Privacy controls | Private JSON export, public Spanish privacy/terms/help pages and private server contact configuration | Public privacy/help/confirmation/login routes returned 200; configured operator name/email presence was verified without exposing values. Conditional CAPTCHA processing copy is published with the challenge flow. |
 | Launch preparation | Data-flow inventory, notices, separate registration controls, assisted contact path and documented request handling | Legal/operational review, verified adolescent authorization, durable acceptance evidence, retention/backups, closure and provider evidence remain open. |
-| Repository | English documentation grouped by purpose, shared agent instructions and ignored local tool state | Local links, repository exposure checks and documentation consistency reviewed with this increment. |
+| Repository | English documentation grouped by purpose, shared agent instructions and ignored local tool state | Public repository links, environment-file ignore rules and documentation navigation are reviewed; personal/private values are not stored in versioned setup files. Previously published Git history retains historical identities and was not rewritten. |
 | Production origin | Tinteruna is canonical; the legacy production hostname redirects with HTTP 308 | Published in Vercel project-level routing. Passed 22 live HTTP assertions, including paths, queries, anonymous access boundaries and no loops. Authenticated migration remains untested. |
 
 ## Publication status
 
-Vercel reports production deployment `dpl_FjpbhaH25qsNumBXFeSpgpy1TdAb` READY at source commit `f93ce5a`, aliased to `tinteruna.vercel.app`, with `TINTERUNA_CAPTCHA_ENABLED=true`. Cloudflare's `Tinteruna` managed widget matches the ignored local site key and secret; the canonical host is allowed. The owner reports enabling the same Turnstile provider in Supabase Auth. Live synthetic Auth calls without a token and with an invalid token both returned `captcha_failed`. The widget appears on the public login flow, but the automated browser could not complete its human challenge, so real-token success, replay rejection and successful real-user login remain unverified. No new paid product or plan was activated.
+The production deployment at source commit `f93ce5a` was reported READY on the canonical `tinteruna.vercel.app` origin with `TINTERUNA_CAPTCHA_ENABLED=true`. Cloudflare's managed widget matches the privately configured site key, and the owner enabled Turnstile in Supabase Auth. Live synthetic Auth calls without a token and with an invalid token returned `captcha_failed`; the owner later confirmed the login challenge works. Automated valid-token/replay checks and an independently verified real-user sign-in remain unverified. No new paid product or plan was activated.
 
 ## Change record
 
@@ -28,6 +28,14 @@ Vercel reports production deployment `dpl_FjpbhaH25qsNumBXFeSpgpy1TdAb` READY at
 - Added a 180 px Apple touch icon and versioned 192/512 px Android home-screen icons derived from the current Tinteruna book-and-butterfly mark. A web manifest now names Tinteruna, supplies the brand colors and points to those mobile icons. The existing SVG browser icon and in-app wordmark continue to share the same mark.
 - Verification: the three PNG sizes and formats were inspected, the 512 px composition was viewed, `npm run typecheck`, `npm run build` and `git diff --check` passed. The build generated `/apple-icon.png` and `/manifest.webmanifest`. Production and physical-device cache refresh were not checked. Existing pinned iOS/Android shortcuts may need to be removed and added again after deployment to replace an OS-cached icon. Pushed to `origin/main`.
 - Commit: `fix(brand): publish mobile home-screen icons`.
+
+### December 8, 2026 — Open-source documentation and agent onboarding
+
+- Reconciled the README with the current production CAPTCHA state and all seven database migrations. Rewrote the priority roadmap to distinguish implemented code from pending authenticated, accessibility, operational and legal acceptance.
+- Added contributor and security-reporting guides. The README and documentation index now state that all tracked documentation is public, identify safe local configuration boundaries, and make the missing copyright-holder license decision explicit. No license was invented or added, so open-source reuse rights are not yet granted. Broadened `.gitignore` to exclude environment files while retaining `.env.example`.
+- Removed the current Vercel deployment identifier from active status and abuse-control guidance. Historical progress remains a factual public change record; prior published history was not rewritten.
+- Verification: reviewed the documentation changes and `git diff --check` passed. Application tests/build were not run because this increment changes documentation only. No production, authenticated, or external-provider setting was changed. License selection, private vulnerability-reporting availability, legal review and launch acceptance remain open.
+- Commit: `docs(repo): prepare public contribution and onboarding guides`.
 
 ### December 8, 2026 — Clear library loading and reduced motion
 
@@ -167,7 +175,7 @@ Vercel reports production deployment `dpl_FjpbhaH25qsNumBXFeSpgpy1TdAb` READY at
 
 ### December 7, 2026 — CAPTCHA enabled on production
 
-- Set `TINTERUNA_CAPTCHA_ENABLED=true` for Vercel production and created deployment `dpl_FjpbhaH25qsNumBXFeSpgpy1TdAb`. Vercel marked it READY and assigned the canonical alias `tinteruna.vercel.app` at source commit `f93ce5a`.
+- Set `TINTERUNA_CAPTCHA_ENABLED=true` for Vercel production. Vercel marked the deployment READY and assigned the canonical alias `tinteruna.vercel.app` at source commit `f93ce5a`.
 - Verified the exact public site key and private local secret match the existing Cloudflare `Tinteruna` managed widget; its allowed domains include the canonical host. The secret was compared in memory and never printed. The owner confirmed Supabase Auth CAPTCHA was configured.
 - Anonymous production Auth requests for a reserved `.invalid` email, first without a token and then with an invalid token, both returned HTTP 400 `captcha_failed`. No user credentials, real account, confirmation or recovery email was used or changed.
 - The production login displayed the Cloudflare challenge. The automated browser click entered Cloudflare's retry/error state, so no valid challenge token was obtained. Registration (after selecting the adult path), recovery and confirmation pages also rendered the widget. A valid-token login and replay rejection still need a real interactive verification; no claim of successful sign-in is made.
@@ -372,9 +380,8 @@ Verification passed 36 tests, TypeScript, the production build, anonymous smoke 
 
 ## Next work
 
-1. Publish the local application commits when instructed, verify the public operator contact and exact recovery callback allowlist, and exercise real confirmation/resend/recovery emails and expired links. See the [finding resolution matrix](../qa/first-reader-review-2026-11-14.md#implementation-follow-up).
-   Before expanding registration, execute the P0 controls in the [security roadmap](../security/hardening-roadmap.md): hardened cookies, recoverable backups, helper permissions and provider-enforced CAPTCHA/shared attempt limits.
-2. Complete operational/legal review of the published notices, rights/closure/withdrawal handling and retention/backup decisions.
-3. Review proportionate guardian verification, the adolescent's participation, durable authorization evidence and provider-level signup enforcement before opening assisted enrollment.
-4. Address the separate recorded security/provider findings, then reassess public-launch readiness.
-5. Review physical-phone keyboards and devices, then refine the identity using reader feedback and observed task completion.
+1. Complete the authenticated acceptance journeys for memories, page progress, discovery, goals, export and deletion; verify cross-account isolation with dedicated accounts.
+2. Finish accessibility and physical-device acceptance for core keyboard/screen-reader journeys, contrast, zoom, reduced motion, touch and slow network.
+3. Complete Colombia legal/operational review, assisted adolescent authorization, rights/closure handling, retention and tested backup/restore.
+4. Confirm real confirmation/recovery email flows, valid CAPTCHA and replay behavior, plus remaining provider/security findings before broadening registration.
+5. Have the copyright holder choose a license and contribution-rights terms before describing the repository as open source or accepting reusable contributions.

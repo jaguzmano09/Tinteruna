@@ -14,6 +14,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 - Communicate with the project owner in Spanish. Write repository documentation and commit messages in English. Product-facing copy follows the existing Spanish interface.
 - Read [current progress](docs/project/progress.md) before starting an increment. Use the [documentation index](docs/README.md) to find design, operations, privacy and historical context.
+- Treat every tracked file as public. Never add secrets, real contact values, account data, screenshots of private content, or local machine/tool state. External contributors should follow [CONTRIBUTING.md](CONTRIBUTING.md); these owner/agent workflow notes do not require contributors to push to `main`.
 - Work directly on `main` and use small Conventional Commits. Preserve existing local work. Publication follows the project owner's explicit instructions.
 - Keep personal details, credentials and local tool state in ignored files or private provider settings. Review versionable files before committing. Report historical exposures without printing their values.
 - Update `docs/project/progress.md` for each completed increment with the changes, verification evidence, unresolved work and publication status. Include the commit SHA or message when available. Describe authenticated and production checks according to the evidence actually obtained.

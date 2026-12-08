@@ -12,7 +12,7 @@ Users can discover books through Google Books, maintain their own catalog, recor
 - A shared literary identity across access, library, reading notes and data controls, with mobile navigation.
 - Adult self-registration with separate terms/data controls, an assisted adolescent route, email confirmation and cookie-based sessions.
 - Password recovery, confirmation renewal and signed-in password changes.
-- Shared signed authentication-attempt quotas using the existing database, with Turnstile-ready login/registration/recovery/confirmation forms. See activation status below.
+- Shared signed authentication-attempt quotas using the existing database, with Turnstile protection for login, registration, recovery and confirmation renewal. See [authentication abuse controls](docs/operations/auth-abuse.md) for activation evidence and limits.
 - Private book creation, editing and deletion, including manual books outside Google Books.
 - Google Books search by title, author or ISBN, with a server-side API key.
 - Reading states: pending, reading, completed and abandoned.
@@ -35,13 +35,13 @@ Users can discover books through Google Books, maintain their own catalog, recor
 | Google Books API | Book discovery and metadata |
 | Node test runner / PGlite | Validation and PostgreSQL security regression tests |
 
-Use **Node.js 22.18+** (or a newer supported LTS) and npm. Node's built-in TypeScript stripping runs the tests. A Supabase project is required to run authenticated functionality. A Google Books API key is optional for development but recommended for a public deployment.
+Use **Node.js 22.18+** (or a newer supported LTS) and npm. Node's built-in TypeScript stripping runs the tests. A Supabase project is required to run authenticated functionality. A Google Books API key is optional for development; without it, use manual book entry.
 
 ## Quick start
 
 ```bash
-git clone https://github.com/jaguzmano09/Personal_biblioteca.git
-cd Personal_biblioteca
+git clone https://github.com/jaguzmano09/Tinteruna.git
+cd Tinteruna
 nvm use
 npm ci
 cp .env.example .env.local
@@ -68,7 +68,7 @@ Settings are read on the server. Do not add `NEXT_PUBLIC_` secret variants. The 
 | `TINTERUNA_OPERATOR_NAME`, `TINTERUNA_PRIVACY_EMAIL` | For registration and public notices | Operator identity and privacy/support channel, configured privately |
 | `TINTERUNA_OPERATOR_CITY`, `TINTERUNA_OPERATOR_ADDRESS`, `TINTERUNA_OPERATOR_PHONE` | For registration and public notices | Operator contact details, configured privately |
 | `TINTERUNA_AUTH_RATE_LIMIT_ENABLED`, `TINTERUNA_AUTH_RATE_LIMIT_SECRET` | For shared attempt enforcement | Explicit flag and a private signing key matching the applied database configuration |
-| `TINTERUNA_CAPTCHA_ENABLED`, `TURNSTILE_SITE_KEY` | For CAPTCHA enforcement | Enable with a real widget and coordinated Supabase Auth Turnstile configuration |
+| `TINTERUNA_CAPTCHA_ENABLED`, `TURNSTILE_SITE_KEY` | For CAPTCHA enforcement | Enable with a real widget and matching Supabase Auth Turnstile configuration |
 
 Never use `service_role` or an `sb_secret_` key in this application. Privileged keys can bypass RLS. Configuration rejects known privileged key formats. HTTP is accepted for `SITE_URL` only on localhost/127.0.0.1.
 
@@ -76,9 +76,13 @@ Session and PKCE cookies use a shared server-owned HttpOnly/Secure/Lax policy, w
 
 Optional `npm run security:backups` reads provider backup inventory using a privately configured Management token. Its `SUPABASE_ACCESS_TOKEN`/optional `SUPABASE_PROJECT_REF` settings are for local operations, not the web application or its deployment. The current Free-plan backup activation requirements and unverified restore status are documented in [backup operations](docs/operations/backups.md).
 
-The owner requires Free-only operation. Shared limits require no paid cache or service-role key. Turnstile code is prepared but actual widget/provider activation is still pending; `TURNSTILE_SECRET_KEY` is a private provisioning value for Supabase Auth, not a browser setting. Review [abuse controls and activation](docs/operations/auth-abuse.md) before enabling flags. No paid upgrade is automatic; the guide records future migration options and rollback.
+The current project is configured for Free-only operation. Shared limits use the existing database; Turnstile is configured in production and Supabase Auth rejects missing or invalid tokens. `TURNSTILE_SECRET_KEY` is a private provider setting, not a browser setting. Review [abuse controls and activation](docs/operations/auth-abuse.md) before configuring another deployment. The repository never upgrades a provider plan automatically.
 
 All five operator settings must be present to enable application self-registration. Contact values remain outside Git and client bundles, but are intentionally readable on the public privacy/help pages after deployment. See [public-user operations](docs/operations/deployment.md#public-user-operations) for assisted registration and rights requests.
+
+## Contributing and license
+
+Read [contribution guidelines](CONTRIBUTING.md) before opening a change and [security reporting guidance](SECURITY.md) before reporting a vulnerability. A license has not yet been selected for this repository. Until the copyright holder adds one, do not assume that public availability grants permission to reuse, modify or redistribute the code or artwork. The `private` field in `package.json` prevents accidental npm publication; it does not describe GitHub repository visibility.
 
 ## Database setup and migration
 
@@ -87,15 +91,19 @@ The schema and authorization rules are versioned in:
 1. [`202611080001_public_launch.sql`](supabase/migrations/202611080001_public_launch.sql) — base schema and account isolation.
 2. [`202611080002_manual_covers.sql`](supabase/migrations/202611080002_manual_covers.sql) — provider-independent cover storage and authenticated image-proxy quota.
 3. [`20261116025030_auth_abuse_limits.sql`](supabase/migrations/20261116025030_auth_abuse_limits.sql) — additive private authentication quotas and signed pre-auth RPC; synchronize its generated signing key privately before enabling the web guard.
+4. [`202612080001_reading_scene.sql`](supabase/migrations/202612080001_reading_scene.sql) — optional memorable-scene field.
+5. [`202612080002_personal_shelf.sql`](supabase/migrations/202612080002_personal_shelf.sql) — optional reader-defined shelf.
+6. [`20261208135029_reading_record.sql`](supabase/migrations/20261208135029_reading_record.sql) — optional page progress and dated reading moments.
+7. [`20261208135316_reading_record_permissions.sql`](supabase/migrations/20261208135316_reading_record_permissions.sql) — owner permissions for dated moments.
 
 The initial migration supports a new project or the existing `libros`/`metas_lectura` schema documented by the original project. It is a **one-time migration**, not a script to repeatedly paste into production.
 
 1. Back up the existing database and test the migration on a staging copy.
 2. Inspect legacy rows for duplicate `(user_id, google_books_id)` pairs, orphaned owners, invalid scores/dates and oversized text. Resolve them deliberately before migrating. No records or stored cover URLs are deleted or rewritten to pass validation.
-3. Apply the first two schema files **in order** as the database owner, following the failed-transaction and already-applied precautions in the [deployment guide](docs/operations/deployment.md). Apply the additive authentication-limit migration once, then synchronize its signing key privately before enabling the guard. Inspect actual migration history before any general CLI push; the existing deployment includes manually applied baseline schema. Project configuration is in `supabase/config.toml`, with local CLI linkage stored under ignored `supabase/.temp/`.
+3. For a new project, apply all migrations in timestamp order using the reviewed Supabase migration workflow. For an existing project, inspect actual schema and migration history first; this deployment includes manually applied baseline schema, so do not run a blanket CLI push or replay baseline migrations. Follow the failed-transaction and already-applied precautions in the [deployment guide](docs/operations/deployment.md). Synchronize the authentication limiter signing key privately before enabling its guard. Project configuration is in `supabase/config.toml`, with local CLI linkage stored under ignored `supabase/.temp/`.
 4. Confirm the transaction committed successfully and the new policies, constraints and `consume_book_search()` function exist.
 5. Deploy the matching application code **after** the migration.
-6. Test with two real accounts and an anonymous client as described in the [deployment guide](docs/operations/deployment.md).
+6. Test with isolated accounts and an anonymous client as described in the [deployment guide](docs/operations/deployment.md); never use another person's production account or data for setup checks.
 
 The migration is transactional: incompatible legacy data causes it to abort. If the SQL Editor leaves a failed transaction open, issue `ROLLBACK` before correcting data and retrying. Existing custom tables or additional exposed schemas require their own review.
 

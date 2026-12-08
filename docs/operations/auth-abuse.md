@@ -2,7 +2,7 @@
 
 Implemented November 15, 2026. The owner explicitly requires no new paid services. The shared limiter uses the existing Supabase Free database; CAPTCHA targets Cloudflare Turnstile Free. No Redis subscription, paid WAF, Worker, DNS change, plan upgrade or billing add-on was activated.
 
-December 7 activation: the owner enabled Cloudflare Turnstile in Supabase Auth. Vercel production has `TINTERUNA_CAPTCHA_ENABLED=true` and READY deployment `dpl_FjpbhaH25qsNumBXFeSpgpy1TdAb` (source commit `f93ce5a`, canonical alias `tinteruna.vercel.app`). The public widget renders across login, adult signup, recovery and confirmation resend. Direct production Auth calls with no token and an invalid token both returned `captcha_failed`. A real valid-token flow and replay check remain unverified because the automated browser could not complete the human challenge.
+December 7 activation: the owner enabled Cloudflare Turnstile in Supabase Auth. Production has `TINTERUNA_CAPTCHA_ENABLED=true` on the canonical Tinteruna origin. The public widget renders across login, adult signup, recovery and confirmation resend. Direct production Auth calls with no token and an invalid token both returned `captcha_failed`; the owner later confirmed that the login challenge works. Automated valid-token and replay checks remain unverified because the browser could not complete the human challenge. Deployment identifiers and secret values are intentionally omitted from this public operations guide.
 
 ## Current activation state
 
@@ -10,9 +10,9 @@ December 7 activation: the owner enabled Cloudflare Turnstile in Supabase Auth. 
 | --- | --- |
 | Database | Additive migration `20261116025030_auth_abuse_limits.sql` applied and tested against live anonymous RPC calls |
 | Signing configuration | Matching key stored in ignored local configuration and encrypted Vercel production settings; no privileged database key added to the app |
-| Web code | Published in READY production deployment `f93ce5a`; CAPTCHA requirement is enabled in Vercel production |
+| Web code | Published; CAPTCHA requirement is enabled in Vercel production |
 | Cloudflare account connection | Official MCP OAuth works; the `Tinteruna` widget metadata and local public site-key match were verified |
-| Turnstile widget/provider enforcement | Managed widget and canonical domain are confirmed; owner enabled Supabase Auth protection. Missing/invalid-token calls are rejected. Real-token success/replay still needs interactive verification |
+| Turnstile widget/provider enforcement | Managed widget and canonical domain are confirmed; owner enabled Supabase Auth protection and confirmed the login challenge works. Missing/invalid-token calls are rejected. Automated valid-token/replay verification remains outstanding |
 | Backups | Remain on the Free-only external-copy path in [backup operations](backups.md); no automatic copy or restore is claimed |
 
 ## Shared attempts without storing raw identifiers
@@ -62,9 +62,9 @@ The current production limiter settings and Turnstile flag are configured in Ver
 
 The owner requested the [official Cloudflare setup instructions](https://developers.cloudflare.com/agent-setup/prompt.md). The `turnstile-spin` skill was installed from official revision `cbf893b954222276bf1af57e5f23379231e0efb9`; Cloudflare MCP OAuth is active. The existing Free managed `Tinteruna` widget matches the private local site key/secret pair and allows `tinteruna.vercel.app`, `localhost` and `127.0.0.1`. The owner enabled the same provider in Supabase Auth. The public site key is in Vercel; the secret is kept out of the web deployment.
 
-1. Keep `TINTERUNA_CAPTCHA_ENABLED=true` in Vercel production and verify the deployment alias points to the READY build. The current deployment is `dpl_FjpbhaH25qsNumBXFeSpgpy1TdAb` at source commit `f93ce5a`.
+1. Keep `TINTERUNA_CAPTCHA_ENABLED=true` in production and verify the canonical domain points to the intended deployment before release.
 2. Verify missing and invalid CAPTCHA tokens fail before credentials are evaluated, then complete a fresh real challenge against a synthetic/no-account login or the owner's own account. Replay the same token to confirm rejection. Do not use existing-user passwords or trigger account/recovery email during synthetic checks.
-3. Check login, signup, recovery and confirmation resend without email flooding. The widget currently renders in all four flows; signup requires selecting the adult route before the form and challenge appear. A valid-token success and replay check remain outstanding because the automated browser could not pass Cloudflare's human verification.
+3. Check login, signup, recovery and confirmation resend without email flooding. The widget renders in all four flows; signup requires selecting the adult route before the form and challenge appear. The owner confirmed login works. Automated valid-token success and replay checks remain outstanding because the browser could not pass Cloudflare's human verification.
 4. Keep tokens only in component memory. The UI clears and remounts the widget after each submission attempt, handles expiry/error/unsupported browser/script failure, and supports retry without clearing email/password. The compact widget fits 320 px layouts. Public privacy copy describes conditional Cloudflare processing and pseudonymous attempt counters.
 
 The Supabase CLI 3.5.0 is installed as a project development dependency and runs through `npx supabase`. The official CLI currently exposes no `auth` subcommand for this CAPTCHA setting; installing/linking the CLI does not alter Supabase Auth configuration. See the [Supabase CLI installation guide](https://supabase.com/docs/guides/local-development/cli/getting-started). Provider Auth configuration access is separate from Cloudflare OAuth.

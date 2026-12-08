@@ -1,6 +1,6 @@
-# Tinteruna — implementation handoff
+# Historical Tinteruna implementation handoff
 
-Historical brief preserved during the documentation reorganization. Read [current progress](progress.md) for completed work, verification and outstanding decisions. The repository has progressed beyond the baseline and next steps described in this original brief.
+Historical brief preserved during the documentation reorganization. Read [current progress](progress.md), the [roadmap](launch-roadmap.md) and the [documentation index](../README.md) for the current source of truth. The previously used `personal-biblioteca.vercel.app` hostname is legacy and redirects to the canonical Tinteruna origin. The repository has progressed beyond the baseline and next steps described in this original brief.
 
 Use this document as the working brief in the locally cloned repository. Continue implementation rather than reconstructing the previous conversation. This handoff summarizes reported work; inspect the repository to establish the actual current state before editing.
 
@@ -16,8 +16,8 @@ Use this document as the working brief in the locally cloned repository. Continu
 ## Project and source of truth
 
 - Product: **Tinteruna**, a personal reading library.
-- Repository: https://github.com/jaguzmano09/Personal_biblioteca
-- Production: https://personal-biblioteca.vercel.app
+- Repository: https://github.com/jaguzmano09/Tinteruna
+- Historical production host: `personal-biblioteca.vercel.app` (legacy; redirects to the canonical Tinteruna origin).
 - Hosting/auth/data context: Vercel and Supabase. Discover framework, commands, dependencies, file locations, and schemas from the actual repository rather than assuming them.
 - Last publication reported in the conversation: `ae7a23f91867f9a28cb53e10674ce6c1ae1944a3`, `feat(library): add inline reading notes and refine the bookshelf`.
 - That publication was reported deployed. This is a historical reference, not proof of today's remote HEAD. Do not reset the clone to it or recreate its changes.

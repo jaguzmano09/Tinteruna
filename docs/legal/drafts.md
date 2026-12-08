@@ -1,6 +1,6 @@
 # Tinteruna legal drafts
 
-Working version 0.1, prepared on November 10, 2026. These internal English drafts require legal review and operational decisions before publication. The approved user-facing documents will be written in Spanish. Their effective date will be set when publication is approved.
+Working version 0.1, prepared on November 10, 2026. This tracked file is visible to anyone with repository access; it is not a private legal workspace. The English drafting notes require qualified legal review and operational decisions before publication. Approved user-facing documents will be written in Spanish and given an effective date only after approval. This material is not legal advice or final policy text.
 
 Implementation update, November 14: Spanish `/privacidad`, `/terminos` and `/ayuda` notices are now implemented, with versioned separate registration controls and dynamic operator values from private server configuration. They describe the current product and assisted contact route; this does not certify legal approval. The English text below remains historical drafting context. Review the actual Spanish pages for publication. Retention/backups, processor arrangements, durable authorization evidence and verified assisted enrollment remain open. User-editable acceptance metadata alone is not a durable legal record. See [public-user operations](../operations/deployment.md#public-user-operations).
 
