@@ -78,6 +78,7 @@ export type PersonalData = Pick<
   | 'estado'
   | 'puntuacion'
   | 'resumen_analisis'
+  | 'escena_memorable'
   | 'personaje_favorito'
   | 'citas_destacadas'
   | 'anio_lectura'
@@ -109,6 +110,7 @@ export function personalData(value: unknown): PersonalData {
     )!,
     puntuacion: puntuacion as number | null,
     resumen_analisis: text(v.resumen_analisis, 20000),
+    escena_memorable: text(v.escena_memorable, 4000),
     personaje_favorito: text(v.personaje_favorito, 500),
     citas_destacadas: text(v.citas_destacadas, 20000),
     anio_lectura: anio,
