@@ -17,6 +17,7 @@ export interface Libro {
   puntuacion: number | null
   resumen_analisis: string | null
   escena_memorable: string | null
+  estanteria_personal: string | null
   personaje_favorito: string | null
   citas_destacadas: string | null
   anio_lectura: number | null
