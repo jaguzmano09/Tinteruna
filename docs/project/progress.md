@@ -23,6 +23,11 @@ Vercel reports production deployment `dpl_FjpbhaH25qsNumBXFeSpgpy1TdAb` READY at
 
 ## Change record
 
+### December 8, 2026 — Voluntary reading ritual
+
+- Added a collapsed, user-opened reflection in the yearly review when that year has at least one completed book with a memory. It links to a saved reading; it sends no reminder, tracks no streak and stores no additional data.
+- Verification: `npm run build` (including TypeScript) and `git diff --check` passed. The priority-1 feature set is implemented in code, while authenticated acceptance and mobile visual review remain with the owner. Commit `13251ce` (`feat(reading): add voluntary yearly reflection`) was pushed to `origin/main`; no Vercel deployment was explicitly initiated or checked.
+
 ### December 8, 2026 — Intentional personal shelves
 
 - Added optional `estanteria_personal` to owner-scoped book records, with an 80-character database and server-validation limit. Existing books remain unassigned. Applied the equivalent migration to the connected Supabase project and confirmed the column, length constraint and RLS are active.
