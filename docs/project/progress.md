@@ -23,6 +23,15 @@ Vercel reports production deployment `dpl_FjpbhaH25qsNumBXFeSpgpy1TdAb` READY at
 
 ## Change record
 
+### December 8, 2026 — Lighter reading detail and annual return
+
+- Replaced the saved-book metadata disclosure with the three optional reflection questions. Choosing one opens the private memory editor with that question in the draft; the reader may ignore or remove it. Core metadata remains in the book header, and editable metadata remains in the facts editor.
+- Moved the optional page marker out of "Editar ficha" into a compact control on the saved-book page for reading and abandoned states. Completed books show no page-marker control; existing stored progress is preserved. A dedicated owner-scoped action validates integer range, known page count and reading state, and updates only `paginas_leidas`. Removed the unused legacy single-note action.
+- Combined the selected-year memory review, the separate return card and the voluntary return ritual into one dashboard section. It features one private memory and a link; other memories from the selected year remain in an optional disclosure. When the selected year has no memory, a clearly labelled memory from another year may be offered. The separate return component and its obsolete styles were removed.
+- Verification: `npm run typecheck`, `npm run build`, all 57 tests, `git diff --check` and the Impeccable mechanical detector (zero findings) passed. The new server-action test covers owner and state filters, clearing, bounds and refusal of completed-book progress. Authenticated browser interaction, small-screen layout, screen-reader and physical-device checks remain for the later acceptance review. No database or provider change was needed; no Vercel deployment was explicitly checked.
+- Commits `423e733` (`feat(reading): save page markers independently`) and `be9d098` (`feat(ui): simplify reading return and progress`), plus this documentation update, were pushed to `origin/main`.
+
+
 ### December 8, 2026 — Separate book facts from reading memories
 
 - Corrected the detail grid so dated moments and the main reading-memory section share one content column in that order. On a completed book, "Lo que dejó esta lectura" now appears below "Instantes entre páginas" instead of wrapping into another grid cell.
