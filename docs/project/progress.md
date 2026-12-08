@@ -23,6 +23,12 @@ Vercel reports production deployment `dpl_FjpbhaH25qsNumBXFeSpgpy1TdAb` READY at
 
 ## Change record
 
+### December 8, 2026 — Mobile home-screen identity
+
+- Added a 180 px Apple touch icon and versioned 192/512 px Android home-screen icons derived from the current Tinteruna book-and-butterfly mark. A web manifest now names Tinteruna, supplies the brand colors and points to those mobile icons. The existing SVG browser icon and in-app wordmark continue to share the same mark.
+- Verification: the three PNG sizes and formats were inspected, the 512 px composition was viewed, `npm run typecheck`, `npm run build` and `git diff --check` passed. The build generated `/apple-icon.png` and `/manifest.webmanifest`. Production and physical-device cache refresh were not checked. Existing pinned iOS/Android shortcuts may need to be removed and added again after deployment to replace an OS-cached icon. Pushed to `origin/main`.
+- Commit: `fix(brand): publish mobile home-screen icons`.
+
 ### December 8, 2026 — Clear library loading and reduced motion
 
 - Began priority 4 with a route loading state for the protected library, book detail, addition and data pages. It announces progress through a status message and uses decorative responsive placeholders hidden from assistive technology. Book cards retain their hover/focus border and shadow feedback while movement is limited to users who have not requested reduced motion.
