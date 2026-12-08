@@ -64,6 +64,7 @@ export default function LibroCard({ libro }: { libro: Libro }) {
         <p className="mt-1 min-h-4 truncate text-xs text-ink/75">
           {libro.autores?.join(', ')}
         </p>
+        {libro.estanteria_personal && <p className="book-shelf-label mt-2 truncate">{libro.estanteria_personal}</p>}
         <div className="book-tile-footer mt-auto flex flex-wrap items-center justify-between gap-x-2 pt-3 text-xs text-ink/75">
           <span className="book-status font-medium text-cloth">
             {libro.estado === 'Pendiente' && <Search aria-hidden="true" />}

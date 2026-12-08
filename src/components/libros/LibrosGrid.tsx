@@ -14,6 +14,7 @@ export default function LibrosGrid({ libros }: { libros: Libro[] }) {
     'Todos'
   )
   const [anioFiltro, setAnioFiltro] = useState('Todos')
+  const [estanteriaFiltro, setEstanteriaFiltro] = useState('')
   const [procedenciaFiltro, setProcedenciaFiltro] = useState<
     ProcedenciaLibro | 'Todos'
   >('Todos')
@@ -26,6 +27,10 @@ export default function LibrosGrid({ libros }: { libros: Libro[] }) {
     })
     return Array.from(anios).sort((a, b) => b - a)
   }, [libros])
+  const estanteriasDisponibles = useMemo(
+    () => Array.from(new Set(libros.map(libro => libro.estanteria_personal?.trim()).filter((nombre): nombre is string => !!nombre))).sort((a, b) => a.localeCompare(b, 'es')),
+    [libros]
+  )
 
   const librosFiltrados = useMemo(() => {
     let resultado = libros
@@ -36,6 +41,9 @@ export default function LibrosGrid({ libros }: { libros: Libro[] }) {
 
     if (anioFiltro !== 'Todos') {
       resultado = resultado.filter(l => l.anio_lectura === Number(anioFiltro))
+    }
+    if (estanteriaFiltro) {
+      resultado = resultado.filter(l => l.estanteria_personal?.trim() === estanteriaFiltro)
     }
 
     if (procedenciaFiltro !== 'Todos') {
@@ -59,13 +67,14 @@ export default function LibrosGrid({ libros }: { libros: Libro[] }) {
     })
 
     return resultado
-  }, [libros, busqueda, estadoFiltro, anioFiltro, procedenciaFiltro, orden])
+  }, [libros, busqueda, estadoFiltro, anioFiltro, estanteriaFiltro, procedenciaFiltro, orden])
 
   const visibles = librosFiltrados.slice(0, pagina * 50)
   const filtrosActivos =
     !!busqueda ||
     estadoFiltro !== 'Todos' ||
     anioFiltro !== 'Todos' ||
+    !!estanteriaFiltro ||
     procedenciaFiltro !== 'Todos' ||
     orden !== 'actualizado'
 
@@ -73,6 +82,7 @@ export default function LibrosGrid({ libros }: { libros: Libro[] }) {
     setBusqueda('')
     setEstadoFiltro('Todos')
     setAnioFiltro('Todos')
+    setEstanteriaFiltro('')
     setProcedenciaFiltro('Todos')
     setOrden('actualizado')
     setPagina(1)
@@ -88,6 +98,9 @@ export default function LibrosGrid({ libros }: { libros: Libro[] }) {
         anioFiltro={anioFiltro}
         onAnioChange={setAnioFiltro}
         aniosDisponibles={aniosDisponibles}
+        estanteriaFiltro={estanteriaFiltro}
+        onEstanteriaChange={setEstanteriaFiltro}
+        estanteriasDisponibles={estanteriasDisponibles}
         procedenciaFiltro={procedenciaFiltro}
         onProcedenciaChange={setProcedenciaFiltro}
         orden={orden}

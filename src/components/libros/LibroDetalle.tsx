@@ -77,6 +77,9 @@ export default function LibroDetalle({ libro }: { libro: Libro }) {
   const [escenaMemorable, setEscenaMemorable] = useState(
     libro.escena_memorable ?? ''
   )
+  const [estanteriaPersonal, setEstanteriaPersonal] = useState(
+    libro.estanteria_personal ?? ''
+  )
   const [personajeFavorito, setPersonajeFavorito] = useState(
     libro.personaje_favorito ?? ''
   )
@@ -107,6 +110,7 @@ export default function LibroDetalle({ libro }: { libro: Libro }) {
         puntuacion: puntuacion ? Number(puntuacion) : null,
         resumen_analisis: resumenAnalisis || null,
         escena_memorable: escenaMemorable || null,
+        estanteria_personal: estanteriaPersonal || null,
         personaje_favorito: personajeFavorito || null,
         citas_destacadas: citasDestacadas || null,
         anio_lectura: anioLectura ? Number(anioLectura) : null,
@@ -145,6 +149,7 @@ export default function LibroDetalle({ libro }: { libro: Libro }) {
     setPuntuacion(libro.puntuacion?.toString() ?? '')
     setResumenAnalisis(libro.resumen_analisis ?? '')
     setEscenaMemorable(libro.escena_memorable ?? '')
+    setEstanteriaPersonal(libro.estanteria_personal ?? '')
     setPersonajeFavorito(libro.personaje_favorito ?? '')
     setCitasDestacadas(libro.citas_destacadas ?? '')
     setAnioLectura(libro.anio_lectura?.toString() ?? '')
@@ -531,6 +536,12 @@ export default function LibroDetalle({ libro }: { libro: Libro }) {
               </div>
 
               <div>
+                <label htmlFor="estanteria-personal" className="block text-sm font-medium mb-1">Una estantería para esta historia (opcional)</label>
+                <p className="reading-field-hint">Ponle una intención propia: «Para días de lluvia», «Quiero releer» o la que tú imagines.</p>
+                <input id="estanteria-personal" type="text" maxLength={80} value={estanteriaPersonal} onChange={e => setEstanteriaPersonal(e.target.value)} className="editorial-input" />
+              </div>
+
+              <div>
                 <label htmlFor="escena-memorable" className="block text-sm font-medium mb-1">
                   La escena que más te marcó (opcional)
                 </label>
@@ -749,6 +760,9 @@ export default function LibroDetalle({ libro }: { libro: Libro }) {
                   <strong>Personaje favorito:</strong>{' '}
                   {libro.personaje_favorito}
                 </p>
+              )}
+              {libro.estanteria_personal && (
+                <p className="mt-5 text-sm text-ink/85"><strong>Tu estantería:</strong> {libro.estanteria_personal}</p>
               )}
             </section>
 

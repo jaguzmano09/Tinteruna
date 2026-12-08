@@ -12,6 +12,9 @@ interface Props {
   anioFiltro: string
   onAnioChange: (value: string) => void
   aniosDisponibles: number[]
+  estanteriaFiltro: string
+  onEstanteriaChange: (value: string) => void
+  estanteriasDisponibles: string[]
   procedenciaFiltro: ProcedenciaLibro | 'Todos'
   onProcedenciaChange: (value: ProcedenciaLibro | 'Todos') => void
   orden: Ordenamiento
@@ -39,6 +42,9 @@ export default function FiltrosOrdenamiento({
   anioFiltro,
   onAnioChange,
   aniosDisponibles,
+  estanteriaFiltro,
+  onEstanteriaChange,
+  estanteriasDisponibles,
   procedenciaFiltro,
   onProcedenciaChange,
   orden,
@@ -89,12 +95,13 @@ export default function FiltrosOrdenamiento({
           <SlidersHorizontal aria-hidden="true" className="size-4" /> Ordenar y
           filtrar
           {(anioFiltro !== 'Todos' ||
+            !!estanteriaFiltro ||
             procedenciaFiltro !== 'Todos' ||
             orden !== 'actualizado') && (
             <span className="font-medium">· filtros activos</span>
           )}
         </summary>
-        <div className="grid gap-4 pb-3 pt-2 sm:grid-cols-3">
+        <div className="grid gap-4 pb-3 pt-2 sm:grid-cols-2 lg:grid-cols-4">
           <label className="space-y-2 text-sm">
             Año de lectura
             <select
@@ -109,6 +116,13 @@ export default function FiltrosOrdenamiento({
                   {year}
                 </option>
               ))}
+            </select>
+          </label>
+          <label className="space-y-2 text-sm">
+            Tu estantería
+            <select value={estanteriaFiltro} onChange={event => onEstanteriaChange(event.target.value)} className="editorial-input min-w-0">
+              <option value="">Todas las estanterías</option>
+              {estanteriasDisponibles.map(nombre => <option key={nombre} value={nombre}>{nombre}</option>)}
             </select>
           </label>
           <label className="space-y-2 text-sm">
