@@ -23,6 +23,11 @@ Vercel reports production deployment `dpl_FjpbhaH25qsNumBXFeSpgpy1TdAb` READY at
 
 ## Change record
 
+### December 8, 2026 — Yearly memory review
+
+- Extended the selected-year dashboard with a private list of up to three completed books that have an opinion, scene or saved line. The list changes with the year selector and links to each book; years with completed books but no memories receive a gentle invitation. The existing owner-scoped library query supplies the data, with no new collection or notifications.
+- Verification: `npm run build` (including TypeScript) and `git diff --check` passed. Authenticated rendering and mobile visual review remain for the owner to check later. Roadmap priority 1 is still in progress: intentional shelves and optional gentle rituals remain open. Commit `51b2b54` (`feat(reading): revisit memories in yearly review`) was pushed to `origin/main`; no Vercel deployment was explicitly initiated or checked.
+
 ### December 8, 2026 — Memory verification and first return surface
 
 - Read-only Supabase inspection confirmed the scene-length constraint and RLS on `public.libros`. The provider table summary had an outdated row estimate; the actual table count is nonzero. No private book content or account identifiers were printed or changed.
