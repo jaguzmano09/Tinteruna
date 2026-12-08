@@ -5,6 +5,7 @@ Read [platform progress](project/progress.md) for the current implementation sta
 | Area | Document | Purpose |
 | --- | --- | --- |
 | Project | [Platform progress](project/progress.md) | Completed increments, checks, publication status and next work |
+| Project | [Launch roadmap](project/launch-roadmap.md) | Ordered product priorities, acceptance evidence and starting point for new agents |
 | Project | [Historical handoff](project/handoff.md) | Original product intent, constraints and implementation context |
 | Operations | [Deployment](operations/deployment.md) | Database rollout, staging acceptance and private operator configuration |
 | Operations | [Authentication email](operations/auth-email.md) | Signed Supabase Auth hook and Brevo delivery procedures |

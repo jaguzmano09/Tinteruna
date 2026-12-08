@@ -1,6 +1,6 @@
 # Platform progress
 
-Last updated on December 7, 2026. This is the current working record for Tinteruna. Update it with each completed increment, including changes, evidence, open work and publication status.
+Last updated on December 8, 2026. This is the current working record for Tinteruna. Update it with each completed increment, including changes, evidence, open work and publication status. New agents should read the [launch roadmap](launch-roadmap.md) after this page.
 
 ## Current state
 
@@ -22,6 +22,13 @@ Tinteruna is a private reading journal with a Spanish interface, editorial typog
 Vercel reports production deployment `dpl_FjpbhaH25qsNumBXFeSpgpy1TdAb` READY at source commit `f93ce5a`, aliased to `tinteruna.vercel.app`, with `TINTERUNA_CAPTCHA_ENABLED=true`. Cloudflare's `Tinteruna` managed widget matches the ignored local site key and secret; the canonical host is allowed. The owner reports enabling the same Turnstile provider in Supabase Auth. Live synthetic Auth calls without a token and with an invalid token both returned `captcha_failed`. The widget appears on the public login flow, but the automated browser could not complete its human challenge, so real-token success, replay rejection and successful real-user login remain unverified. No new paid product or plan was activated.
 
 ## Change record
+
+### December 8, 2026 — Separate book memories and launch handoff
+
+- Added an optional `escena_memorable` field to private book records through migration `202612080001_reading_scene.sql`. Applied equivalent DDL to the connected Biblioteca_personal Supabase project and confirmed the column exists. Existing opinion and quotation fields stay intact; no old notes were rewritten.
+- The book edit view now separates the reader's opinion, memorable scene and lines to preserve. Quotes render as individual lines. A book with no memories receives an invitation to add them even if it was saved long ago. Server validation limits the new scene to 4,000 characters; the existing book owner RLS remains in force.
+- Added [launch roadmap](launch-roadmap.md) with the five agreed priorities, acceptance evidence, privacy boundaries and handoff links. Audited versioned Markdown files and retained the current indexed project, operations, quality, security and legal records because none was clearly redundant or disposable.
+- Verification: `npm run typecheck`, `npm run build` and `git diff --check` passed; the Supabase column was observed via read-only SQL. The export endpoint calls `obtenerLibros()`, which selects all book fields, but an authenticated download was not checked. Authenticated save/reload and mobile review remain open. Commits `b85cb7f` and `1748599` were pushed to `origin/main`; no Vercel deployment was explicitly initiated or checked.
 
 ### December 6, 2026 — Guided reading memories
 
