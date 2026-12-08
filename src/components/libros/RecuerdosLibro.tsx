@@ -33,9 +33,12 @@ export default function RecuerdosLibro({ libro }: { libro: Libro }) {
     libro.estado === 'Leyendo' ? 'Entre páginas' :
     libro.estado === 'Pendiente' ? 'Una historia por abrir' : 'Un libro al que puedes volver'
 
-  function abrir() {
+  function abrir(pregunta?: string) {
+    const opinion = libro.resumen_analisis ?? ''
     setBorrador({
-      resumen_analisis: libro.resumen_analisis ?? '',
+      resumen_analisis: pregunta && !opinion.includes(pregunta)
+        ? `${opinion.trimEnd()}${opinion.trim() ? '\n\n' : ''}${pregunta}\n`.slice(0, 20000)
+        : opinion,
       escena_memorable: libro.escena_memorable ?? '',
       personaje_favorito: libro.personaje_favorito ?? '',
       citas_destacadas: libro.citas_destacadas ?? ''
@@ -90,11 +93,6 @@ export default function RecuerdosLibro({ libro }: { libro: Libro }) {
             <p className="reading-field-hint">¿Qué sentiste o qué cambió al leerlo?</p>
             <textarea id="recuerdo-opinion" autoFocus rows={5} maxLength={20000} className="editorial-input" value={borrador.resumen_analisis}
               onChange={e => setBorrador(actual => ({ ...actual, resumen_analisis: e.target.value }))} />
-            <div className="memory-prompts" aria-label="Preguntas opcionales para recordar">
-              <p>Si te ayuda, empieza por una pregunta:</p>
-              <div>{preguntas.map(pregunta => <button key={pregunta} type="button" disabled={guardando}
-                onClick={() => setBorrador(actual => ({ ...actual, resumen_analisis: actual.resumen_analisis.includes(pregunta) ? actual.resumen_analisis : `${actual.resumen_analisis.trimEnd()}${actual.resumen_analisis.trim() ? '\n\n' : ''}${pregunta}\n`.slice(0, 20000) }))}>{pregunta}</button>)}</div>
-            </div>
           </div>
           <div>
             <label htmlFor="recuerdo-escena" className="block text-sm font-medium mb-1">La escena que te marcó (opcional)</label>
@@ -129,9 +127,16 @@ export default function RecuerdosLibro({ libro }: { libro: Libro }) {
               {libro.personaje_favorito && <p className="text-sm text-ink/85"><strong>Personaje que recuerdas:</strong> {libro.personaje_favorito}</p>}
             </div>
           ) : <p className="reading-memory-panel font-display text-xl text-cloth">Todavía no has escrito sobre esta historia. Puedes empezar con una sola impresión.</p>}
-          <button ref={botonEditar} type="button" onClick={abrir} className="editorial-link mt-4 inline-flex min-h-11 items-center gap-2 text-sm"><Pencil aria-hidden="true" className="size-4" />{tieneRecuerdos ? 'Editar mis recuerdos' : 'Escribir mis recuerdos'}</button>
+          <button ref={botonEditar} type="button" onClick={() => abrir()} className="editorial-link mt-4 inline-flex min-h-11 items-center gap-2 text-sm"><Pencil aria-hidden="true" className="size-4" />{tieneRecuerdos ? 'Editar mis recuerdos' : 'Escribir mis recuerdos'}</button>
         </div>
       )}
+      {!editando && <details className="reading-edit-more mt-6">
+        <summary>Más detalles de esta historia</summary>
+        <p className="reading-field-hint mt-3">Si quieres volver a un instante concreto, elige una pregunta para empezar a escribir. Son opcionales.</p>
+        <div className="memory-prompts" aria-label="Preguntas opcionales sobre esta lectura">
+          <div>{preguntas.map(pregunta => <button key={pregunta} type="button" onClick={() => abrir(pregunta)}>{pregunta}</button>)}</div>
+        </div>
+      </details>}
     </section>
   )
 }

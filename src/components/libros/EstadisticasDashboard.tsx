@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState, useTransition } from 'react'
 import Link from 'next/link'
-import { BookOpenText, Check, Leaf, Pencil, RotateCcw } from 'lucide-react'
+import { ArrowUpRight, BookOpenText, Check, Leaf, Pencil, RotateCcw } from 'lucide-react'
 import { guardarMeta, obtenerMeta } from '@/lib/metas'
 import { readingStatistics } from '@/lib/statistics'
 import type { Libro } from '@/lib/types'
@@ -86,6 +86,15 @@ export default function EstadisticasDashboard({
       .slice(0, 3),
     [libros, anioSeleccionado]
   )
+  const recuerdoAnterior = useMemo(() => [...libros]
+    .filter(libro => libro.estado === 'Leído' &&
+      (libro.resumen_analisis || libro.escena_memorable || libro.citas_destacadas))
+    .sort((a, b) => a.updated_at.localeCompare(b.updated_at))[0], [libros])
+  const recuerdoDestacado = recuerdosDelAnio[0] ?? recuerdoAnterior
+  const otrosRecuerdos = recuerdosDelAnio.filter(libro => libro.id !== recuerdoDestacado?.id)
+  const lecturaSinRecuerdo = libros.find(libro => libro.estado === 'Leído' && libro.anio_lectura === anioSeleccionado)
+  const fraseDestacada = recuerdoDestacado &&
+    (recuerdoDestacado.resumen_analisis || recuerdoDestacado.escena_memorable || recuerdoDestacado.citas_destacadas || '')
   const cargando = cargandoMeta || anioMeta !== anioSeleccionado
   const progreso = meta ? Math.min(100, (stats.total / meta) * 100) : 0
   const cumplida = meta !== null && stats.total >= meta
@@ -338,35 +347,25 @@ export default function EstadisticasDashboard({
       <p className="dashboard-scope">
         Las cifras cuentan solo los libros terminados en {anioSeleccionado}.
       </p>
-      {stats.total > 0 && (
+      {(stats.total > 0 || recuerdoDestacado) && (
         <section className="yearly-memory" aria-labelledby="yearly-memory-title">
           <div>
-            <p className="scene-kicker"><BookOpenText aria-hidden="true" /> Tu año entre páginas</p>
-            <h3 id="yearly-memory-title">Las historias de {anioSeleccionado}</h3>
-            <p>{recuerdosDelAnio.length
-              ? 'Abre las huellas que guardaste. A veces una frase devuelve un año entero.'
-              : 'Terminaste lecturas este año. Puedes volver a sus fichas cuando quieras dejar una huella.'}</p>
+            <h3 id="yearly-memory-title">Tu año entre páginas</h3>
+            <p>{recuerdoDestacado
+              ? 'Hay historias que siguen contigo. Vuelve a una cuando quieras.'
+              : `Terminaste lecturas en ${anioSeleccionado}. Una frase puede ayudarte a recordarlas.`}</p>
           </div>
-          {recuerdosDelAnio.length > 0 && (
-            <ul>
-              {recuerdosDelAnio.map(libro => (
-                <li key={libro.id}>
-                  <Link href={`/biblioteca/${libro.id}`}>
-                    <span>{libro.titulo}</span>
-                    <span aria-hidden="true">↗</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          )}
+          {recuerdoDestacado ? <div className="yearly-memory-feature">
+            <p className="yearly-memory-book">{recuerdoDestacado.titulo}{recuerdoDestacado.anio_lectura !== anioSeleccionado &&
+              <span> · un recuerdo de {recuerdoDestacado.anio_lectura ?? 'otro año'}</span>}</p>
+            <p className="yearly-memory-quote">{fraseDestacada && fraseDestacada.length > 180 ? `${fraseDestacada.slice(0, 177).trimEnd()}…` : fraseDestacada}</p>
+            <Link href={`/biblioteca/${recuerdoDestacado.id}`} className="editorial-link yearly-memory-link">Volver a esta lectura <ArrowUpRight aria-hidden="true" className="size-4" /></Link>
+          </div> : lecturaSinRecuerdo ? <Link href={`/biblioteca/${lecturaSinRecuerdo.id}`} className="editorial-link yearly-memory-link">Abrir una lectura de {anioSeleccionado} <ArrowUpRight aria-hidden="true" className="size-4" /></Link> : null}
+          {otrosRecuerdos.length > 0 && <details className="yearly-memory-more">
+            <summary>Otras lecturas de {anioSeleccionado}</summary>
+            <ul>{otrosRecuerdos.map(libro => <li key={libro.id}><Link href={`/biblioteca/${libro.id}`}>{libro.titulo}</Link></li>)}</ul>
+          </details>}
         </section>
-      )}
-      {stats.total > 0 && recuerdosDelAnio.length > 0 && (
-        <details className="reading-ritual">
-          <summary>Un momento para volver a {anioSeleccionado}</summary>
-          <p>Elige una historia de ese año y lee las palabras que guardaste. Tal vez recuerdes algo que entonces parecía pequeño.</p>
-          <Link href={`/biblioteca/${recuerdosDelAnio[0].id}`} className="editorial-link">Abrir un recuerdo</Link>
-        </details>
       )}
     </section>
   )

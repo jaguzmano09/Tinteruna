@@ -1145,21 +1145,21 @@ summary {
 .reading-quote-list { display: grid; gap: 1rem; }
 .reading-quote-list li { padding-left: 1rem; border-left: 1px solid var(--brand-gilt); }
 .reading-quote-list blockquote { white-space: pre-wrap; overflow-wrap: anywhere; color: var(--brand-cloth); font-family: var(--type-editorial), Georgia, serif; font-size: 1.1rem; font-style: italic; line-height: 1.6; }
-.memory-return { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1.5rem; margin-top: 1.5rem; padding: clamp(1.25rem, 3vw, 2rem); border: 1px solid color-mix(in srgb, var(--brand-gilt) 50%, var(--brand-rule)); border-radius: .85rem .2rem .85rem .2rem; background: linear-gradient(95deg, rgb(250 247 237 / .97), rgb(250 247 237 / .84)), url('/brand/scene-memory.webp') right center / cover no-repeat; }
-.memory-return > div { min-width: 0; max-width: 60ch; }
-.memory-return h2 { font-family: var(--type-editorial), Georgia, serif; font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.2; color: var(--brand-cloth); }
-.memory-return-book { margin-top: .7rem; font-size: .85rem; font-weight: 700; color: var(--brand-stamp-dark); overflow-wrap: anywhere; }
-.memory-return-quote { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; margin-top: .4rem; color: var(--brand-ink); font-family: var(--type-editorial), Georgia, serif; font-size: 1.05rem; line-height: 1.5; overflow-wrap: anywhere; }
-.memory-return-link { display: inline-flex; align-items: center; gap: .35rem; min-height: 2.75rem; font-size: .85rem; }
-.yearly-memory { display: grid; gap: 1rem; margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--brand-rule); }
-.yearly-memory h3 { font-family: var(--type-editorial), Georgia, serif; font-size: clamp(1.3rem, 2.5vw, 1.65rem); color: var(--brand-cloth); }
-.yearly-memory p:last-child { max-width: 55ch; margin-top: .4rem; font-size: .85rem; line-height: 1.6; color: var(--muted-foreground); }
-.yearly-memory ul { display: grid; gap: .5rem; }
-.yearly-memory li a { display: flex; min-height: 2.75rem; align-items: center; justify-content: space-between; gap: 1rem; padding: .5rem .75rem; border: 1px solid var(--brand-rule); border-radius: .55rem .15rem .55rem .15rem; background: rgb(250 247 237 / .9); color: var(--brand-cloth); font-size: .85rem; text-decoration: underline; text-decoration-color: var(--brand-gilt); text-underline-offset: .2rem; overflow-wrap: anywhere; }
-.yearly-memory li a:hover { border-color: var(--brand-stamp); }
+.yearly-memory { display: grid; gap: 1rem; margin-top: 1.5rem; padding: clamp(1.2rem, 3vw, 1.8rem); border: 1px solid color-mix(in srgb, var(--brand-gilt) 50%, var(--brand-rule)); border-radius: .85rem .2rem .85rem .2rem; background: linear-gradient(95deg, rgb(250 247 237 / .97), rgb(250 247 237 / .87)), url('/brand/scene-memory.webp') right center / cover no-repeat; }
+.yearly-memory h3 { font-family: var(--type-editorial), Georgia, serif; font-size: clamp(1.35rem, 2.5vw, 1.8rem); color: var(--brand-cloth); }
+.yearly-memory > div:first-child p { max-width: 55ch; margin-top: .35rem; font-size: .9rem; line-height: 1.6; color: var(--muted-foreground); }
+.yearly-memory-feature { min-width: 0; }
+.yearly-memory-book { font-size: .9rem; font-weight: 700; color: var(--brand-stamp-dark); overflow-wrap: anywhere; }
+.yearly-memory-book span { font-weight: 400; color: var(--muted-foreground); }
+.yearly-memory-quote { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; margin-top: .4rem; color: var(--brand-ink); font-family: var(--type-editorial), Georgia, serif; font-size: 1.05rem; line-height: 1.5; overflow-wrap: anywhere; }
+.yearly-memory-link { display: inline-flex; align-items: center; gap: .35rem; min-height: 2.75rem; margin-top: .5rem; font-size: .85rem; }
+.yearly-memory-more { grid-column: 1 / -1; border-top: 1px solid var(--brand-rule); padding-top: .5rem; }
+.yearly-memory-more summary { min-height: 2.75rem; cursor: pointer; color: var(--brand-cloth); font-size: .85rem; font-weight: 600; }
+.yearly-memory-more ul { display: grid; gap: .35rem; padding-bottom: .5rem; }
+.yearly-memory-more a { display: inline-flex; min-height: 2.75rem; align-items: center; color: var(--brand-cloth); text-decoration: underline; text-underline-offset: .2rem; overflow-wrap: anywhere; }
 .book-shelf-label { color: var(--brand-stamp-dark); font-family: var(--type-catalog), monospace; font-size: .68rem; letter-spacing: .02em; }
-.reading-ritual { margin-top: 1rem; padding: .85rem 1rem; border: 1px solid var(--brand-rule); border-radius: .6rem .15rem .6rem .15rem; background: rgb(250 247 237 / .82); }
-.reading-ritual summary { min-height: 2.75rem; display: list-item; cursor: pointer; color: var(--brand-cloth); font-family: var(--type-editorial), Georgia, serif; font-size: 1.05rem; }
-.reading-ritual p { max-width: 55ch; margin: .5rem 0 1rem; color: var(--muted-foreground); font-size: .85rem; line-height: 1.65; }
-.reading-ritual a { display: inline-flex; min-height: 2.75rem; align-items: center; font-size: .85rem; }
 @media (min-width: 800px) { .yearly-memory { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; } }
+.reading-page-marker { padding: 1rem 1.25rem; border: 1px solid var(--brand-rule); border-radius: .75rem .2rem .75rem .2rem; background: var(--brand-surface); }
+.reading-page-marker-form { display: flex; flex-wrap: wrap; align-items: end; gap: .75rem; margin-top: .8rem; }
+.reading-page-marker-form > div { flex: 1 1 7rem; max-width: 10rem; }
+.reading-page-marker-total { padding-bottom: .8rem; color: var(--muted-foreground); font-size: .85rem; }

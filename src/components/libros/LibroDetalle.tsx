@@ -7,6 +7,7 @@ import { ArrowLeft, Bookmark, Save, FlaskConical } from 'lucide-react'
 import { actualizarLibro, eliminarLibro } from '@/lib/libros'
 import MomentosLectura from './MomentosLectura'
 import RecuerdosLibro from './RecuerdosLibro'
+import AvanceLectura from './AvanceLectura'
 import type {
   Libro,
   MomentoLectura,
@@ -50,7 +51,6 @@ export default function LibroDetalle({ libro, momentos }: { libro: Libro; moment
   const editToggle = useRef<HTMLButtonElement>(null)
 
   const [estado, setEstado] = useState(libro.estado)
-  const [paginasLeidas, setPaginasLeidas] = useState(libro.paginas_leidas?.toString() ?? '')
   const [puntuacion, setPuntuacion] = useState(
     libro.puntuacion?.toString() ?? ''
   )
@@ -78,7 +78,6 @@ export default function LibroDetalle({ libro, momentos }: { libro: Libro; moment
     try {
       await actualizarLibro(libro.id, {
         estado,
-        paginas_leidas: paginasLeidas === '' ? null : Number(paginasLeidas),
         puntuacion: puntuacion ? Number(puntuacion) : null,
         estanteria_personal: estanteriaPersonal || null,
         anio_lectura: anioLectura ? Number(anioLectura) : null,
@@ -114,7 +113,6 @@ export default function LibroDetalle({ libro, momentos }: { libro: Libro; moment
 
   function abrirEdicion(destino: 'estado' | 'ficha') {
     setEstado(destino === 'estado' ? 'Leyendo' : libro.estado)
-    setPaginasLeidas(libro.paginas_leidas?.toString() ?? '')
     setPuntuacion(libro.puntuacion?.toString() ?? '')
     setEstanteriaPersonal(libro.estanteria_personal ?? '')
     setAnioLectura(libro.anio_lectura?.toString() ?? '')
@@ -244,12 +242,6 @@ export default function LibroDetalle({ libro, momentos }: { libro: Libro; moment
                     <dd className="inline">
                       {libro.puntuacion.toLocaleString('es-CO')} / 10
                     </dd>
-                  </div>
-                )}
-                {libro.paginas_leidas != null && (
-                  <div>
-                    <dt className="inline">Avance anotado: </dt>
-                    <dd className="inline">{libro.paginas_leidas}{libro.paginas != null ? ` de ${libro.paginas}` : ''} páginas</dd>
                   </div>
                 )}
                 {libro.formato && (
@@ -411,12 +403,6 @@ export default function LibroDetalle({ libro, momentos }: { libro: Libro; moment
                 </div>
               </div>
 
-              <div>
-                <label htmlFor="paginas-leidas" className="block text-sm font-medium mb-1">Páginas leídas (opcional)</label>
-                <input id="paginas-leidas" type="number" inputMode="numeric" min="0" max={libro.paginas ?? 1000000} step="1"
-                  value={paginasLeidas} onChange={e => setPaginasLeidas(e.target.value)} className="editorial-input" />
-                <p className="reading-field-hint">Una marca para volver a tu lectura. Puedes dejarla vacía y cambiarla cuando quieras.</p>
-              </div>
               </fieldset>
 
               <fieldset className="flex flex-col gap-4 border-b border-rule pb-6">
@@ -461,19 +447,9 @@ export default function LibroDetalle({ libro, momentos }: { libro: Libro; moment
         ) : (
           <>
             <div className="reading-detail-content min-w-0 md:col-start-2">
+              <AvanceLectura libro={libro} />
               <MomentosLectura libroId={libro.id} estado={libro.estado} momentos={momentos} />
               <RecuerdosLibro libro={libro} />
-              <details className="reading-edit-more mt-8">
-                <summary>Más detalles de esta historia</summary>
-                <dl className="mt-4 grid gap-3 text-sm text-ink/85 sm:grid-cols-2">
-                  {libro.editorial && <div><dt className="font-medium">Editorial</dt><dd>{libro.editorial}</dd></div>}
-                  {libro.fecha_publicacion && <div><dt className="font-medium">Publicación</dt><dd>{libro.fecha_publicacion}</dd></div>}
-                  {libro.formato && <div><dt className="font-medium">Formato</dt><dd>{libro.formato}</dd></div>}
-                  {libro.procedencia && <div><dt className="font-medium">Procedencia</dt><dd>{libro.procedencia}</dd></div>}
-                  {libro.estanteria_personal && <div><dt className="font-medium">Tu estantería</dt><dd>{libro.estanteria_personal}</dd></div>}
-                  {libro.isbn && <div><dt className="font-medium">ISBN</dt><dd>{libro.isbn}</dd></div>}
-                </dl>
-              </details>
             </div>
 
             <footer className="border-t border-rule pt-4 md:col-span-full">
