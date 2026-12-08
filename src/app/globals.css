@@ -1131,3 +1131,9 @@ summary {
 .reading-quote-list { display: grid; gap: 1rem; }
 .reading-quote-list li { padding-left: 1rem; border-left: 2px solid var(--brand-gilt); }
 .reading-quote-list blockquote { white-space: pre-wrap; overflow-wrap: anywhere; color: var(--brand-cloth); font-family: var(--type-editorial), Georgia, serif; font-size: 1.1rem; font-style: italic; line-height: 1.6; }
+.memory-return { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1.5rem; margin-top: 1.5rem; padding: clamp(1.25rem, 3vw, 2rem); border: 1px solid color-mix(in srgb, var(--brand-gilt) 50%, var(--brand-rule)); border-radius: .85rem .2rem .85rem .2rem; background: linear-gradient(95deg, rgb(250 247 237 / .97), rgb(250 247 237 / .84)), url('/brand/scene-memory.webp') right center / cover no-repeat; }
+.memory-return > div { min-width: 0; max-width: 60ch; }
+.memory-return h2 { font-family: var(--type-editorial), Georgia, serif; font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.2; color: var(--brand-cloth); }
+.memory-return-book { margin-top: .7rem; font-size: .85rem; font-weight: 700; color: var(--brand-stamp-dark); overflow-wrap: anywhere; }
+.memory-return-quote { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; margin-top: .4rem; color: var(--brand-ink); font-family: var(--type-editorial), Georgia, serif; font-size: 1.05rem; line-height: 1.5; overflow-wrap: anywhere; }
+.memory-return-link { display: inline-flex; align-items: center; gap: .35rem; min-height: 2.75rem; font-size: .85rem; }

@@ -689,7 +689,9 @@ export default function LibroDetalle({ libro }: { libro: Libro }) {
                           {contexto.prompt}
                         </p>
                         <p className="mt-2 text-sm text-ink/75">
-                          ¿Qué sentiste al leerlo? Si quieres, recuerda también una escena, el lugar donde estabas o lo que le dirías a tu yo de entonces.
+                          {libro.estado === 'Pendiente'
+                            ? 'Una frase sobre por qué lo elegiste será suficiente para recordar este comienzo.'
+                            : '¿Qué sentiste al leerlo? Si quieres, recuerda también una escena, el lugar donde estabas o lo que le dirías a tu yo de entonces.'}
                         </p>
                       </div>
                     )}
@@ -738,7 +740,7 @@ export default function LibroDetalle({ libro }: { libro: Libro }) {
                     Frases que guardaste
                   </h3>
                   <ul className="reading-quote-list mt-3">
-                    {libro.citas_destacadas.split('\n').filter(Boolean).map((frase, index) => <li key={index}><blockquote>{frase}</blockquote></li>)}
+                    {libro.citas_destacadas.split(/\r?\n/).map(frase => frase.trim()).filter(Boolean).map((frase, index) => <li key={index}><blockquote>{frase}</blockquote></li>)}
                   </ul>
                 </section>
               )}
