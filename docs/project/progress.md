@@ -23,6 +23,12 @@ Vercel reports production deployment `dpl_FjpbhaH25qsNumBXFeSpgpy1TdAb` READY at
 
 ## Change record
 
+### December 8, 2026 — Private discovery from pending books
+
+- Began roadmap priority 3 with a compact library section that suggests up to three pending books. It explains each suggestion from a highly rated completed book's author or personal shelf; otherwise it offers an older pending book. The calculation uses the signed-in reader's existing library in memory and makes no third-party recommendation request.
+- Verification: `npm run typecheck`, `npm run build`, all 60 tests and `git diff --check` passed. The new test checks ranking, reasons and exclusion of completed and in-progress titles. Authenticated visual, keyboard and mobile checks remain pending. Import preview and deduplication are the next discovery work; no migration or paid service was used. Pushed to `origin/main`.
+- Commit: `feat(discovery): suggest private pending reads`.
+
 ### December 8, 2026 — Always-editable page totals
 
 - The saved-book detail now keeps its total-page field available for pending and completed books as well as reading and abandoned books. The current-page field remains limited to reading and abandoned states.

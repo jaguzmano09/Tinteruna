@@ -1163,3 +1163,12 @@ summary {
 .reading-page-marker-form { display: flex; flex-wrap: wrap; align-items: end; gap: .75rem; margin-top: .8rem; }
 .reading-page-marker-form > div { flex: 1 1 7rem; max-width: 10rem; }
 .reading-page-marker-total { padding-bottom: .8rem; color: var(--muted-foreground); font-size: .85rem; }
+.library-discovery { margin-block: clamp(2rem, 5vw, 3.5rem); padding-block: 1.25rem; border-block: 1px solid var(--brand-rule); }
+.library-discovery-heading { display: flex; align-items: start; gap: .75rem; }
+.library-discovery-heading > svg { flex: none; margin-top: .3rem; color: var(--brand-stamp-dark); }
+.library-discovery-heading p { max-width: 60ch; margin-top: .35rem; color: var(--muted-foreground); font-size: .875rem; line-height: 1.6; }
+.library-discovery-list { display: grid; gap: .75rem; margin-top: 1.25rem; }
+.library-discovery-link { display: grid; align-content: start; gap: .3rem; min-height: 7rem; padding: 1rem; border: 1px solid var(--brand-rule); border-radius: .75rem .2rem .75rem .2rem; background: var(--brand-surface); transition: background-color 160ms ease; }
+.library-discovery-link:hover, .library-discovery-link:focus-visible { background: color-mix(in srgb, var(--brand-gilt) 12%, var(--brand-surface)); }
+.library-discovery-link > span { overflow-wrap: anywhere; }
+@media (min-width: 720px) { .library-discovery-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

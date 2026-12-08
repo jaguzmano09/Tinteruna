@@ -3,6 +3,7 @@ import { Plus, Magnet } from 'lucide-react'
 import { obtenerLibros } from '@/lib/libros'
 import { obtenerMeta } from '@/lib/metas'
 import LibrosGrid from '@/components/libros/LibrosGrid'
+import DescubrirEnBiblioteca from '@/components/libros/DescubrirEnBiblioteca'
 import EstadisticasDashboard from '@/components/libros/EstadisticasDashboard'
 import { Button } from '@/components/ui/button'
 
@@ -35,6 +36,7 @@ export default async function BibliotecaPage() {
         metaInicial={meta}
         anioActual={anioActual}
       />
+      <DescubrirEnBiblioteca libros={libros} />
       <section
         id="tus-libros"
         className="library-catalog"
